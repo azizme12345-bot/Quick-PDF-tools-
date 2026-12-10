@@ -2,21 +2,13 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/image-to-pdf", "destination": "/jpg-to-pdf", "permanent": true },
+    { "source": "/page-numbers", "destination": "/add-page-numbers", "permanent": true },
     { "source": "/word-to-pdf", "destination": "/", "permanent": true },
     { "source": "/pdf-to-word", "destination": "/", "permanent": true },
     { "source": "/edit-pdf", "destination": "/", "permanent": true },
-    { "source": "/sign-pdf", "destination": "/", "permanent": true },
     { "source": "/ocr-pdf", "destination": "/", "permanent": true },
     { "source": "/excel-to-pdf", "destination": "/", "permanent": true },
-    { "source": "/ppt-to-pdf", "destination": "/", "permanent": true },
-    { "source": "/protect-pdf", "destination": "/", "permanent": true },
-    { "source": "/unlock-pdf", "destination": "/", "permanent": true },
-    { "source": "/rotate-pdf", "destination": "/", "permanent": true },
-    { "source": "/organize-pdf", "destination": "/", "permanent": true },
-    { "source": "/delete-pdf-pages", "destination": "/", "permanent": true },
-    { "source": "/extract-pages", "destination": "/", "permanent": true },
-    { "source": "/add-watermark", "destination": "/", "permanent": true },
-    { "source": "/page-numbers", "destination": "/", "permanent": true }
+    { "source": "/ppt-to-pdf", "destination": "/", "permanent": true }
   ],
   "headers": [
     {

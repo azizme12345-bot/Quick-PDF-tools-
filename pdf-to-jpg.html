@@ -25,96 +25,158 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to JPG - Quick PDF Tools","url":"https://quick-pdf-tools-2zxk.vercel.app/pdf-to-jpg","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Convert PDF pages to JPG images online for free."}</script>
 <style>
 :root {
-  --blue: #1769ff;
-  --blue-hover: #0d54db;
-  --purple: #7655f6;
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --purple: #7c3aed;
   --ink: #0f172a;
   --muted: #64748b;
   --line: #e2e8f0;
-  --bg: #f8fafc;
+  --bg: #f5f7fb;
   --card: #ffffff;
   --soft: #f1f5f9;
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 20px 40px rgba(23, 105, 255, 0.12);
-  --radius: 16px;
+  --shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 44px rgba(37, 99, 235, 0.14);
+  --radius: 24px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 button, input, select { font: inherit; }
 button, a { touch-action: manipulation; }
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; border: none; background: none; }
-.wrap { max-width: 1200px; margin: auto; padding: 0 24px; }
-header { height: 72px; background: rgba(255, 255, 255, 0.85); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); }
-.nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: -0.5px; }
-.logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #ff416c, #ff4b2b); display: grid; place-items: center; color: white; font-size: 22px; box-shadow: 0 6px 16px rgba(255, 65, 108, 0.3); }
+.wrap { max-width: 1120px; margin: auto; padding: 0 20px; }
+header { height: 64px; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid #e6eaf2; position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18.5px; letter-spacing: -0.45px; color: #0f172a; white-space: nowrap; flex-shrink: 0; }
+.logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #7c3aed 100%); display: grid; place-items: center; color: #ffffff; flex-shrink: 0; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
 .brand .accent { color: var(--blue); }
-nav { display: flex; align-items: center; gap: 28px; color: #475569; font-size: 14px; font-weight: 600; }
+nav { display: flex; align-items: center; gap: 16px; color: #475569; font-size: 13.5px; font-weight: 600; flex-wrap: nowrap; }
+nav a { white-space: nowrap; flex-shrink: 0; transition: color 0.2s; }
 nav a:hover { color: var(--blue); }
-.actions { display: flex; gap: 10px; }
-.icon-btn { width: 40px; height: 40px; border: 1px solid var(--line); background: white; border-radius: 12px; color: var(--ink); display: grid; place-items: center; font-size: 16px; }
-.icon-btn:hover { border-color: var(--blue); color: var(--blue); }
-.hero { padding: 48px 0 24px; background: radial-gradient(circle at 80% 20%, #eef2ff 0%, transparent 40%); }
-h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -1.5px; margin: 12px 0 12px; font-weight: 900; }
-h1 em { font-style: normal; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.hero p { color: var(--muted); font-size: 15px; max-width: 600px; margin-bottom: 16px; }
-.workspace { padding: 16px 0 32px; }
-.work-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-.work-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
-.work-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
-.status { font-size: 12px; font-weight: 700; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 30px; }
-.work-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 360px; }
-.tool-sidebar { padding: 20px 16px; border-right: 1px solid var(--line); background: #f8fafc; }
-.tool-sidebar label { display: block; font-size: 11px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; margin: 0 8px 12px; }
-.tool-choice { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; border: 1px solid transparent; background: transparent; color: var(--ink); padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 4px; transition: all 0.2s; }
-.tool-choice .mini { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #e0f2fe; color: var(--blue); font-size: 16px; }
-.tool-choice.active, .tool-choice:hover { background: white; border-color: #cbd5e1; color: var(--blue); box-shadow: var(--shadow-sm); }
-.work-main { padding: 24px; min-width: 0; }
-.selected-tool { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-.selected-tool .big-icon { width: 48px; height: 48px; border-radius: 14px; background: #ffe4e6; color: #e11d48; display: grid; place-items: center; font-size: 24px; font-weight: 800; }
-.selected-tool h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
-.selected-tool p { margin: 0; color: var(--muted); font-size: 13px; }
-.drop { border: 2px dashed #93c5fd; background: #f0f9ff; border-radius: 18px; min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 8px; }
-.cloud { font-size: 34px; color: var(--blue); }
-.drop strong { font-size: 14px; color: var(--ink); font-weight: 700; }
-.drop small { font-size: 12px; color: var(--muted); }
-.drop-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.icon-btn { width: 36px; height: 36px; border: 1px solid transparent; background: transparent; border-radius: 10px; color: #334155; display: grid; place-items: center; font-size: 16px; transition: all 0.2s; }
+.icon-btn:hover { background: #f1f5f9; border-color: #e2e8f0; color: var(--blue); }
+.menu-btn { display: none; }
+.tab-strip { padding: 14px 0 4px; }
+.tab-strip .tool-sidebar { display: flex; flex-direction: row; align-items: center; gap: 6px; overflow-x: auto; overflow-y: hidden; max-height: none; max-width: 780px; margin: 0 auto; padding: 6px; border: 1px solid #e6eaf2; border-radius: 999px; background: #ffffff; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tab-strip .tool-sidebar::-webkit-scrollbar { display: none; }
+.tab-strip .tool-sidebar label { display: none; }
+.tab-strip .tool-sidebar .tool-choice { flex: 0 0 auto; width: auto; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent; background: transparent; color: #0f172a; padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; margin: 0; box-shadow: none; transition: all 0.2s ease; }
+.tab-strip .tool-sidebar .tool-choice .mini { width: auto; height: auto; border-radius: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: inherit; font-size: 14px; }
+.tab-strip .tool-sidebar .tool-choice:hover { background: #f1f5f9; border-color: transparent; color: var(--blue); }
+.tab-strip .tool-sidebar .tool-choice.active { background: linear-gradient(135deg, #2563eb 0%, #6366f1 55%, #7c3aed 100%); border-color: transparent; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
+.hero { padding: 14px 0 8px; }
+.hero .wrap { max-width: 780px; padding: 0; }
+h1 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.15; letter-spacing: -1px; margin: 4px 0 6px; font-weight: 900; color: #0f172a; }
+h1 em { font-style: normal; background: linear-gradient(135deg, #2563eb, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); font-size: 14px; max-width: 620px; margin: 0 0 6px; line-height: 1.55; }
+.workspace { padding: 8px 0 28px; }
+.work-card { background: var(--card); border: 1px solid #e6eaf2; border-radius: 24px; box-shadow: var(--shadow); max-width: 780px; margin: 0 auto; overflow: hidden; }
+.work-head { padding: 14px 24px; border-bottom: 1px solid #eef2f7; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.work-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
+.status { font-size: 12px; font-weight: 700; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.work-card .work-body { display: block; min-height: 0; }
+.work-main { padding: 26px; min-width: 0; }
+.selected-tool { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.selected-tool .big-icon { width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(135deg, #eff6ff, #f3e8ff); border: 1px solid #e0e7ff; color: #3b82f6; display: grid; place-items: center; font-size: 24px; font-weight: 800; flex-shrink: 0; }
+.selected-tool h3 { margin: 0 0 4px; font-size: 21px; font-weight: 800; color: #0f172a; letter-spacing: -0.4px; }
+.selected-tool p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.drop { border: 2px dashed #c7d2fe; background: linear-gradient(180deg, #eff6ff 0%, #f5f3ff 100%); border-radius: 20px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; gap: 8px; transition: all 0.2s ease; }
+.drop.drag { background: linear-gradient(180deg, #e0ecff 0%, #ede9fe 100%); border-color: #4f46e5; }
+.cloud { display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+.drop strong { font-size: 18px; color: #0f172a; font-weight: 800; letter-spacing: -0.3px; }
+.drop small { font-size: 13px; color: var(--muted); }
+.drop-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 .file-input { display: none; }
-.file-list { display: grid; gap: 10px; margin-top: 16px; }
-.file-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.file-list { display: grid; gap: 10px; margin-top: 14px; }
+.file-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; box-shadow: var(--shadow-sm); }
+.file-badge { background: #eef2ff; color: #3b82f6; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; }
 .file-meta { min-width: 0; flex: 1; }
 .file-meta strong { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
 .file-meta small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
 .remove { border: 0; background: transparent; color: #94a3b8; font-size: 20px; cursor: pointer; }
-.settings { display: none; }
-.primary { border: 0; background: linear-gradient(135deg, var(--blue), #4f46e5); color: white; border-radius: 12px; padding: 12px 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(23, 105, 255, 0.35); }
-.primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
-.secondary { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 12px; padding: 11px 18px; font-weight: 700; cursor: pointer; }
-.process-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-.process-row .primary { flex: 1; min-width: 160px; }
+.remove:hover { color: #ef4444; }
+.work-card .settings { display: none; flex-direction: column; align-items: stretch; gap: 12px; margin: 20px 0 4px; }
+.work-card .settings::before { content: "Page Settings"; display: block; font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px; }
+.work-card .settings label { display: block; width: 100%; font-size: 13px; color: #1e293b; font-weight: 700; }
+.work-card .settings label::before { content: "⚙ "; font-size: 13px; color: #64748b; }
+.work-card .settings #pageSizeLabel::before { content: "📄 "; }
+.work-card .settings #rangeLabel::before { content: "📑 "; }
+.work-card .settings #watermarkLabel::before { content: "◈ "; }
+.work-card .settings label.inline-check, .work-card .settings label:has(input[type="checkbox"]) { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.work-card .settings label.inline-check::before, .work-card .settings label:has(input[type="checkbox"])::before { content: none; }
+.work-card .settings select, .work-card .settings input[type="text"], .work-card .settings input[type="password"], .work-card .settings input[type="number"] { display: block; width: 100%; margin-top: 6px; border: 1px solid #dbe2ee; border-radius: 12px; padding: 11px 14px; background: var(--card); color: var(--ink); font-size: 14px; outline: 0; }
+.work-card .settings select:focus, .work-card .settings input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.primary { border: 0; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #ffffff; border-radius: 12px; padding: 12px 20px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(79, 70, 229, 0.36); }
+.primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.secondary { border: 1px solid #dbe2ee; background: #ffffff; color: #0f172a; border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+.process-row { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.process-row .primary { width: 100%; border-radius: 14px; padding: 14px 20px; font-size: 15px; }
+.process-row .secondary { width: 100%; border-radius: 14px; padding: 12px 18px; }
 .progress-wrap { height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-top: 16px; display: none; }
-.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--purple)); }
+.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--purple)); transition: width 0.25s; }
 .result { display: none; margin-top: 20px; border: 1px solid #a7f3d0; background: #ecfdf5; border-radius: 16px; padding: 18px; }
 .result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .result-head strong { font-size: 15px; color: #065f46; font-weight: 800; }
 .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; margin-top: 16px; }
-.preview-item { border: 1px solid #cbd5e1; background: white; border-radius: 12px; overflow: hidden; }
+.preview-item { border: 1px solid #cbd5e1; background: #ffffff; border-radius: 12px; overflow: hidden; }
 .preview-item img, .preview-item canvas { width: 100%; height: 150px; object-fit: contain; background: #f8fafc; display: block; }
 .preview-item .preview-name { font-size: 11px; padding: 8px; overflow-wrap: anywhere; color: #334155; font-weight: 600; }
-.preview-item a { display: block; margin: 0 8px 8px; text-align: center; background: var(--blue); color: white; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 700; }
-footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 32px 0 20px; font-size: 12px; }
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); background: #0f172a; color: white; padding: 12px 20px; border-radius: 30px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 100; box-shadow: var(--shadow-lg); }
+.preview-item a { display: block; margin: 0 8px 8px; text-align: center; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #ffffff; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 700; }
+.notice { display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; font-size: 12.5px; color: #475569; line-height: 1.5; margin: 18px 0 0; }
+.notice strong { color: #0f172a; }
+footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 40px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
+.footer-brand p { font-size: 12px; color: #94a3b8; line-height: 1.7; max-width: 280px; margin-top: 12px; }
+footer .brand { color: #ffffff; }
+footer .brand .accent { color: #60a5fa; }
+.footer-col strong { font-size: 13px; display: block; margin-bottom: 14px; font-weight: 800; color: #ffffff; }
+.footer-col a { display: block; color: #94a3b8; font-size: 12px; margin: 10px 0; transition: color 0.2s; }
+.footer-col a:hover { color: #ffffff; }
+.copyright { border-top: 1px solid #1e293b; margin-top: 32px; padding-top: 20px; color: #64748b; font-size: 11px; display: flex; justify-content: space-between; gap: 16px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); background: #0f172a; color: #ffffff; padding: 12px 20px; border-radius: 30px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 100; box-shadow: var(--shadow-lg); max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.dark header { background: rgba(17, 24, 39, 0.94); border-color: #1f2937; }
+body.dark .icon-btn { color: #cbd5e1; background: transparent; }
+body.dark .icon-btn:hover { background: #1e293b; border-color: #334155; color: #60a5fa; }
+body.dark .work-card, body.dark .tab-strip .tool-sidebar { background: #111827; border-color: #1f2937; }
+body.dark .work-head { border-color: #1f2937; }
+body.dark .work-head h2, body.dark .selected-tool h3, body.dark .drop strong, body.dark .work-card .settings::before, body.dark .work-card .settings label, body.dark .notice strong, body.dark .brand, body.dark h1 { color: #f8fafc; }
+body.dark .brand .accent { color: #60a5fa; }
+body.dark .tab-strip .tool-sidebar .tool-choice { background: transparent; border-color: transparent; color: #e2e8f0; }
+body.dark .tab-strip .tool-sidebar .tool-choice:hover { background: #1e293b; border-color: transparent; color: #93c5fd; }
+body.dark .tab-strip .tool-sidebar .tool-choice.active { background: linear-gradient(135deg, #2563eb 0%, #6366f1 55%, #7c3aed 100%); border-color: transparent; color: #ffffff; }
+body.dark .drop { background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%); border-color: #3b82f6; }
+body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; }
+@media (max-width: 980px) {
+  nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--card); padding: 16px 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 12px; box-shadow: var(--shadow); z-index: 49; }
+  nav.open { display: flex; }
+  .menu-btn { display: grid; }
+  .hero .wrap { padding: 0 20px; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+}
 @media (max-width: 640px) {
-  .hero { padding: 24px 0 12px; }
-  .work-body { grid-template-columns: 1fr; }
-  .tool-sidebar { display: flex; overflow-x: auto; padding: 10px; background: white; border-right: 0; border-bottom: 1px solid var(--line); }
-  .tool-sidebar label { display: none; }
-  .tool-choice { min-width: max-content; padding: 8px 10px; font-size: 12px; margin-bottom: 0; }
-  .work-main { padding: 16px; }
+  .wrap { padding: 0 14px; }
+  header { height: 58px; }
+  .brand { font-size: 16px; gap: 8px; }
+  .logo { width: 32px; height: 32px; border-radius: 9px; }
+  nav { top: 58px; }
+  .tab-strip { padding: 12px 0 4px; }
+  .tab-strip .tool-sidebar { padding: 5px; }
+  .hero { padding: 10px 0 6px; }
+  .hero .wrap { padding: 0 14px; }
+  .work-card { border-radius: 22px; }
+  .work-head { padding: 14px 16px; }
+  .work-main { padding: 18px 16px; }
+  .drop { min-height: 175px; padding: 22px 16px; }
+  .drop strong { font-size: 16px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .copyright { flex-direction: column; text-align: center; }
 }
 </style>
 <style>
@@ -133,8 +195,8 @@ footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 32px 0 
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><span class="logo">▤</span><span>Quick PDF <span class="accent">Tools</span></span></a>
-    <nav>
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="12.5" width="12" height="6.5" rx="2" fill="#ffffff"/><text x="10" y="17.2" text-anchor="middle" font-size="4.8" font-weight="900" font-family="system-ui, sans-serif" fill="#4f46e5">PDF</text></svg></span><span>Quick PDF <span class="accent">Tools</span></span></a>
+    <nav id="nav">
       <a href="/">Home</a>
       <a href="/jpg-to-pdf">JPG to PDF</a>
       <a href="/pdf-to-jpg">PDF to JPG</a>
@@ -146,12 +208,26 @@ footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 32px 0 
       <a href="/terms">Terms</a>
     </nav>
     <div class="actions">
+      <button class="icon-btn" aria-label="Search tools" onclick="window.location.href='/#tools'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 
 <main>
+  <div class="tab-strip">
+    <div class="wrap">
+      <aside class="tool-sidebar">
+        <label>Tool</label>
+        <button class="tool-choice" data-tool="jpgpdf"><span class="mini">▧</span> JPG to PDF</button>
+        <button class="tool-choice active" data-tool="pdfjpg"><span class="mini">▤</span> PDF to JPG</button>
+        <button class="tool-choice" data-tool="merge"><span class="mini">＋</span> Merge PDF</button>
+        <button class="tool-choice" data-tool="compress"><span class="mini">⇩</span> Compress PDF</button>
+      </aside>
+    </div>
+  </div>
+
   <section class="hero">
     <div class="wrap">
       <h1>Convert <em>PDF to JPG</em> Online</h1>
@@ -170,14 +246,6 @@ footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 32px 0 
           <span class="status" id="engineStatus">Ready to use</span>
         </div>
         <div class="work-body">
-          <aside class="tool-sidebar">
-            <label>Tool</label>
-            <button class="tool-choice" data-tool="jpgpdf"><span class="mini">▧</span> JPG to PDF</button>
-            <button class="tool-choice active" data-tool="pdfjpg"><span class="mini">▤</span> PDF to JPG</button>
-            <button class="tool-choice" data-tool="merge"><span class="mini">＋</span> Merge PDF</button>
-            <button class="tool-choice" data-tool="compress"><span class="mini">⇩</span> Compress PDF</button>
-            <button class="tool-choice" data-tool="wordpdf"><span class="mini">W</span> Word to PDF</button>
-          </aside>
           <div class="work-main">
             <div class="selected-tool">
               <span class="big-icon" id="activeIcon">▤</span>
@@ -188,7 +256,7 @@ footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 32px 0 
             </div>
             
             <div class="drop" id="dropZone">
-              <div class="cloud">☁</div>
+              <div class="cloud" aria-hidden="true"><svg width="64" height="52" viewBox="0 0 64 54" fill="none"><defs><linearGradient id="cloudGrad" x1="12" y1="8" x2="52" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient><linearGradient id="plusGrad" x1="22" y1="26" x2="42" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M48.5 21.2A14.5 14.5 0 0 0 20.6 17 11 11 0 0 0 13 37.5h35a10 10 0 0 0 .5-16.3Z" fill="url(#cloudGrad)"/><circle cx="32" cy="37" r="10.5" fill="url(#plusGrad)" stroke="#ffffff" stroke-width="2.5"/><path d="M32 32.5v9M27.5 37h9" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
               <strong id="dropTitle">Drag & drop your PDF files here</strong>
               <small id="dropSub">PDF files only · Each page becomes a JPG image</small>
               <div class="drop-actions">
@@ -222,6 +290,7 @@ footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 32px 0 
               </div>
               <div class="preview-grid" id="previewGrid"></div>
             </div>
+            <p class="notice"><span aria-hidden="true">🔒</span> <span><strong>100% Secure &amp; Private:</strong> Files stay locally in your browser. No data leaves your device.</span></p>
           </div>
         </div>
       </div>
@@ -261,16 +330,36 @@ footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 32px 0 
 </section>
 </main>
 
-<footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-    <span>© 2026 Quick PDF Tools. All rights reserved.</span>
-    <div style="display:flex; gap:20px; flex-wrap:wrap;">
-      <a href="/">Home</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/sitemap.xml" target="_blank">Sitemap</a>
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="12.5" width="12" height="6.5" rx="2" fill="#ffffff"/><text x="10" y="17.2" text-anchor="middle" font-size="4.8" font-weight="900" font-family="system-ui, sans-serif" fill="#4f46e5">PDF</text></svg></span><span>Quick PDF <span class="accent">Tools</span></span></a>
+        <p>Simple, fast, and accessible tools to help you work with PDF documents from anywhere.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Quick Links</strong>
+        <a href="/">Home</a>
+        <a href="/#tools">All Tools</a>
+        <a href="/#categories">Categories</a>
+        <a href="/about">About</a>
+      </div>
+      <div class="footer-col">
+        <strong>Legal</strong>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <strong>Help &amp; Support</strong>
+        <a href="/contact">Contact Us</a>
+        <a href="/#tools">FAQs</a>
+        <a href="/contact">Send Feedback</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Quick PDF Tools. All rights reserved.</span>
+      <span>Made for simpler PDF workflows.</span>
     </div>
   </div>
 </footer>

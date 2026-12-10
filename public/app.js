@@ -1,131 +1,333 @@
-/* Quick PDF Tools - shared script for the homepage and all tool pages.
+/* Quick PDF Tools - shared script for the homepage and all 20 standalone tool pages.
    File location: public/app.js */
 
 const $ = (id) => document.getElementById(id);
 const IS_TOOL_PAGE = Boolean(window.INITIAL_TOOL);
+const BASE_URL = 'https://quick-pdf-tools-2zxk.vercel.app';
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
-const PDFLIB_URL = 'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+const PDFLIB_URL = 'https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js';
 const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const JSZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
 
-/* ---------- Tools that work ---------- */
+/* ---------- All 20 Client-Side Tools ---------- */
 const toolConfig = {
-  jpgpdf: {
-    title: 'JPG to PDF', mini: '▧', icon: '▧', path: '/jpg-to-pdf',
-    desc: 'Convert one or more images into a single PDF document.',
-    accept: 'image/jpeg,image/png,image/webp', multiple: true,
-    drop: 'Drag & drop your images here',
-    sub: 'JPG, PNG, or WEBP · Select multiple images at once',
-    button: 'Convert to PDF →', options: ['pageSize']
-  },
-  pdfjpg: {
-    title: 'PDF to JPG', mini: '▤', icon: '▤', path: '/pdf-to-jpg',
-    desc: 'Convert each PDF page into a JPG image you can preview and download.',
-    accept: 'application/pdf,.pdf', multiple: true,
-    drop: 'Drag & drop your PDF files here',
-    sub: 'PDF files only · Each page becomes a JPG image',
-    button: 'Convert to JPG →', options: []
-  },
   merge: {
-    title: 'Merge PDF', mini: '＋', icon: '＋', path: '/merge-pdf',
-    desc: 'Combine multiple PDF documents into one file.',
+    title: 'Merge PDF', mini: '＋', icon: '＋', path: '/merge-pdf', category: 'organize',
+    desc: 'Combine multiple PDF documents into one single organized file.',
+    seoTitle: 'Merge PDF — Combine Multiple PDF Documents Free | Quick PDF Tools',
+    seoDesc: 'Combine multiple PDF files into one single document securely in your browser. Fast, free, and private PDF merger.',
     accept: 'application/pdf,.pdf', multiple: true,
     drop: 'Drag & drop PDF files here',
     sub: 'PDF files only · Select at least two documents',
     button: 'Merge PDFs →', options: []
   },
-  compress: {
-    title: 'Compress PDF', mini: '⇩', icon: '⇩', path: '/compress-pdf',
-    desc: 'Reduce file size by turning each page into an optimized image.',
-    accept: 'application/pdf,.pdf', multiple: false,
-    drop: 'Choose a PDF to compress',
-    sub: 'PDF files only · Text in the result cannot be selected',
-    button: 'Compress PDF →', options: []
-  },
   split: {
-    title: 'Split PDF', mini: '✂', icon: '✂', path: '/split-pdf',
+    title: 'Split PDF', mini: '✂', icon: '✂', path: '/split-pdf', category: 'organize',
     desc: 'Save page ranges as separate PDF files. Example: 1-3,4-6 makes two files.',
+    seoTitle: 'Split PDF — Extract Page Ranges Free | Quick PDF Tools',
+    seoDesc: 'Split a PDF into separate files by page ranges. Free, fast, and private directly in your browser.',
     accept: 'application/pdf,.pdf', multiple: false,
     drop: 'Choose a PDF to split',
     sub: 'PDF files only · Enter page ranges below',
     button: 'Split PDF →', options: ['range'], placeholder: '1-3,4-6'
   },
-  rotate: {
-    title: 'Rotate PDF', mini: '⟳', icon: '⟳', path: null,
-    desc: 'Rotate all pages of a PDF by 90 degrees.',
+  compress: {
+    title: 'Compress PDF', mini: '⇩', icon: '⇩', path: '/compress-pdf', category: 'optimize',
+    desc: 'Reduce PDF file size directly in your browser for faster sharing.',
+    seoTitle: 'Compress PDF — Reduce PDF File Size Online Free | Quick PDF Tools',
+    seoDesc: 'Shrink large PDF files quickly in your browser without uploading documents to external servers.',
     accept: 'application/pdf,.pdf', multiple: false,
-    drop: 'Choose a PDF to rotate', sub: 'PDF files only',
-    button: 'Rotate PDF →', options: []
+    drop: 'Choose a PDF to compress',
+    sub: 'PDF files only · Optimized page compression',
+    button: 'Compress PDF →', options: []
+  },
+  pdfjpg: {
+    title: 'PDF to JPG', mini: '▤', icon: '▤', path: '/pdf-to-jpg', category: 'convert',
+    desc: 'Convert each PDF page into a crisp JPG image you can preview and download.',
+    seoTitle: 'PDF to JPG — Convert PDF Pages to JPG Images Free | Quick PDF Tools',
+    seoDesc: 'Turn PDF pages into high-quality JPG images locally in your browser. Download individual pages or all at once.',
+    accept: 'application/pdf,.pdf', multiple: true,
+    drop: 'Drag & drop your PDF files here',
+    sub: 'PDF files only · Each page becomes a JPG image',
+    button: 'Convert to JPG →', options: []
+  },
+  jpgpdf: {
+    title: 'JPG to PDF', mini: '▧', icon: '▧', path: '/jpg-to-pdf', category: 'convert',
+    desc: 'Convert one or more JPG, PNG, or WEBP images into a single PDF document.',
+    seoTitle: 'JPG to PDF — Free Online JPG to PDF Converter | Quick PDF Tools',
+    seoDesc: 'Convert JPG, PNG, and WEBP images into a single PDF document online for free. Fast, private, browser-based.',
+    accept: 'image/jpeg,image/png,image/webp', multiple: true,
+    drop: 'Drag & drop your images here',
+    sub: 'JPG, PNG, or WEBP · Select multiple images at once',
+    button: 'Convert to PDF →', options: ['pageSize']
+  },
+  rotate: {
+    title: 'Rotate PDF', mini: '⟳', icon: '⟳', path: '/rotate-pdf', category: 'organize',
+    desc: 'Rotate PDF pages clockwise by 90°, 180°, or 270° cleanly.',
+    seoTitle: 'Rotate PDF — Rotate PDF Pages Online Free | Quick PDF Tools',
+    seoDesc: 'Fix upside-down or sideways PDF pages permanently in your browser. Rotate PDFs by 90, 180, or 270 degrees for free.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose a PDF to rotate',
+    sub: 'PDF files only · Select rotation angle below',
+    button: 'Rotate PDF →', options: ['rotate']
   },
   organize: {
-    title: 'Organize Pages', mini: '▦', icon: '▦', path: null,
-    desc: 'Create a PDF with pages in the order you type, for example 3,1,2.',
+    title: 'Organize Pages', mini: '▦', icon: '▦', path: '/organize-pdf', category: 'organize',
+    desc: 'Reorder PDF pages in the exact sequence you type, e.g. 3,1,2.',
+    seoTitle: 'Organize PDF Pages — Reorder Pages Online Free | Quick PDF Tools',
+    seoDesc: 'Rearrange and reorder PDF pages in any sequence directly inside your browser without uploading files.',
     accept: 'application/pdf,.pdf', multiple: false,
-    drop: 'Choose a PDF', sub: 'PDF files only · Enter pages in the order you want',
+    drop: 'Choose a PDF to reorder',
+    sub: 'PDF files only · Enter pages in your desired order',
     button: 'Organize Pages →', options: ['range'], placeholder: '3,1,2'
   },
   delete: {
-    title: 'Delete PDF Pages', mini: '⌫', icon: '⌫', path: null,
-    desc: 'Remove the page numbers or ranges you enter.',
+    title: 'Delete PDF Pages', mini: '⌫', icon: '⌫', path: '/delete-pdf-pages', category: 'organize',
+    desc: 'Remove unwanted page numbers or page ranges from your PDF.',
+    seoTitle: 'Delete PDF Pages — Remove Pages from PDF Free | Quick PDF Tools',
+    seoDesc: 'Remove blank or unwanted pages from any PDF document securely in your browser.',
     accept: 'application/pdf,.pdf', multiple: false,
-    drop: 'Choose a PDF', sub: 'PDF files only · Enter pages to remove below',
+    drop: 'Choose a PDF to edit',
+    sub: 'PDF files only · Enter pages to remove below',
     button: 'Delete Pages →', options: ['range'], placeholder: '2,5-7'
   },
   extract: {
-    title: 'Extract PDF Pages', mini: '⇱', icon: '⇱', path: null,
-    desc: 'Keep only the page numbers or ranges you enter.',
+    title: 'Extract PDF Pages', mini: '⇱', icon: '⇱', path: '/extract-pages', category: 'organize',
+    desc: 'Extract and save only the page numbers or ranges you need.',
+    seoTitle: 'Extract PDF Pages — Save Selected Pages Free | Quick PDF Tools',
+    seoDesc: 'Pull specific pages out of a PDF document into a clean new PDF file right in your browser.',
     accept: 'application/pdf,.pdf', multiple: false,
-    drop: 'Choose a PDF', sub: 'PDF files only · Enter pages to keep below',
+    drop: 'Choose a PDF',
+    sub: 'PDF files only · Enter pages to keep below',
     button: 'Extract Pages →', options: ['range'], placeholder: '1,3-5'
   },
   watermark: {
-    title: 'Add Watermark', mini: '◈', icon: '◈', path: null,
-    desc: 'Stamp text across every page of a PDF.',
+    title: 'Add Watermark', mini: '◈', icon: '◈', path: '/add-watermark', category: 'edit',
+    desc: 'Stamp custom diagonal watermark text across every page of a PDF.',
+    seoTitle: 'Add Watermark to PDF — Stamp PDF Text Online Free | Quick PDF Tools',
+    seoDesc: 'Add custom text watermarks across every page of a PDF document securely in your browser.',
     accept: 'application/pdf,.pdf', multiple: false,
-    drop: 'Choose a PDF', sub: 'PDF files only · Enter watermark text below',
+    drop: 'Choose a PDF',
+    sub: 'PDF files only · Enter watermark text below',
     button: 'Add Watermark →', options: ['watermark']
   },
-  numbers: {
-    title: 'Page Numbers', mini: '№', icon: '№', path: null,
-    desc: 'Add page numbers to the bottom of each PDF page.',
+  protect: {
+    title: 'Protect PDF', mini: '🔒', icon: '🔒', path: '/protect-pdf', category: 'security',
+    desc: 'Encrypt a PDF with a user-defined password to restrict unauthorized opening.',
+    seoTitle: 'Protect PDF — Encrypt PDF with Password Free | Quick PDF Tools',
+    seoDesc: 'Password-protect and encrypt PDF files directly in your browser. Zero server uploads for maximum confidentiality.',
     accept: 'application/pdf,.pdf', multiple: false,
-    drop: 'Choose a PDF', sub: 'PDF files only',
-    button: 'Add Page Numbers →', options: []
+    drop: 'Choose a PDF to encrypt',
+    sub: 'PDF files only · Set a strong password below',
+    button: 'Protect PDF →', options: ['passwordProtect']
+  },
+  unlock: {
+    title: 'Unlock PDF', mini: '🔓', icon: '🔓', path: '/unlock-pdf', category: 'security',
+    desc: 'Remove password protection from an encrypted PDF using its current password.',
+    seoTitle: 'Unlock PDF — Remove PDF Password Online Free | Quick PDF Tools',
+    seoDesc: 'Remove password restrictions from your encrypted PDF documents in your browser using your current password.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose an encrypted PDF',
+    sub: 'PDF files only · Enter the current PDF password below',
+    button: 'Unlock PDF →', options: ['passwordUnlock']
+  },
+  numbers: {
+    title: 'Add Page Numbers', mini: '№', icon: '№', path: '/add-page-numbers', category: 'edit',
+    desc: 'Insert customizable page numbers with position, font size, and starting number.',
+    seoTitle: 'Add Page Numbers to PDF — Customize Position & Size Free | Quick PDF Tools',
+    seoDesc: 'Add page numbers to any PDF with custom position, font size, and starting page number directly in your browser.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose a PDF to number',
+    sub: 'PDF files only · Customize page number options below',
+    button: 'Add Page Numbers →', options: ['numbers']
+  },
+  sign: {
+    title: 'Sign PDF', mini: '✍', icon: '✍', path: '/sign-pdf', category: 'security',
+    desc: 'Draw, type, or upload a signature and click anywhere on the PDF preview to place it.',
+    seoTitle: 'Sign PDF — Draw, Type or Upload Signature Free | Quick PDF Tools',
+    seoDesc: 'Sign PDF documents online for free by drawing, typing, or uploading your signature completely inside your browser.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose a PDF to sign',
+    sub: 'PDF files only · Create your signature and click preview to position',
+    button: 'Sign PDF →', options: ['sign']
+  },
+  crop: {
+    title: 'Crop PDF', mini: '◰', icon: '◰', path: '/crop-pdf', category: 'edit',
+    desc: 'Trim white margins or set custom crop margins around your PDF pages.',
+    seoTitle: 'Crop PDF — Trim PDF Page Margins Online Free | Quick PDF Tools',
+    seoDesc: 'Crop PDF margins and trim unwanted whitespace from every page directly inside your browser.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose a PDF to crop',
+    sub: 'PDF files only · Set Top, Right, Bottom, and Left trim margins below',
+    button: 'Crop PDF →', options: ['crop']
+  },
+  grayscale: {
+    title: 'Grayscale PDF', mini: '◐', icon: '◐', path: '/grayscale-pdf', category: 'optimize',
+    desc: 'Convert colored PDF pages into clean black-and-white grayscale to save printer ink.',
+    seoTitle: 'Grayscale PDF — Convert Color PDF to Black & White Free | Quick PDF Tools',
+    seoDesc: 'Convert color PDF documents into crisp black-and-white grayscale PDFs in your browser to reduce ink usage.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose a color PDF',
+    sub: 'PDF files only · Converts pages into clean grayscale',
+    button: 'Convert to Grayscale →', options: []
+  },
+  pdfpng: {
+    title: 'PDF to PNG', mini: '🖼', icon: '🖼', path: '/pdf-to-png', category: 'convert',
+    desc: 'Convert PDF pages into sharp high-resolution PNG images with ZIP download.',
+    seoTitle: 'PDF to PNG — High-Resolution PDF to PNG Converter Free | Quick PDF Tools',
+    seoDesc: 'Export PDF pages as crisp high-resolution PNG images right in your browser. Download single pages or a full ZIP.',
+    accept: 'application/pdf,.pdf', multiple: true,
+    drop: 'Drag & drop your PDF files here',
+    sub: 'PDF files only · Outputs high-resolution PNG images & ZIP',
+    button: 'Convert to PNG →', options: []
+  },
+  pngpdf: {
+    title: 'PNG to PDF', mini: '▣', icon: '▣', path: '/png-to-pdf', category: 'convert',
+    desc: 'Combine one or more PNG images into a single lossless PDF document.',
+    seoTitle: 'PNG to PDF — Convert PNG Images to PDF Online Free | Quick PDF Tools',
+    seoDesc: 'Convert multiple PNG images into one clean PDF document directly in your browser with page size options.',
+    accept: 'image/png,.png', multiple: true,
+    drop: 'Drag & drop your PNG images here',
+    sub: 'PNG files only · Reorder images before converting',
+    button: 'Convert PNGs to PDF →', options: ['pageSize']
+  },
+  flatten: {
+    title: 'Flatten PDF', mini: '⊟', icon: '⊟', path: '/flatten-pdf', category: 'optimize',
+    desc: 'Lock interactive form fields, annotations, and layers so the PDF cannot be edited.',
+    seoTitle: 'Flatten PDF — Lock Form Fields & Annotations Free | Quick PDF Tools',
+    seoDesc: 'Flatten fillable PDF forms, annotations, and layers into a non-editable document securely in your browser.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose a PDF to flatten',
+    sub: 'PDF files only · Choose flattening mode below',
+    button: 'Flatten PDF →', options: ['flatten']
+  },
+  metadata: {
+    title: 'Edit PDF Metadata', mini: '🏷', icon: '🏷', path: '/edit-pdf-metadata', category: 'edit',
+    desc: 'View and modify PDF Title, Author, Subject, and Keywords properties.',
+    seoTitle: 'Edit PDF Metadata — View & Update Title, Author & Keywords Free | Quick PDF Tools',
+    seoDesc: 'Inspect and update PDF document properties including Title, Author, Subject, and Keywords in your browser.',
+    accept: 'application/pdf,.pdf', multiple: false,
+    drop: 'Choose a PDF to inspect metadata',
+    sub: 'PDF files only · Existing metadata auto-fills once selected',
+    button: 'Save Metadata →', options: ['metadata']
   }
 };
 
-/* Homepage tool cards */
+/* ---------- Homepage Cards (all 20 tools) ---------- */
 const toolData = [
-  { name: 'Merge PDF', desc: 'Combine multiple PDFs', icon: '▤', color: 'red', key: 'merge' },
-  { name: 'Split PDF', desc: 'Save page ranges as new PDFs', icon: '✂', color: 'orange', key: 'split' },
-  { name: 'Compress PDF', desc: 'Reduce file size', icon: '⇩', color: 'green', key: 'compress' },
-  { name: 'PDF to JPG', desc: 'Convert PDF pages to images', icon: '▧', color: 'purple', key: 'pdfjpg' },
-  { name: 'JPG to PDF', desc: 'Convert images to PDF', icon: '▧', color: 'orange', key: 'jpgpdf' },
-  { name: 'Rotate PDF', desc: 'Rotate PDF pages', icon: '⟳', color: 'cyan', key: 'rotate' },
-  { name: 'Organize Pages', desc: 'Reorder PDF pages', icon: '▦', color: 'purple', key: 'organize' },
-  { name: 'Delete PDF Pages', desc: 'Remove unwanted pages', icon: '⌫', color: 'pink', key: 'delete' },
-  { name: 'Extract PDF Pages', desc: 'Save selected pages', icon: '⇱', color: 'blue', key: 'extract' },
-  { name: 'Add Watermark', desc: 'Watermark your PDF', icon: '◈', color: 'purple', key: 'watermark' },
-  { name: 'Page Numbers', desc: 'Number your pages', icon: '№', color: 'blue', key: 'numbers' }
+  { name: 'Merge PDF', desc: 'Combine multiple PDFs into one', color: 'red', key: 'merge', category: 'organize' },
+  { name: 'Split PDF', desc: 'Save page ranges as new PDFs', color: 'orange', key: 'split', category: 'organize' },
+  { name: 'Compress PDF', desc: 'Reduce PDF file size', color: 'green', key: 'compress', category: 'optimize' },
+  { name: 'PDF to JPG', desc: 'Convert PDF pages to JPG images', color: 'purple', key: 'pdfjpg', category: 'convert' },
+  { name: 'JPG to PDF', desc: 'Convert JPG/images to PDF', color: 'orange', key: 'jpgpdf', category: 'convert' },
+  { name: 'Rotate PDF', desc: 'Rotate pages 90°, 180°, or 270°', color: 'cyan', key: 'rotate', category: 'organize' },
+  { name: 'Organize Pages', desc: 'Reorder PDF pages freely', color: 'purple', key: 'organize', category: 'organize' },
+  { name: 'Delete PDF Pages', desc: 'Remove unwanted PDF pages', color: 'pink', key: 'delete', category: 'organize' },
+  { name: 'Extract PDF Pages', desc: 'Save selected pages only', color: 'blue', key: 'extract', category: 'organize' },
+  { name: 'Add Watermark', desc: 'Stamp text across every page', color: 'purple', key: 'watermark', category: 'edit' },
+  { name: 'Protect PDF', desc: 'Encrypt PDF with a password', color: 'red', key: 'protect', category: 'security' },
+  { name: 'Unlock PDF', desc: 'Remove PDF password protection', color: 'green', key: 'unlock', category: 'security' },
+  { name: 'Add Page Numbers', desc: 'Custom position, size & start', color: 'blue', key: 'numbers', category: 'edit' },
+  { name: 'Sign PDF', desc: 'Draw, type or upload signature', color: 'purple', key: 'sign', category: 'security' },
+  { name: 'Crop PDF', desc: 'Trim margins & page areas', color: 'orange', key: 'crop', category: 'edit' },
+  { name: 'Grayscale PDF', desc: 'Convert to black & white ink-saver', color: 'cyan', key: 'grayscale', category: 'optimize' },
+  { name: 'PDF to PNG', desc: 'Export high-res PNGs & ZIP', color: 'blue', key: 'pdfpng', category: 'convert' },
+  { name: 'PNG to PDF', desc: 'Combine PNG images into PDF', color: 'pink', key: 'pngpdf', category: 'convert' },
+  { name: 'Flatten PDF', desc: 'Lock forms, layers & annotations', color: 'green', key: 'flatten', category: 'optimize' },
+  { name: 'Edit PDF Metadata', desc: 'Update Title, Author & Keywords', color: 'cyan', key: 'metadata', category: 'edit' }
 ];
 
 /* ---------- State ---------- */
 let activeTool = 'jpgpdf';
+let activeCategoryFilter = 'all';
 let selectedFiles = [];
 let outputFiles = [];
 let outputUrls = [];
 let thumbUrls = [];
 let libsPromise = null;
+let jszipPromise = null;
 let toastTimer = null;
+let lastPdfPassword = null;
+
+/* Sign PDF state */
+let sigMode = 'draw';
+let sigUploadedBytes = null;
+let sigUploadedType = null;
+let sigPlaceX = 0.68;
+let sigPlaceY = 0.82;
+let sigPreviewPdf = null;
+let sigHasDrawn = false;
+
+/* ---------- Shared CSS injection for workspace controls & dark mode ---------- */
+function injectSharedStyles() {
+  if ($('qpt-shared-css')) return;
+  const style = document.createElement('style');
+  style.id = 'qpt-shared-css';
+  style.textContent = `
+    .tool-sidebar { max-height: 540px; overflow-y: auto; }
+    .settings { display: none; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin: 18px 0; }
+    .settings label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+    .settings label.inline-check { flex-direction: row; align-items: center; gap: 8px; }
+    .settings select,
+    .settings input[type="text"],
+    .settings input[type="password"],
+    .settings input[type="number"],
+    .settings input[type="range"] {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--card);
+      color: var(--ink);
+      outline: 0;
+      font-size: 13px;
+    }
+    .settings input[type="range"] { padding: 4px 0; border: 0; background: transparent; }
+    .settings select:focus,
+    .settings input:focus { border-color: var(--blue); }
+    .settings-panel { width: 100%; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: none; gap: 12px; flex-wrap: wrap; }
+    .meta-grid, .crop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; width: 100%; }
+    .sig-tabs { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; }
+    .sig-tab { padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sig-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .sig-pad-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .sig-canvas { background: #fff; border: 1px dashed #94a3b8; border-radius: 12px; width: 100%; max-width: 420px; height: 140px; touch-action: none; cursor: crosshair; display: block; }
+    .sig-preview-box { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .sig-preview-stage { position: relative; display: inline-block; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: crosshair; align-self: flex-start; }
+    .sig-preview-stage canvas { display: block; max-width: 100%; height: auto; }
+    .sig-marker { position: absolute; border: 2px solid var(--blue); background: rgba(23, 105, 255, 0.14); border-radius: 6px; pointer-events: none; transform: translate(-50%, -50%); padding: 2px 6px; font-size: 10px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+    .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .cat-pill { border: 1px solid var(--line); background: var(--card); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .cat-pill.active, .cat-pill:hover { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .category.active { border-color: var(--blue); box-shadow: var(--shadow); }
+    .zip-btn { background: #059669 !important; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3) !important; }
+    body.dark { --bg: #0b1120; --card: #111827; --soft: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --line: #1f2937; }
+    body.dark header { background: rgba(17, 24, 39, 0.88); }
+    body.dark .tool-sidebar { background: #0f172a; }
+    body.dark .tool-choice.active, body.dark .tool-choice:hover { background: #1e293b; border-color: #334155; }
+    body.dark .drop { background: #0f172a; border-color: #3b82f6; }
+    body.dark .file-row, body.dark .category, body.dark .searchbox, body.dark .icon-btn, body.dark .secondary, body.dark .preview-item { background: #111827; color: #f8fafc; border-color: #1f2937; }
+    body.dark .searchbox input { background: transparent; color: #f8fafc; }
+    body.dark .seo-block { color: #e2e8f0; }
+    body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+    body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary { color: #f8fafc; }
+    body.dark .seo-block p, body.dark .seo-block li { color: #94a3b8; }
+    body.dark .seo-block details { background: #0f172a; border-color: #1f2937; }
+    @media (max-width: 640px) {
+      .tool-sidebar { max-height: none; overflow-y: visible; }
+    }
+  `;
+  document.head.appendChild(style);
+}
 
 /* ---------- Small helpers ---------- */
 function setText(id, text) {
   const el = $(id);
   if (el) el.textContent = text;
 }
-function setDisplay(id, visible) {
+function setDisplay(id, visible, mode = '') {
   const el = $(id);
-  if (el) el.style.display = visible ? '' : 'none';
+  if (el) el.style.display = visible ? mode : 'none';
 }
 function setStatus(text) {
   setText('engineStatus', text);
@@ -148,7 +350,7 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
 }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -177,8 +379,37 @@ function keyForPath(path) {
 function badgeFor(f) {
   return f.name.toLowerCase().endsWith('.pdf') ? 'PDF' : (f.name.split('.').pop() || 'FILE').toUpperCase();
 }
+function setMetaTag(attr, name, content) {
+  if (!content) return;
+  let el = document.querySelector(`meta[${attr}="${name}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, name);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+function updateSeoMeta(key) {
+  const c = toolConfig[key];
+  if (!c || !c.path) return;
+  const fullUrl = BASE_URL + c.path;
+  if (c.seoTitle) document.title = c.seoTitle;
+  setMetaTag('name', 'description', c.seoDesc);
+  setMetaTag('property', 'og:title', c.seoTitle);
+  setMetaTag('property', 'og:description', c.seoDesc);
+  setMetaTag('property', 'og:url', fullUrl);
+  setMetaTag('name', 'twitter:title', c.seoTitle);
+  setMetaTag('name', 'twitter:description', c.seoDesc);
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
+  }
+  canonical.setAttribute('href', fullUrl);
+}
 
-/* ---------- Loading the PDF libraries (only when needed) ---------- */
+/* ---------- Loading the PDF & ZIP libraries ---------- */
 function loadScript(src) {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
@@ -201,13 +432,25 @@ function loadLibs() {
   }
   return libsPromise;
 }
+function loadJSZip() {
+  if (!jszipPromise) {
+    jszipPromise = (async () => {
+      if (!window.JSZip) await loadScript(JSZIP_URL);
+      return window.JSZip;
+    })().catch((err) => {
+      jszipPromise = null;
+      throw err;
+    });
+  }
+  return jszipPromise;
+}
 
 /* ---------- Building the sidebar and settings (same on every page) ---------- */
 function buildSidebar() {
   const sidebar = document.querySelector('.tool-sidebar');
   if (!sidebar) return;
   sidebar.querySelectorAll('.tool-choice').forEach((b) => b.remove());
-  ['jpgpdf', 'pdfjpg', 'merge', 'compress', 'split'].forEach((key) => {
+  Object.keys(toolConfig).forEach((key) => {
     const c = toolConfig[key];
     const btn = document.createElement('button');
     btn.className = 'tool-choice';
@@ -221,6 +464,7 @@ function buildSidebar() {
     sidebar.appendChild(btn);
   });
 }
+
 function buildSettings() {
   let box = $('settings');
   if (!box) {
@@ -239,11 +483,265 @@ function buildSettings() {
       </select>
     </label>
     <label id="rangeLabel">Pages (e.g. 1,3-5)
-      <input type="text" id="pageRange" placeholder="1,3-5" style="width:140px">
+      <input type="text" id="pageRange" placeholder="1,3-5" style="width:160px">
     </label>
     <label id="watermarkLabel">Watermark text
-      <input type="text" id="watermarkText" placeholder="CONFIDENTIAL" style="width:160px">
-    </label>`;
+      <input type="text" id="watermarkText" placeholder="CONFIDENTIAL" style="width:180px">
+    </label>
+    <label id="rotateLabel">Rotation angle
+      <select id="rotateAngle">
+        <option value="90">90° Clockwise</option>
+        <option value="180">180° Flip</option>
+        <option value="270">270° Clockwise (90° CCW)</option>
+      </select>
+    </label>
+    <div id="protectPanel" class="settings-panel">
+      <label style="flex:1;min-width:180px;">Set Password
+        <input type="password" id="protectPass" placeholder="Enter password">
+      </label>
+      <label style="flex:1;min-width:180px;">Confirm Password
+        <input type="password" id="protectPassConfirm" placeholder="Repeat password">
+      </label>
+    </div>
+    <div id="unlockPanel" class="settings-panel">
+      <label style="flex:1;min-width:220px;">Current PDF Password
+        <input type="password" id="unlockPass" placeholder="Enter current PDF password">
+      </label>
+    </div>
+    <div id="numbersPanel" class="settings-panel">
+      <label>Position
+        <select id="numPosition">
+          <option value="bottom-center">Bottom Center</option>
+          <option value="bottom-right">Bottom Right</option>
+          <option value="bottom-left">Bottom Left</option>
+          <option value="top-center">Top Center</option>
+          <option value="top-right">Top Right</option>
+          <option value="top-left">Top Left</option>
+        </select>
+      </label>
+      <label>Font size (pt)
+        <input type="number" id="numFontSize" value="12" min="8" max="36" style="width:90px">
+      </label>
+      <label>Starting number
+        <input type="number" id="numStart" value="1" min="1" max="99999" style="width:100px">
+      </label>
+    </div>
+    <div id="cropPanel" class="settings-panel">
+      <div class="crop-grid">
+        <label>Top margin (pt)
+          <input type="number" id="cropTop" value="36" min="0" max="400">
+        </label>
+        <label>Right margin (pt)
+          <input type="number" id="cropRight" value="36" min="0" max="400">
+        </label>
+        <label>Bottom margin (pt)
+          <input type="number" id="cropBottom" value="36" min="0" max="400">
+        </label>
+        <label>Left margin (pt)
+          <input type="number" id="cropLeft" value="36" min="0" max="400">
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;">
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCropPreset(36)">0.5 inch (36 pt)</button>
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCropPreset(72)">1 inch (72 pt)</button>
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCropPreset(0)">Reset 0 pt</button>
+      </div>
+    </div>
+    <div id="flattenPanel" class="settings-panel">
+      <label style="flex:1;min-width:240px;">Flattening mode
+        <select id="flattenMode">
+          <option value="forms">Flatten Form Fields (preserves selectable text)</option>
+          <option value="full">Full Page Flatten (locks forms, annotations & layers)</option>
+        </select>
+      </label>
+    </div>
+    <div id="metadataPanel" class="settings-panel">
+      <div class="meta-grid">
+        <label>Document Title
+          <input type="text" id="metaTitle" placeholder="PDF Title">
+        </label>
+        <label>Author
+          <input type="text" id="metaAuthor" placeholder="Author Name">
+        </label>
+        <label>Subject
+          <input type="text" id="metaSubject" placeholder="Subject / Summary">
+        </label>
+        <label>Keywords (comma-separated)
+          <input type="text" id="metaKeywords" placeholder="invoice, contract, 2026">
+        </label>
+      </div>
+    </div>
+    <div id="signPanel" class="settings-panel">
+      <div class="sig-tabs">
+        <button type="button" class="sig-tab active" data-sigmode="draw">Draw Signature</button>
+        <button type="button" class="sig-tab" data-sigmode="type">Type Signature</button>
+        <button type="button" class="sig-tab" data-sigmode="upload">Upload Image</button>
+      </div>
+      <div id="sigDrawWrap" class="sig-pad-wrap">
+        <canvas id="sigCanvas" class="sig-canvas" width="420" height="140"></canvas>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <label style="flex-direction:row;align-items:center;gap:6px;">Ink
+            <select id="sigColor">
+              <option value="#0f172a">Black</option>
+              <option value="#1d4ed8">Navy Blue</option>
+              <option value="#b91c1c">Dark Red</option>
+            </select>
+          </label>
+          <button type="button" class="secondary" id="clearSigBtn" style="padding:6px 12px;font-size:12px;">Clear Pad</button>
+        </div>
+      </div>
+      <div id="sigTypeWrap" class="sig-pad-wrap" style="display:none;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <label style="flex:1;min-width:180px;">Type Full Name
+            <input type="text" id="sigTypedText" placeholder="Alex Morgan">
+          </label>
+          <label>Style
+            <select id="sigFontStyle">
+              <option value="italic 48px Georgia, serif">Classic Serif Italic</option>
+              <option value="italic 48px 'Brush Script MT', cursive">Handwriting Script</option>
+              <option value="bold 40px Inter, sans-serif">Clean Sans</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="sigUploadWrap" class="sig-pad-wrap" style="display:none;">
+        <label>Upload PNG or JPG signature
+          <input type="file" id="sigUploadInput" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <small id="sigUploadStatus" style="color:var(--muted);font-size:12px;">No signature image uploaded yet.</small>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;width:100%;align-items:center;">
+        <label>Apply to page
+          <select id="sigPageMode">
+            <option value="specific">Selected page</option>
+            <option value="all">All pages</option>
+          </select>
+        </label>
+        <label id="sigPageNumWrap">Page #
+          <input type="number" id="sigPageNum" value="1" min="1" style="width:80px">
+        </label>
+        <label>Signature width (%)
+          <input type="range" id="sigScale" min="10" max="45" value="24">
+        </label>
+      </div>
+      <div id="sigPreviewBox" class="sig-preview-box" style="display:none;">
+        <small style="color:var(--muted);font-size:12px;font-weight:600;">Click anywhere on the page preview to position your signature:</small>
+        <div class="sig-preview-stage" id="sigPreviewStage">
+          <canvas id="sigPreviewCanvas"></canvas>
+          <div class="sig-marker" id="sigMarker" style="left:68%;top:82%;">Signature Here</div>
+        </div>
+      </div>
+    </div>
+  `;
+  wireSignPad();
+}
+
+function setCropPreset(val) {
+  ['cropTop', 'cropRight', 'cropBottom', 'cropLeft'].forEach((id) => {
+    const el = $(id);
+    if (el) el.value = String(val);
+  });
+}
+
+/* ---------- Signature pad & interactive PDF placement wiring ---------- */
+function wireSignPad() {
+  const canvas = $('sigCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * canvas.height
+      };
+    };
+    canvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      sigHasDrawn = true;
+      canvas.setPointerCapture(e.pointerId);
+      const p = getPos(e);
+      ctx.strokeStyle = $('sigColor') ? $('sigColor').value : '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    const endDraw = () => { drawing = false; };
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+  }
+  if ($('clearSigBtn') && canvas) {
+    $('clearSigBtn').onclick = () => {
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      sigHasDrawn = false;
+    };
+  }
+  document.querySelectorAll('.sig-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sigMode = btn.dataset.sigmode;
+      document.querySelectorAll('.sig-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      setDisplay('sigDrawWrap', sigMode === 'draw', 'flex');
+      setDisplay('sigTypeWrap', sigMode === 'type', 'flex');
+      setDisplay('sigUploadWrap', sigMode === 'upload', 'flex');
+    });
+  });
+  if ($('sigUploadInput')) {
+    $('sigUploadInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      sigUploadedBytes = await file.arrayBuffer();
+      sigUploadedType = file.type;
+      setText('sigUploadStatus', `Loaded: ${file.name}`);
+    });
+  }
+  if ($('sigPageMode')) {
+    $('sigPageMode').addEventListener('change', () => {
+      setDisplay('sigPageNumWrap', $('sigPageMode').value === 'specific', 'flex');
+    });
+  }
+  if ($('sigPageNum')) {
+    $('sigPageNum').addEventListener('change', () => renderSignPreviewPage());
+  }
+  const stage = $('sigPreviewStage');
+  if (stage) {
+    stage.addEventListener('click', (e) => {
+      const rect = stage.getBoundingClientRect();
+      sigPlaceX = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+      sigPlaceY = Math.max(0.05, Math.min(0.95, (e.clientY - rect.top) / rect.height));
+      const marker = $('sigMarker');
+      if (marker) {
+        marker.style.left = Math.round(sigPlaceX * 100) + '%';
+        marker.style.top = Math.round(sigPlaceY * 100) + '%';
+      }
+    });
+  }
+}
+
+async function renderSignPreviewPage() {
+  if (!sigPreviewPdf || !$('sigPreviewCanvas')) return;
+  const pageInput = $('sigPageNum');
+  let pNum = pageInput ? Math.max(1, parseInt(pageInput.value, 10) || 1) : 1;
+  pNum = Math.min(pNum, sigPreviewPdf.numPages);
+  if (pageInput) {
+    pageInput.max = String(sigPreviewPdf.numPages);
+    pageInput.value = String(pNum);
+  }
+  const page = await sigPreviewPdf.getPage(pNum);
+  const base = page.getViewport({ scale: 1 });
+  const viewport = page.getViewport({ scale: Math.min(460 / base.width, 1.2) });
+  const canvas = $('sigPreviewCanvas');
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+  setDisplay('sigPreviewBox', true, 'flex');
 }
 
 /* ---------- Choosing a tool ---------- */
@@ -265,69 +763,127 @@ function selectTool(key, updateUrl, shouldScroll) {
     fi.multiple = c.multiple;
     fi.value = '';
   }
-  const showPageSize = c.options.includes('pageSize');
-  const showRange = c.options.includes('range');
-  const showWatermark = c.options.includes('watermark');
+
+  const opts = c.options || [];
+  const hasAny = opts.length > 0;
   const box = $('settings');
-  if (box) box.style.display = (showPageSize || showRange || showWatermark) ? 'flex' : 'none';
-  setDisplay('pageSizeLabel', showPageSize);
-  setDisplay('rangeLabel', showRange);
-  setDisplay('watermarkLabel', showWatermark);
+  if (box) box.style.display = hasAny ? 'flex' : 'none';
+
+  setDisplay('pageSizeLabel', opts.includes('pageSize'), 'flex');
+  setDisplay('rangeLabel', opts.includes('range'), 'flex');
+  setDisplay('watermarkLabel', opts.includes('watermark'), 'flex');
+  setDisplay('rotateLabel', opts.includes('rotate'), 'flex');
+  setDisplay('protectPanel', opts.includes('passwordProtect'), 'flex');
+  setDisplay('unlockPanel', opts.includes('passwordUnlock'), 'flex');
+  setDisplay('numbersPanel', opts.includes('numbers'), 'flex');
+  setDisplay('cropPanel', opts.includes('crop'), 'flex');
+  setDisplay('flattenPanel', opts.includes('flatten'), 'flex');
+  setDisplay('metadataPanel', opts.includes('metadata'), 'flex');
+  setDisplay('signPanel', opts.includes('sign'), 'flex');
+
   const pr = $('pageRange');
   if (pr) {
     pr.value = '';
     pr.placeholder = c.placeholder || '1,3-5';
   }
-  const wt = $('watermarkText');
-  if (wt) wt.value = '';
+  if ($('watermarkText')) $('watermarkText').value = '';
+  if ($('protectPass')) $('protectPass').value = '';
+  if ($('protectPassConfirm')) $('protectPassConfirm').value = '';
+  if ($('unlockPass')) $('unlockPass').value = '';
+  if ($('metaTitle')) $('metaTitle').value = '';
+  if ($('metaAuthor')) $('metaAuthor').value = '';
+  if ($('metaSubject')) $('metaSubject').value = '';
+  if ($('metaKeywords')) $('metaKeywords').value = '';
+  setDisplay('sigPreviewBox', false);
+  sigPreviewPdf = null;
+
   selectedFiles = [];
   clearOutputs();
   renderFiles();
   setStatus('Ready to use');
+
   if (updateUrl && c.path) {
+    updateSeoMeta(key);
     try { history.pushState({ tool: key }, '', c.path); } catch (e) {}
+  } else if (IS_TOOL_PAGE) {
+    updateSeoMeta(key);
   }
   if (shouldScroll && $('workspace')) {
     $('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
+
 function openTool(key, shouldScroll) {
   const c = toolConfig[key];
   if (!c) return;
-  // On a tool page, a tool that has its own page opens that page
   if (IS_TOOL_PAGE && c.path && currentPath() !== c.path) {
     window.location.href = c.path;
     return;
   }
   selectTool(key, !IS_TOOL_PAGE, shouldScroll);
 }
+
 function toolCardClick(e, key) {
   if (e) e.preventDefault();
-  if (toolConfig[key]) openTool(key, true);
-  else toast('This tool is not available yet.');
+  const c = toolConfig[key];
+  if (!c) { toast('This tool is not available yet.'); return; }
+  if (c.path && currentPath() !== c.path) {
+    window.location.href = c.path;
+    return;
+  }
+  openTool(key, true);
 }
 
-/* ---------- Homepage cards and search ---------- */
+/* ---------- Homepage cards, category filtering, and search ---------- */
 function card(t) {
   const c = toolConfig[t.key];
   const href = c && c.path ? c.path : '#workspace';
-  return `<a href="${href}" class="tool-card" onclick="toolCardClick(event, '${t.key}')"><div class="tool-icon ${t.color}">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p></a>`;
+  return `<a href="${href}" class="tool-card" data-category="${t.category}"><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.desc)}</p></a>`;
 }
+
+function renderToolsGrid(cat) {
+  activeCategoryFilter = cat || 'all';
+  const pop = $('popularGrid');
+  if (!pop) return;
+  const list = activeCategoryFilter === 'all'
+    ? toolData
+    : toolData.filter((t) => t.category === activeCategoryFilter);
+  pop.innerHTML = list.map(card).join('');
+  document.querySelectorAll('.cat-pill').forEach((p) => {
+    p.classList.toggle('active', p.dataset.cat === activeCategoryFilter);
+  });
+  document.querySelectorAll('.category[data-cat]').forEach((c) => {
+    c.classList.toggle('active', c.dataset.cat === activeCategoryFilter);
+  });
+}
+
+function filterByCategory(e, cat) {
+  if (e) e.preventDefault();
+  renderToolsGrid(cat || 'all');
+  const sec = $('tools');
+  if (sec && e) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function showAllTools(e) {
   if (e) e.preventDefault();
+  renderToolsGrid('all');
   const sec = $('all-tools');
-  if (!sec || !$('allGrid')) return;
-  sec.hidden = false;
-  $('allGrid').innerHTML = toolData.map(card).join('');
-  sec.scrollIntoView({ behavior: 'smooth' });
+  if (sec && $('allGrid')) {
+    sec.hidden = false;
+    $('allGrid').innerHTML = toolData.map(card).join('');
+    sec.scrollIntoView({ behavior: 'smooth' });
+  } else if ($('tools')) {
+    $('tools').scrollIntoView({ behavior: 'smooth' });
+  }
 }
+
 function searchTools() {
   const input = $('toolSearch');
   const sec = $('all-tools');
   if (!input || !sec || !$('allGrid')) return;
   const q = input.value.trim().toLowerCase();
   sec.hidden = false;
-  const found = toolData.filter((t) => (t.name + ' ' + t.desc).toLowerCase().includes(q));
+  const found = toolData.filter((t) => (t.name + ' ' + t.desc + ' ' + t.category).toLowerCase().includes(q));
   $('allGrid').innerHTML = found.map(card).join('') || '<p style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted)">No matching tools found.</p>';
   sec.scrollIntoView({ behavior: 'smooth' });
 }
@@ -336,8 +892,39 @@ function searchTools() {
 function isAcceptedFile(f) {
   const name = f.name.toLowerCase();
   if (activeTool === 'jpgpdf') return f.type.startsWith('image/') || /\.(jpe?g|png|webp)$/.test(name);
+  if (activeTool === 'pngpdf') return f.type === 'image/png' || /\.png$/.test(name);
   return f.type === 'application/pdf' || name.endsWith('.pdf');
 }
+
+async function onFileReadyForTool() {
+  if (!selectedFiles.length) return;
+  const f = selectedFiles[0];
+  if (activeTool === 'metadata') {
+    try {
+      setStatus('Reading metadata…');
+      await loadLibs();
+      const doc = await loadPdf(f);
+      if ($('metaTitle')) $('metaTitle').value = doc.getTitle() || '';
+      if ($('metaAuthor')) $('metaAuthor').value = doc.getAuthor() || '';
+      if ($('metaSubject')) $('metaSubject').value = doc.getSubject() || '';
+      if ($('metaKeywords')) $('metaKeywords').value = doc.getKeywords() || '';
+      setStatus('Metadata loaded — edit fields & save');
+    } catch (e) {
+      setStatus('Ready to edit metadata');
+    }
+  } else if (activeTool === 'sign') {
+    try {
+      setStatus('Loading page preview…');
+      await loadLibs();
+      sigPreviewPdf = await openPdfJs(f);
+      await renderSignPreviewPage();
+      setStatus('Ready to sign — click preview to position');
+    } catch (e) {
+      setStatus('Could not preview PDF');
+    }
+  }
+}
+
 function addFiles(files) {
   if (!files || !files.length) return;
   const cfg = toolConfig[activeTool];
@@ -359,18 +946,22 @@ function addFiles(files) {
   clearOutputs();
   setStatus(selectedFiles.length + ' file(s) selected');
   updateProcessButton();
+  onFileReadyForTool();
 }
+
 function revokeThumbUrls() {
   thumbUrls.forEach((u) => URL.revokeObjectURL(u));
   thumbUrls = [];
 }
+
 function renderFiles() {
   revokeThumbUrls();
   setText('fileCountBanner', selectedFiles.length ? `${selectedFiles.length} File(s) Selected` : '');
   updateProcessButton();
   const list = $('fileList');
   if (!list) return;
-  const isImageTool = activeTool === 'jpgpdf';
+  const isImageTool = activeTool === 'jpgpdf' || activeTool === 'pngpdf';
+  const allowReorder = isImageTool || activeTool === 'merge';
   list.innerHTML = selectedFiles.map((f, i) => {
     const isImg = isImageTool && (f.type.startsWith('image/') || /\.(jpe?g|png|webp)$/i.test(f.name));
     let thumb = `<span class="file-badge">${escapeHtml(badgeFor(f))}</span>`;
@@ -379,12 +970,13 @@ function renderFiles() {
       thumbUrls.push(url);
       thumb = `<img src="${url}" alt="preview" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--line);">`;
     }
-    const reorder = isImageTool && selectedFiles.length > 1
+    const reorder = allowReorder && selectedFiles.length > 1
       ? `<div style="display:flex;gap:4px;"><button class="secondary" style="padding:4px 8px;font-size:12px;" onclick="moveFile(${i}, -1)" title="Move up">↑</button><button class="secondary" style="padding:4px 8px;font-size:12px;" onclick="moveFile(${i}, 1)" title="Move down">↓</button></div>`
       : '';
     return `<div class="file-row" style="align-items:center;gap:12px;">${thumb}<div class="file-meta"><strong title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</strong><small>${formatSize(f.size)}${isImg ? ' · Page ' + (i + 1) : ''}</small></div>${reorder}<button class="remove" aria-label="Remove file" onclick="removeFile(${i})">×</button></div>`;
   }).join('');
 }
+
 function moveFile(index, dir) {
   const n = index + dir;
   if (n < 0 || n >= selectedFiles.length) return;
@@ -392,34 +984,44 @@ function moveFile(index, dir) {
   renderFiles();
   clearOutputs();
 }
+
 function removeFile(i) {
   selectedFiles.splice(i, 1);
   renderFiles();
   clearOutputs();
+  setDisplay('sigPreviewBox', false);
   setStatus(selectedFiles.length ? selectedFiles.length + ' file(s) selected' : 'Ready to use');
 }
+
 function clearFiles() {
   selectedFiles = [];
   const fi = $('fileInput');
   if (fi) fi.value = '';
+  setDisplay('sigPreviewBox', false);
+  sigPreviewPdf = null;
   renderFiles();
   clearOutputs();
 }
+
 function updateProcessButton() {
   const b = $('processBtn');
   if (b) b.disabled = selectedFiles.length === 0;
 }
+
 function clearOutputs() {
   outputFiles = [];
+  lastPdfPassword = null;
   outputUrls.forEach((u) => URL.revokeObjectURL(u));
   outputUrls = [];
   const r = $('result');
   if (r) r.style.display = 'none';
   const g = $('previewGrid');
   if (g) g.innerHTML = '';
+  const zb = $('downloadZipBtn');
+  if (zb) zb.style.display = 'none';
 }
 
-/* ---------- Processing ---------- */
+/* ---------- Processing Dispatcher ---------- */
 async function processFiles() {
   if (!selectedFiles.length) { toast('Please select file(s) first.'); return; }
   clearOutputs();
@@ -430,8 +1032,10 @@ async function processFiles() {
   try {
     await loadLibs();
     switch (activeTool) {
-      case 'jpgpdf': await imagesToPdf(); break;
-      case 'pdfjpg': await pdfToImages(); break;
+      case 'jpgpdf':
+      case 'pngpdf': await imagesToPdf(); break;
+      case 'pdfjpg': await pdfToImages('image/jpeg', 'jpg', 1.6, 0.92); break;
+      case 'pdfpng': await pdfToImages('image/png', 'png', 2.0, 1.0); break;
       case 'merge': await mergePdfs(); break;
       case 'compress': await compressPdf(); break;
       case 'split': await splitPdf(); break;
@@ -441,6 +1045,13 @@ async function processFiles() {
       case 'extract': await pageOperation('extract'); break;
       case 'watermark': await watermarkPdf(); break;
       case 'numbers': await numberPdf(); break;
+      case 'protect': await protectPdf(); break;
+      case 'unlock': await unlockPdf(); break;
+      case 'sign': await signPdf(); break;
+      case 'crop': await cropPdf(); break;
+      case 'grayscale': await grayscalePdf(); break;
+      case 'flatten': await flattenPdf(); break;
+      case 'metadata': await editMetadataPdf(); break;
       default: throw new Error('This tool is not available.');
     }
     setProgress(100);
@@ -451,19 +1062,39 @@ async function processFiles() {
     console.error(err);
     toast(err.message || 'Could not process files. Please check the file format.');
     setStatus('Needs attention');
+    resetProgress();
   } finally {
     updateProcessButton();
   }
 }
+
 function showResult() {
   const r = $('result');
   if (r) r.style.display = 'block';
   setText('resultTitle', '✓ Conversion complete');
   setText('resultSub', outputFiles.length + ' result file(s) ready. Preview below and download when ready.');
   setStatus('Completed');
+
+  const head = r ? r.querySelector('.result-head') : null;
+  if (head && outputFiles.length > 1) {
+    let zipBtn = $('downloadZipBtn');
+    if (!zipBtn) {
+      zipBtn = document.createElement('button');
+      zipBtn.id = 'downloadZipBtn';
+      zipBtn.className = 'primary zip-btn';
+      zipBtn.textContent = 'Download ZIP';
+      zipBtn.onclick = downloadAsZip;
+      head.appendChild(zipBtn);
+    }
+    zipBtn.style.display = '';
+  } else if ($('downloadZipBtn')) {
+    $('downloadZipBtn').style.display = 'none';
+  }
+
   renderPreviews();
 }
 
+/* ---------- Core PDF Helpers ---------- */
 async function loadPdf(file) {
   try {
     return await PDFLib.PDFDocument.load(await file.arrayBuffer());
@@ -483,6 +1114,7 @@ async function savePdf(doc, name) {
   outputFiles = [{ name, blob: new Blob([bytes], { type: 'application/pdf' }), type: 'pdf' }];
 }
 
+/* ---------- Tool Implementations ---------- */
 async function embedViaCanvas(pdf, file) {
   const bitmap = await createImageBitmap(file);
   const canvas = document.createElement('canvas');
@@ -493,6 +1125,7 @@ async function embedViaCanvas(pdf, file) {
   const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   return pdf.embedPng(await png.arrayBuffer());
 }
+
 async function imagesToPdf() {
   const pdf = await PDFLib.PDFDocument.create();
   const size = $('pageSize') ? $('pageSize').value : 'fit';
@@ -526,31 +1159,39 @@ async function imagesToPdf() {
     setProgress(10 + Math.round(((i + 1) / selectedFiles.length) * 80));
   }
   const bytes = await pdf.save();
-  outputFiles = [{ name: 'quick-pdf-converted.pdf', blob: new Blob([bytes], { type: 'application/pdf' }), type: 'pdf' }];
+  const outName = activeTool === 'pngpdf' ? 'png-to-pdf-converted.pdf' : 'quick-pdf-converted.pdf';
+  outputFiles = [{ name: outName, blob: new Blob([bytes], { type: 'application/pdf' }), type: 'pdf' }];
 }
-async function pdfToImages() {
+
+async function pdfToImages(mime, ext, scale, quality) {
   outputFiles = [];
   for (let fi = 0; fi < selectedFiles.length; fi++) {
     const f = selectedFiles[fi];
     const doc = await openPdfJs(f);
     for (let p = 1; p <= doc.numPages; p++) {
       const page = await doc.getPage(p);
-      const viewport = page.getViewport({ scale: 1.5 });
+      const viewport = page.getViewport({ scale });
       const canvas = document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
-      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+      const ctx = canvas.getContext('2d');
+      if (mime === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
       outputFiles.push({
-        name: `${f.name.replace(/\.pdf$/i, '')}-page-${p}.jpg`,
+        name: `${f.name.replace(/\.pdf$/i, '')}-page-${p}.${ext}`,
         blob,
         type: 'image',
-        preview: canvas.toDataURL('image/jpeg', 0.8)
+        preview: canvas.toDataURL(mime, mime === 'image/jpeg' ? 0.8 : 1.0)
       });
       setProgress(10 + Math.round(((fi + p / doc.numPages) / selectedFiles.length) * 80));
     }
   }
 }
+
 async function mergePdfs() {
   if (selectedFiles.length < 2) throw new Error('Select at least two PDF files to merge.');
   const merged = await PDFLib.PDFDocument.create();
@@ -562,6 +1203,7 @@ async function mergePdfs() {
   }
   await savePdf(merged, 'merged-document.pdf');
 }
+
 async function compressPdf() {
   const source = await openPdfJs(selectedFiles[0]);
   const out = await PDFLib.PDFDocument.create();
@@ -574,12 +1216,14 @@ async function compressPdf() {
     await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.72));
     const img = await out.embedJpg(await blob.arrayBuffer());
-    const pdfPage = out.addPage([img.width, img.height]);
-    pdfPage.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+    const baseVp = page.getViewport({ scale: 1 });
+    const pdfPage = out.addPage([baseVp.width, baseVp.height]);
+    pdfPage.drawImage(img, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
     setProgress(10 + Math.round((i / source.numPages) * 80));
   }
   await savePdf(out, 'compressed-optimized.pdf');
 }
+
 function parseOnePart(part, total) {
   const bits = part.trim().split('-').map((x) => Number(x.trim()));
   if (bits.length > 2 || bits.some((n) => !Number.isInteger(n) || n < 1 || n > total)) {
@@ -600,6 +1244,7 @@ function parsePages(text, total, keepOrder) {
   if (!keepOrder) list = [...new Set(list)].sort((a, b) => a - b);
   return list;
 }
+
 async function pageOperation(mode) {
   const src = await loadPdf(selectedFiles[0]);
   const total = src.getPageCount();
@@ -614,6 +1259,7 @@ async function pageOperation(mode) {
   const names = { extract: 'extracted-pages.pdf', delete: 'pages-removed.pdf', organize: 'organized-pages.pdf' };
   await savePdf(out, names[mode]);
 }
+
 async function splitPdf() {
   const src = await loadPdf(selectedFiles[0]);
   const total = src.getPageCount();
@@ -634,23 +1280,27 @@ async function splitPdf() {
     setProgress(10 + Math.round(((i + 1) / parts.length) * 80));
   }
 }
+
 async function rotatePdf() {
+  const deg = $('rotateAngle') ? parseInt($('rotateAngle').value, 10) || 90 : 90;
   const doc = await loadPdf(selectedFiles[0]);
-  doc.getPages().forEach((p) => p.setRotation(PDFLib.degrees((p.getRotation().angle + 90) % 360)));
+  doc.getPages().forEach((p) => p.setRotation(PDFLib.degrees((p.getRotation().angle + deg) % 360)));
   await savePdf(doc, 'rotated.pdf');
 }
+
 async function watermarkPdf() {
   const text = $('watermarkText').value.trim();
   if (!text) throw new Error('Enter watermark text first.');
   const doc = await loadPdf(selectedFiles[0]);
-  const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
   try {
     doc.getPages().forEach((p) => {
       const { width, height } = p.getSize();
+      const size = Math.max(18, Math.min(width, height) * 0.055);
       p.drawText(text, {
-        x: width * 0.12,
-        y: height * 0.48,
-        size: Math.max(18, Math.min(width, height) * 0.055),
+        x: width * 0.14,
+        y: height * 0.46,
+        size,
         font,
         color: PDFLib.rgb(0.65, 0.65, 0.65),
         rotate: PDFLib.degrees(35),
@@ -658,37 +1308,264 @@ async function watermarkPdf() {
       });
     });
   } catch (e) {
-    throw new Error('Watermark text can use only English letters, numbers and simple symbols.');
+    throw new Error('Watermark text can use only standard ASCII letters, numbers, and simple symbols.');
   }
   await savePdf(doc, 'watermarked.pdf');
 }
+
 async function numberPdf() {
   const doc = await loadPdf(selectedFiles[0]);
   const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  const pos = $('numPosition') ? $('numPosition').value : 'bottom-center';
+  const size = $('numFontSize') ? Math.max(8, Math.min(36, parseInt($('numFontSize').value, 10) || 12)) : 12;
+  const start = $('numStart') ? Math.max(1, parseInt($('numStart').value, 10) || 1) : 1;
+
   doc.getPages().forEach((p, i) => {
-    const { width } = p.getSize();
-    p.drawText(String(i + 1), { x: width / 2 - 5, y: 18, size: 10, font, color: PDFLib.rgb(0.25, 0.25, 0.25) });
+    const { width, height } = p.getSize();
+    const label = String(start + i);
+    const textWidth = font.widthOfTextAtSize(label, size);
+    const marginX = 28;
+    const marginY = 20;
+    let x = (width - textWidth) / 2;
+    let y = marginY;
+    if (pos.endsWith('left')) x = marginX;
+    else if (pos.endsWith('right')) x = width - textWidth - marginX;
+    if (pos.startsWith('top')) y = height - marginY - size;
+    p.drawText(label, { x, y, size, font, color: PDFLib.rgb(0.2, 0.23, 0.28) });
   });
   await savePdf(doc, 'numbered-pages.pdf');
 }
 
-/* ---------- Results and previews ---------- */
-function drawPreviewFallback(canvas) {
+async function protectPdf() {
+  const pw = $('protectPass') ? $('protectPass').value : '';
+  const pwConfirm = $('protectPassConfirm') ? $('protectPassConfirm').value : '';
+  if (!pw) throw new Error('Please enter a password to encrypt this PDF.');
+  if (pwConfirm && pw !== pwConfirm) throw new Error('Passwords do not match. Please re-enter them.');
+  const doc = await loadPdf(selectedFiles[0]);
+  if (typeof doc.encrypt !== 'function') {
+    throw new Error('Encryption module did not initialize. Please reload and try again.');
+  }
+  await doc.encrypt({
+    userPassword: pw,
+    ownerPassword: pw,
+    permissions: {
+      printing: 'highResolution',
+      modifying: false,
+      copying: false,
+      annotating: false
+    }
+  });
+  lastPdfPassword = pw;
+  setProgress(85);
+  await savePdf(doc, 'protected-encrypted.pdf');
+}
+
+async function unlockPdf() {
+  const pw = $('unlockPass') ? $('unlockPass').value : '';
+  if (!pw) throw new Error('Please enter the current PDF password to unlock this file.');
+  const bytes = await selectedFiles[0].arrayBuffer();
+  let src;
+  try {
+    src = await PDFLib.PDFDocument.load(bytes, { password: pw });
+  } catch (err) {
+    throw new Error('Incorrect password or unsupported encryption algorithm. Please check your password.');
+  }
+  const out = await PDFLib.PDFDocument.create();
+  const pages = await out.copyPages(src, src.getPageIndices());
+  pages.forEach((p) => out.addPage(p));
+  setProgress(85);
+  await savePdf(out, 'unlocked.pdf');
+}
+
+async function buildSignaturePngBytes() {
+  if (sigMode === 'upload') {
+    if (!sigUploadedBytes) throw new Error('Please upload a PNG or JPG signature image first.');
+    if (/png/i.test(sigUploadedType || '')) return { bytes: sigUploadedBytes, kind: 'png' };
+    const blob = new Blob([sigUploadedBytes], { type: sigUploadedType || 'image/jpeg' });
+    const bmp = await createImageBitmap(blob);
+    const c = document.createElement('canvas');
+    c.width = bmp.width;
+    c.height = bmp.height;
+    c.getContext('2d').drawImage(bmp, 0, 0);
+    bmp.close();
+    const pngBlob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    return { bytes: await pngBlob.arrayBuffer(), kind: 'png' };
+  }
+  if (sigMode === 'type') {
+    const txt = ($('sigTypedText') ? $('sigTypedText').value : '').trim();
+    if (!txt) throw new Error('Please type your signature text first.');
+    const fontStr = $('sigFontStyle') ? $('sigFontStyle').value : 'italic 48px Georgia, serif';
+    const c = document.createElement('canvas');
+    c.width = 560;
+    c.height = 160;
+    const ctx = c.getContext('2d');
+    ctx.font = fontStr;
+    ctx.fillStyle = '#0f172a';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(txt, 20, 80);
+    const pngBlob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    return { bytes: await pngBlob.arrayBuffer(), kind: 'png' };
+  }
+  // Draw mode
+  const canvas = $('sigCanvas');
+  if (!canvas || !sigHasDrawn) throw new Error('Please draw your signature on the pad first.');
+  const pngBlob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+  return { bytes: await pngBlob.arrayBuffer(), kind: 'png' };
+}
+
+async function signPdf() {
+  const sig = await buildSignaturePngBytes();
+  const doc = await loadPdf(selectedFiles[0]);
+  const img = await doc.embedPng(sig.bytes);
+  const pages = doc.getPages();
+  const mode = $('sigPageMode') ? $('sigPageMode').value : 'specific';
+  const targetNum = $('sigPageNum') ? Math.max(1, Math.min(pages.length, parseInt($('sigPageNum').value, 10) || 1)) : 1;
+  const scalePct = $('sigScale') ? (parseInt($('sigScale').value, 10) || 24) / 100 : 0.24;
+
+  const targetIndexes = mode === 'all' ? pages.map((_, i) => i) : [targetNum - 1];
+  targetIndexes.forEach((idx) => {
+    const p = pages[idx];
+    const { width, height } = p.getSize();
+    const drawW = width * scalePct;
+    const drawH = (img.height / img.width) * drawW;
+    const cx = sigPlaceX * width;
+    const cy = (1 - sigPlaceY) * height;
+    const x = Math.max(8, Math.min(width - drawW - 8, cx - drawW / 2));
+    const y = Math.max(8, Math.min(height - drawH - 8, cy - drawH / 2));
+    p.drawImage(img, { x, y, width: drawW, height: drawH });
+  });
+  await savePdf(doc, 'signed.pdf');
+}
+
+async function cropPdf() {
+  const top = Math.max(0, Number($('cropTop')?.value || 0));
+  const right = Math.max(0, Number($('cropRight')?.value || 0));
+  const bottom = Math.max(0, Number($('cropBottom')?.value || 0));
+  const left = Math.max(0, Number($('cropLeft')?.value || 0));
+  const doc = await loadPdf(selectedFiles[0]);
+  doc.getPages().forEach((p, idx) => {
+    const box = p.getCropBox() || { x: 0, y: 0, ...p.getSize() };
+    const newW = box.width - left - right;
+    const newH = box.height - top - bottom;
+    if (newW < 24 || newH < 24) {
+      throw new Error(`Crop margins are too large for page ${idx + 1}. Reduce the margin values.`);
+    }
+    const nx = box.x + left;
+    const ny = box.y + bottom;
+    p.setCropBox(nx, ny, newW, newH);
+    p.setMediaBox(nx, ny, newW, newH);
+  });
+  await savePdf(doc, 'cropped.pdf');
+}
+
+async function grayscalePdf() {
+  const source = await openPdfJs(selectedFiles[0]);
+  const out = await PDFLib.PDFDocument.create();
+  for (let i = 1; i <= source.numPages; i++) {
+    const page = await source.getPage(i);
+    const viewport = page.getViewport({ scale: 1.5 });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const d = imgData.data;
+    for (let k = 0; k < d.length; k += 4) {
+      const lum = Math.round(0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]);
+      d[k] = lum;
+      d[k + 1] = lum;
+      d[k + 2] = lum;
+    }
+    ctx.putImageData(imgData, 0, 0);
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+    const embedded = await out.embedJpg(await blob.arrayBuffer());
+    const baseVp = page.getViewport({ scale: 1 });
+    const pdfPage = out.addPage([baseVp.width, baseVp.height]);
+    pdfPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+    setProgress(10 + Math.round((i / source.numPages) * 80));
+  }
+  await savePdf(out, 'grayscale.pdf');
+}
+
+async function flattenPdf() {
+  const mode = $('flattenMode') ? $('flattenMode').value : 'forms';
+  if (mode === 'full') {
+    const source = await openPdfJs(selectedFiles[0]);
+    const out = await PDFLib.PDFDocument.create();
+    for (let i = 1; i <= source.numPages; i++) {
+      const page = await source.getPage(i);
+      const viewport = page.getViewport({ scale: 1.6 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+      const embedded = await out.embedJpg(await blob.arrayBuffer());
+      const baseVp = page.getViewport({ scale: 1 });
+      const pdfPage = out.addPage([baseVp.width, baseVp.height]);
+      pdfPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+      setProgress(10 + Math.round((i / source.numPages) * 80));
+    }
+    await savePdf(out, 'flattened-locked.pdf');
+    return;
+  }
+
+  const doc = await loadPdf(selectedFiles[0]);
+  try {
+    const form = doc.getForm();
+    if (form && form.getFields().length > 0) {
+      form.flatten();
+    }
+  } catch (e) {
+    // PDF may not contain an interactive AcroForm
+  }
+  await savePdf(doc, 'flattened.pdf');
+}
+
+async function editMetadataPdf() {
+  const doc = await loadPdf(selectedFiles[0]);
+  const title = $('metaTitle') ? $('metaTitle').value.trim() : '';
+  const author = $('metaAuthor') ? $('metaAuthor').value.trim() : '';
+  const subject = $('metaSubject') ? $('metaSubject').value.trim() : '';
+  const kwRaw = $('metaKeywords') ? $('metaKeywords').value : '';
+  const keywords = kwRaw.split(',').map((s) => s.trim()).filter(Boolean);
+
+  doc.setTitle(title);
+  doc.setAuthor(author);
+  doc.setSubject(subject);
+  doc.setKeywords(keywords);
+  doc.setModificationDate(new Date());
+  await savePdf(doc, 'updated-metadata.pdf');
+}
+
+/* ---------- Results and Previews ---------- */
+function drawPreviewFallback(canvas, label) {
   canvas.width = 500;
   canvas.height = 650;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#f8fafc';
   ctx.fillRect(0, 0, 500, 650);
-  ctx.fillStyle = '#ef4444';
-  ctx.font = 'bold 54px sans-serif';
-  ctx.fillText('PDF', 185, 300);
+  ctx.fillStyle = '#1769ff';
+  ctx.font = 'bold 52px sans-serif';
+  ctx.fillText('PDF', 195, 290);
   ctx.fillStyle = '#475569';
   ctx.font = '20px sans-serif';
-  ctx.fillText('Preview unavailable', 130, 350);
+  ctx.fillText(label || 'Preview unavailable', 120, 345);
 }
+
 async function renderPdfPreview(blob, canvas) {
   await loadLibs();
-  const doc = await pdfjsLib.getDocument({ data: await blob.arrayBuffer() }).promise;
+  const opts = { data: await blob.arrayBuffer() };
+  if (lastPdfPassword) opts.password = lastPdfPassword;
+  const doc = await pdfjsLib.getDocument(opts).promise;
   const page = await doc.getPage(1);
   const base = page.getViewport({ scale: 1 });
   const viewport = page.getViewport({ scale: Math.min(500 / base.width, 650 / base.height) });
@@ -696,6 +1573,7 @@ async function renderPdfPreview(blob, canvas) {
   canvas.height = viewport.height;
   await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
 }
+
 function renderPreviews() {
   outputUrls.forEach((u) => URL.revokeObjectURL(u));
   outputUrls = [];
@@ -717,7 +1595,9 @@ function renderPreviews() {
       canvas.width = 500;
       canvas.height = 650;
       item.appendChild(canvas);
-      renderPdfPreview(f.blob, canvas).catch(() => drawPreviewFallback(canvas));
+      renderPdfPreview(f.blob, canvas).catch(() =>
+        drawPreviewFallback(canvas, lastPdfPassword ? 'Encrypted PDF Ready' : 'Preview unavailable')
+      );
     }
     const name = document.createElement('div');
     name.className = 'preview-name';
@@ -731,6 +1611,22 @@ function renderPreviews() {
     grid.appendChild(item);
   });
 }
+
+async function downloadAsZip() {
+  if (!outputFiles.length) return;
+  try {
+    toast('Creating ZIP archive…');
+    const JSZip = await loadJSZip();
+    const zip = new JSZip();
+    outputFiles.forEach((f) => zip.file(f.name, f.blob));
+    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    const baseName = selectedFiles[0] ? selectedFiles[0].name.replace(/\.[^.]+$/, '') : 'quick-pdf';
+    downloadBlob(zipBlob, `${baseName}-files.zip`);
+  } catch (e) {
+    toast(e.message || 'Could not create ZIP archive.');
+  }
+}
+
 function downloadAll() {
   if (!outputFiles.length) return;
   if (outputFiles.length === 1) {
@@ -796,12 +1692,6 @@ function openHistory(e) {
   openModal('historyModal');
 }
 function closeHistory() { closeModal('historyModal'); }
-function openPrivacy(e) { openModal('privacyModal', e); }
-function closePrivacy() { closeModal('privacyModal'); }
-function openTerms(e) { openModal('termsModal', e); }
-function closeTerms() { closeModal('termsModal'); }
-function openDisclaimer(e) { openModal('disclaimerModal', e); }
-function closeDisclaimer() { closeModal('disclaimerModal'); }
 
 /* ---------- Theme, menu, service worker ---------- */
 function setupTheme() {
@@ -862,10 +1752,10 @@ function wireWorkspace() {
 
 /* ---------- Start ---------- */
 function init() {
+  injectSharedStyles();
   buildSidebar();
   buildSettings();
-  const pop = $('popularGrid');
-  if (pop) pop.innerHTML = toolData.slice(0, 10).map(card).join('');
+  renderToolsGrid('all');
   wireWorkspace();
   setupTheme();
   setupMenu();
@@ -876,8 +1766,9 @@ function init() {
     const k = keyForPath(currentPath());
     if (k) selectTool(k, false, false);
   });
-  const start = IS_TOOL_PAGE ? window.INITIAL_TOOL : (keyForPath(currentPath()) || 'jpgpdf');
-  selectTool(toolConfig[start] ? start : 'jpgpdf', false, false);
+  const pathKey = keyForPath(currentPath());
+  const start = IS_TOOL_PAGE ? window.INITIAL_TOOL : (pathKey || 'jpgpdf');
+  selectTool(toolConfig[start] ? start : 'jpgpdf', Boolean(pathKey && !IS_TOOL_PAGE), false);
 }
 
 if (document.readyState === 'loading') {
