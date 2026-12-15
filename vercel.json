@@ -1,5 +1,5 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "redirects": [
     { "source": "/image-to-pdf", "destination": "/jpg-to-pdf", "permanent": true },
     { "source": "/page-numbers", "destination": "/add-page-numbers", "permanent": true },
@@ -10,7 +10,40 @@
     { "source": "/excel-to-pdf", "destination": "/", "permanent": true },
     { "source": "/ppt-to-pdf", "destination": "/", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/jpg-to-pdf", "destination": "/jpg-to-pdf.html" },
+    { "source": "/pdf-to-jpg", "destination": "/pdf-to-jpg.html" },
+    { "source": "/merge-pdf", "destination": "/merge-pdf.html" },
+    { "source": "/compress-pdf", "destination": "/compress-pdf.html" },
+    { "source": "/split-pdf", "destination": "/split-pdf.html" },
+    { "source": "/rotate-pdf", "destination": "/rotate-pdf.html" },
+    { "source": "/organize-pdf", "destination": "/organize-pdf.html" },
+    { "source": "/delete-pdf-pages", "destination": "/delete-pdf-pages.html" },
+    { "source": "/extract-pages", "destination": "/extract-pages.html" },
+    { "source": "/add-watermark", "destination": "/add-watermark.html" },
+    { "source": "/protect-pdf", "destination": "/protect-pdf.html" },
+    { "source": "/unlock-pdf", "destination": "/unlock-pdf.html" },
+    { "source": "/add-page-numbers", "destination": "/add-page-numbers.html" },
+    { "source": "/sign-pdf", "destination": "/sign-pdf.html" },
+    { "source": "/crop-pdf", "destination": "/crop-pdf.html" },
+    { "source": "/grayscale-pdf", "destination": "/grayscale-pdf.html" },
+    { "source": "/pdf-to-png", "destination": "/pdf-to-png.html" },
+    { "source": "/png-to-pdf", "destination": "/png-to-pdf.html" },
+    { "source": "/flatten-pdf", "destination": "/flatten-pdf.html" },
+    { "source": "/edit-pdf-metadata", "destination": "/edit-pdf-metadata.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" }
+  ],
   "headers": [
+    {
+      "source": "/googleb4e853825707d799.html",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
     {
       "source": "/sitemap.xml",
       "headers": [
