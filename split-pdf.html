@@ -4,25 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
-<meta name="theme-color" content="#1769ff">
+<meta name="theme-color" content="#2563eb">
 <title>Split PDF — Extract Page Ranges Free | Quick PDF Tools</title>
 <meta name="description" content="Split a PDF into separate files by page ranges. Free, fast and private, right in your browser.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
-<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="canonical" href="https://quick-pdf-tools-2zxk.vercel.app/split-pdf">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quick PDF Tools">
-<meta property="og:title" content="Merge PDF — Combine Multiple PDF Documents Free">
-<meta property="og:description" content="Combine multiple PDF files into one single document securely in your browser.">
+<meta property="og:title" content="Split PDF — Extract Page Ranges Free | Quick PDF Tools">
+<meta property="og:description" content="Split a PDF into separate files by page ranges. Free, fast and private, right in your browser.">
 <meta property="og:url" content="https://quick-pdf-tools-2zxk.vercel.app/split-pdf">
 <meta property="og:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Merge PDF — Combine Multiple PDF Documents Free">
-<meta name="twitter:description" content="Combine multiple PDF files into one single document securely in your browser.">
+<meta name="twitter:title" content="Split PDF — Extract Page Ranges Free | Quick PDF Tools">
+<meta name="twitter:description" content="Split a PDF into separate files by page ranges. Free, fast and private, right in your browser.">
 <meta name="twitter:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Split PDF - Quick PDF Tools","url":"https://quick-pdf-tools-2zxk.vercel.app/split-pdf","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Split a PDF into separate files by page ranges online for free."}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
 <style>
 :root {
   --blue: #2563eb;
@@ -257,13 +259,13 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
             
             <div class="drop" id="dropZone">
               <div class="cloud" aria-hidden="true"><svg width="64" height="52" viewBox="0 0 64 54" fill="none"><defs><linearGradient id="cloudGrad" x1="12" y1="8" x2="52" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient><linearGradient id="plusGrad" x1="22" y1="26" x2="42" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M48.5 21.2A14.5 14.5 0 0 0 20.6 17 11 11 0 0 0 13 37.5h35a10 10 0 0 0 .5-16.3Z" fill="url(#cloudGrad)"/><circle cx="32" cy="37" r="10.5" fill="url(#plusGrad)" stroke="#ffffff" stroke-width="2.5"/><path d="M32 32.5v9M27.5 37h9" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-              <strong id="dropTitle">Drag & drop PDF files here</strong>
-              <small id="dropSub">PDF files only · Select at least two documents</small>
+              <strong id="dropTitle">Choose a PDF to split</strong>
+              <small id="dropSub">PDF files only · Enter page ranges below</small>
               <div class="drop-actions">
                 <button class="primary" id="chooseBtn">Choose Files</button>
                 <button class="secondary" id="clearBtn">Clear Files</button>
               </div>
-              <input class="file-input" id="fileInput" type="file" accept="application/pdf,.pdf" multiple>
+              <input class="file-input" id="fileInput" type="file" accept="application/pdf,.pdf">
             </div>
 
             <div id="fileCountBanner" style="margin-top:14px; font-weight:700; font-size:13px; color:var(--blue);"></div>
@@ -272,7 +274,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
             <div class="settings" id="settings"></div>
             
             <div class="process-row">
-              <button class="primary" id="processBtn" disabled>Merge PDFs →</button>
+              <button class="primary" id="processBtn" disabled>Split PDF →</button>
               <button class="secondary" id="resetBtn">Reset</button>
             </div>
             

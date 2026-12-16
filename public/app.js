@@ -39,8 +39,8 @@ const toolConfig = {
     seoDesc: 'Shrink large PDF files quickly in your browser without uploading documents to external servers.',
     accept: 'application/pdf,.pdf', multiple: false,
     drop: 'Choose a PDF to compress',
-    sub: 'PDF files only · Optimized page compression',
-    button: 'Compress PDF →', options: []
+    sub: 'PDF files only · Choose your compression level below',
+    button: 'Compress PDF →', options: ['compressLevel']
   },
   pdfjpg: {
     title: 'PDF to JPG', mini: '▤', icon: '▤', path: '/pdf-to-jpg', category: 'convert',
@@ -249,6 +249,7 @@ let libsPromise = null;
 let jszipPromise = null;
 let toastTimer = null;
 let lastPdfPassword = null;
+let lastCompressionStats = null;
 
 /* Sign PDF state */
 let sigMode = 'draw';
@@ -493,6 +494,13 @@ function buildSettings() {
         <option value="90">90° Clockwise</option>
         <option value="180">180° Flip</option>
         <option value="270">270° Clockwise (90° CCW)</option>
+      </select>
+    </label>
+    <label id="compressLevelLabel">Compression level
+      <select id="compressLevel">
+        <option value="balanced" selected>Balanced (Recommended — good quality & smaller size)</option>
+        <option value="maximum">Maximum Compression (Smallest file size)</option>
+        <option value="high">High Quality (Sharper text & graphics)</option>
       </select>
     </label>
     <div id="protectPanel" class="settings-panel">
@@ -773,6 +781,7 @@ function selectTool(key, updateUrl, shouldScroll) {
   setDisplay('rangeLabel', opts.includes('range'), 'flex');
   setDisplay('watermarkLabel', opts.includes('watermark'), 'flex');
   setDisplay('rotateLabel', opts.includes('rotate'), 'flex');
+  setDisplay('compressLevelLabel', opts.includes('compressLevel'), 'flex');
   setDisplay('protectPanel', opts.includes('passwordProtect'), 'flex');
   setDisplay('unlockPanel', opts.includes('passwordUnlock'), 'flex');
   setDisplay('numbersPanel', opts.includes('numbers'), 'flex');
@@ -1011,6 +1020,7 @@ function updateProcessButton() {
 function clearOutputs() {
   outputFiles = [];
   lastPdfPassword = null;
+  lastCompressionStats = null;
   outputUrls.forEach((u) => URL.revokeObjectURL(u));
   outputUrls = [];
   const r = $('result');
@@ -1072,7 +1082,17 @@ function showResult() {
   const r = $('result');
   if (r) r.style.display = 'block';
   setText('resultTitle', '✓ Conversion complete');
-  setText('resultSub', outputFiles.length + ' result file(s) ready. Preview below and download when ready.');
+  if (lastCompressionStats) {
+    const { origSize, newSize } = lastCompressionStats;
+    if (newSize < origSize) {
+      const savedPct = Math.round(((origSize - newSize) / origSize) * 100);
+      setText('resultSub', `Reduced from ${formatSize(origSize)} to ${formatSize(newSize)} (${savedPct}% smaller). Preview and download below.`);
+    } else {
+      setText('resultSub', `Output size: ${formatSize(newSize)} (original: ${formatSize(origSize)} — file was already optimized).`);
+    }
+  } else {
+    setText('resultSub', outputFiles.length + ' result file(s) ready. Preview below and download when ready.');
+  }
   setStatus('Completed');
 
   const head = r ? r.querySelector('.result-head') : null;
@@ -1205,16 +1225,27 @@ async function mergePdfs() {
 }
 
 async function compressPdf() {
-  const source = await openPdfJs(selectedFiles[0]);
+  const level = $('compressLevel') ? $('compressLevel').value : 'balanced';
+  const presets = {
+    maximum: { scale: 1.0, quality: 0.55 },
+    balanced: { scale: 1.25, quality: 0.72 },
+    high: { scale: 1.6, quality: 0.88 }
+  };
+  const cfg = presets[level] || presets.balanced;
+  const origFile = selectedFiles[0];
+  const source = await openPdfJs(origFile);
   const out = await PDFLib.PDFDocument.create();
   for (let i = 1; i <= source.numPages; i++) {
     const page = await source.getPage(i);
-    const viewport = page.getViewport({ scale: 1.25 });
+    const viewport = page.getViewport({ scale: cfg.scale });
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
-    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.72));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', cfg.quality));
     const img = await out.embedJpg(await blob.arrayBuffer());
     const baseVp = page.getViewport({ scale: 1 });
     const pdfPage = out.addPage([baseVp.width, baseVp.height]);
@@ -1222,6 +1253,9 @@ async function compressPdf() {
     setProgress(10 + Math.round((i / source.numPages) * 80));
   }
   await savePdf(out, 'compressed-optimized.pdf');
+  if (outputFiles[0]) {
+    lastCompressionStats = { origSize: origFile.size, newSize: outputFiles[0].blob.size };
+  }
 }
 
 function parseOnePart(part, total) {
@@ -1712,7 +1746,17 @@ function setupTheme() {
 }
 function setupMenu() {
   const b = $('menuBtn');
-  if (b) b.onclick = () => { const n = $('nav'); if (n) n.classList.toggle('open'); };
+  const n = $('nav');
+  if (b && n) b.onclick = () => n.classList.toggle('open');
+  if (n) {
+    n.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => n.classList.remove('open')));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (n) n.classList.remove('open');
+      closeHistory();
+    }
+  });
 }
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;

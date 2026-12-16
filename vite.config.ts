@@ -56,7 +56,6 @@ export default defineConfig(() => {
           pngToPdf: path.resolve(__dirname, 'png-to-pdf.html'),
           flattenPdf: path.resolve(__dirname, 'flatten-pdf.html'),
           editPdfMetadata: path.resolve(__dirname, 'edit-pdf-metadata.html'),
-          wordToPdf: path.resolve(__dirname, 'word-to-pdf.html'),
           privacy: path.resolve(__dirname, 'privacy.html'),
           about: path.resolve(__dirname, 'about.html'),
           contact: path.resolve(__dirname, 'contact.html'),

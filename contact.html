@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
-<meta name="theme-color" content="#1769ff">
+<meta name="theme-color" content="#2563eb">
 <title>Contact Us | Quick PDF Tools</title>
 <meta name="description" content="Contact Quick PDF Tools with your questions, feedback, or support requests.">
 <meta name="robots" content="index,follow">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="canonical" href="https://quick-pdf-tools-2zxk.vercel.app/contact">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
 <style>
 :root {
   --blue: #2563eb;
@@ -60,6 +61,22 @@ h1 em { font-style: normal; background: linear-gradient(135deg, var(--blue), var
 .doc-card p, .doc-card li { font-size: 15px; line-height: 1.75; color: #475569; }
 .doc-card ul { padding-left: 20px; margin: 10px 0 16px; }
 .doc-card a { color: var(--blue); font-weight: 700; }
+.email-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 16px 0 24px; }
+.email-bar strong { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+.email-bar a { font-size: 15px; font-weight: 800; color: var(--blue); word-break: break-all; }
+.contact-form { display: grid; gap: 14px; margin: 16px 0 26px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #1e293b; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; border: 1px solid #dbe2ee; border-radius: 12px; padding: 11px 14px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; outline: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+.contact-form textarea { resize: vertical; min-height: 120px; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.primary { border: 0; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #ffffff; border-radius: 12px; padding: 12px 20px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28); transition: transform 0.15s ease; }
+.primary:hover { transform: translateY(-1px); }
+.secondary { border: 1px solid #dbe2ee; background: #ffffff; color: #0f172a; border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+.form-status { display: none; margin-top: 6px; padding: 14px 16px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13.5px; line-height: 1.55; }
+.form-status.show { display: block; }
 footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 40px 0 24px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
 .footer-brand p { font-size: 12px; color: #94a3b8; line-height: 1.7; max-width: 280px; margin-top: 12px; }
@@ -78,7 +95,10 @@ body.dark .icon-btn:hover { background: #1e293b; border-color: #334155; color: #
 body.dark .brand, body.dark h1, body.dark .doc-card h2 { color: #f8fafc; }
 body.dark .brand .accent { color: #60a5fa; }
 body.dark .doc-card { background: #111827; border-color: #1f2937; }
-body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
+body.dark .doc-card p, body.dark .doc-card li, body.dark .contact-form label { color: #cbd5e1; }
+body.dark .email-bar { background: #0f172a; border-color: #1f2937; }
+body.dark .contact-form input, body.dark .contact-form select, body.dark .contact-form textarea, body.dark .secondary { background: #0f172a; color: #f8fafc; border-color: #334155; }
+body.dark .form-status { background: #064e3b; border-color: #059669; color: #ecfdf5; }
 @media (max-width: 980px) {
   nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--card); padding: 16px 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 12px; box-shadow: var(--shadow); z-index: 49; }
   nav.open { display: flex; }
@@ -92,6 +112,7 @@ body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
   .logo { width: 32px; height: 32px; border-radius: 9px; }
   nav { top: 58px; }
   .doc-card { padding: 20px 18px; border-radius: 20px; }
+  .form-row { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
   .copyright { flex-direction: column; text-align: center; }
@@ -134,7 +155,43 @@ body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
       <div class="doc-card">
         <h2>Get in Touch With Our Team</h2>
         <p>We value feedback from every person who relies on Quick PDF Tools for daily document and image conversions. Whether you have run into an unexpected error, want to suggest a helpful improvement, or have questions about how our browser-based tools handle privacy and compatibility, we are glad to hear from you.</p>
-        <p>You can contact us directly by email at <a href="mailto:azizme12345@gmail.com">azizme12345@gmail.com</a>. We review incoming messages regularly and aim to respond to support questions and feedback within one to two business days.</p>
+
+        <div class="email-bar">
+          <div>
+            <strong>Support Email</strong>
+            <a id="supportEmailLink" href="mailto:azizme12345@gmail.com">azizme12345@gmail.com</a>
+          </div>
+          <button type="button" class="secondary" id="copyEmailBtn">Copy Email</button>
+        </div>
+
+        <h2>Send Us a Message</h2>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <label>Your Name
+              <input type="text" id="contactName" placeholder="e.g. Ali Khan" required>
+            </label>
+            <label>Your Email
+              <input type="email" id="contactEmail" placeholder="you@example.com" required>
+            </label>
+          </div>
+          <label>Topic
+            <select id="contactTopic">
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Technical Support / Bug Report">Technical Support / Bug Report</option>
+              <option value="Feature Suggestion">Feature Suggestion</option>
+              <option value="Privacy & Policy Question">Privacy &amp; Policy Question</option>
+              <option value="Advertising & Partnerships">Advertising &amp; Partnerships</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea id="contactMessage" placeholder="Tell us which tool you were using, your browser/device, or how we can help..." required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary">Send Message →</button>
+            <button type="button" class="secondary" id="copyMsgBtn">Copy Message</button>
+          </div>
+          <div class="form-status" id="contactStatus" role="status"></div>
+        </form>
 
         <h2>How We Can Help You</h2>
         <p>To help us route and answer your message as quickly as possible, feel free to reach out for any of the following reasons:</p>
@@ -194,5 +251,71 @@ body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="/app.js"></script>
+<script>
+(function () {
+  const email = 'azizme12345@gmail.com';
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (typeof toast === 'function') toast(successMsg);
+      }).catch(function () { fallbackCopy(text, successMsg); });
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); if (typeof toast === 'function') toast(successMsg); } catch (e) {}
+    ta.remove();
+  }
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', function () {
+      copyText(email, 'Email copied: ' + email);
+    });
+  }
+  const copyMsgBtn = document.getElementById('copyMsgBtn');
+  if (copyMsgBtn) {
+    copyMsgBtn.addEventListener('click', function () {
+      const name = (document.getElementById('contactName').value || '').trim();
+      const from = (document.getElementById('contactEmail').value || '').trim();
+      const topic = document.getElementById('contactTopic').value;
+      const msg = (document.getElementById('contactMessage').value || '').trim();
+      if (!msg) {
+        if (typeof toast === 'function') toast('Please write your message first.');
+        return;
+      }
+      const formatted = 'Subject: [' + topic + '] Quick PDF Tools\nName: ' + (name || 'Visitor') + '\nReply-To: ' + (from || 'N/A') + '\n\n' + msg;
+      copyText(formatted, 'Message copied to clipboard!');
+    });
+  }
+  const form = document.getElementById('contactForm');
+  const statusBox = document.getElementById('contactStatus');
+  if (form && statusBox) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const from = document.getElementById('contactEmail').value.trim();
+      const topic = document.getElementById('contactTopic').value;
+      const msg = document.getElementById('contactMessage').value.trim();
+      if (!name || !from || !msg) {
+        if (typeof toast === 'function') toast('Please fill in your name, email, and message.');
+        return;
+      }
+      const subject = encodeURIComponent('[Quick PDF Tools] ' + topic + ' — ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + from + '\nTopic: ' + topic + '\n\nMessage:\n' + msg);
+      window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+      statusBox.textContent = 'Your email draft is ready! If your mail app did not open automatically, click "Copy Message" and email us at ' + email + '.';
+      statusBox.classList.add('show');
+      if (typeof toast === 'function') toast('Opening email draft…');
+    });
+  }
+})();
+</script>
 </body>
 </html>

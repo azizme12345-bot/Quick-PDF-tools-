@@ -1,9 +1,9 @@
-const CACHE_NAME = 'quick-pdf-tools-v1';
+const CACHE_NAME = 'quick-pdf-tools-v2';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/favicon.svg',
+  '/icon.svg',
   '/pwa-192x192.png',
   '/pwa-512x512.png'
 ];
