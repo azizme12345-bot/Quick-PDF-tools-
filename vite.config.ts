@@ -60,6 +60,7 @@ export default defineConfig(() => {
           about: path.resolve(__dirname, 'about.html'),
           contact: path.resolve(__dirname, 'contact.html'),
           terms: path.resolve(__dirname, 'terms.html'),
+          guides: path.resolve(__dirname, 'guides.html'),
         },
       },
     },

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
 <meta name="theme-color" content="#2563eb">
-<title>Compress PDF — Reduce PDF File Size Online Free | Quick PDF Tools</title>
-<meta name="description" content="Compress PDF files to reduce size while maintaining optimal quality. Fast and secure browser-based PDF compressor.">
+<title>Compress PDF to Target KB Size — Reduce PDF File Size Free | Quick PDF Tools</title>
+<meta name="description" content="Compress PDF files to a specific KB limit (100 KB, 200 KB, 500 KB) or choose balanced compression right in your browser. Fast, private, and free.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
@@ -15,13 +15,13 @@
 <link rel="canonical" href="https://quick-pdf-tools-2zxk.vercel.app/compress-pdf">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quick PDF Tools">
-<meta property="og:title" content="Compress PDF — Reduce PDF File Size Online Free">
-<meta property="og:description" content="Compress PDF files to reduce size while maintaining optimal quality.">
+<meta property="og:title" content="Compress PDF to Target KB Size — Free Online PDF Compressor | Quick PDF Tools">
+<meta property="og:description" content="Shrink PDF files to 100 KB, 200 KB, 500 KB, or any custom KB size right in your browser.">
 <meta property="og:url" content="https://quick-pdf-tools-2zxk.vercel.app/compress-pdf">
 <meta property="og:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Compress PDF — Reduce PDF File Size Online Free">
-<meta name="twitter:description" content="Compress PDF files to reduce size while maintaining optimal quality.">
+<meta name="twitter:title" content="Compress PDF to Target KB Size — Free Online PDF Compressor | Quick PDF Tools">
+<meta name="twitter:description" content="Shrink PDF files to 100 KB, 200 KB, 500 KB, or any custom KB size right in your browser.">
 <meta name="twitter:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compress PDF - Quick PDF Tools","url":"https://quick-pdf-tools-2zxk.vercel.app/compress-pdf","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Reduce PDF file size online for free."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
@@ -101,9 +101,11 @@ h1 em { font-style: normal; background: linear-gradient(135deg, #2563eb, #7c3aed
 .remove { border: 0; background: transparent; color: #94a3b8; font-size: 20px; cursor: pointer; }
 .remove:hover { color: #ef4444; }
 .work-card .settings { display: none; flex-direction: column; align-items: stretch; gap: 12px; margin: 20px 0 4px; }
-.work-card .settings::before { content: "Page Settings"; display: block; font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px; }
-.work-card .settings label { display: block; width: 100%; font-size: 13px; color: #1e293b; font-weight: 700; }
-.work-card .settings label::before { content: "⚙ "; font-size: 13px; color: #64748b; }
+.work-card .settings::before { content: "Compression Settings"; display: block; font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px; }
+.work-card .settings > label { display: block; width: 100%; font-size: 13px; color: #1e293b; font-weight: 700; }
+.work-card .settings-panel label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #1e293b; font-weight: 700; }
+.work-card .settings > label::before { content: "⚙ "; font-size: 13px; color: #64748b; }
+.work-card .settings #compressLevelLabel::before { content: "⇩ "; }
 .work-card .settings #pageSizeLabel::before { content: "📄 "; }
 .work-card .settings #rangeLabel::before { content: "📑 "; }
 .work-card .settings #watermarkLabel::before { content: "◈ "; }
@@ -232,8 +234,8 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 
   <section class="hero">
     <div class="wrap">
-      <h1>Fast & Secure <em>PDF Compressor</em></h1>
-      <p>Reduce your PDF file size while keeping high readability and quality.</p>
+      <h1>Fast &amp; Secure <em>PDF Compressor</em></h1>
+      <p>Reduce PDF file size with Balanced, Maximum, High Quality, or exact Target KB limits (100 KB, 200 KB, 500 KB) right in your browser.</p>
     </div>
   </section>
 
@@ -243,7 +245,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <div class="work-head">
           <div>
             <h2>Compress PDF Workspace</h2>
-            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Select a PDF to compress.</p>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Select a PDF and choose your compression level or target KB size.</p>
           </div>
           <span class="status" id="engineStatus">Ready to use</span>
         </div>
@@ -253,14 +255,14 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
               <span class="big-icon" id="activeIcon">⇩</span>
               <div>
                 <h3 id="activeTitle">Compress PDF</h3>
-                <p id="activeDesc">Reduce PDF size by rendering pages as optimized images.</p>
+                <p id="activeDesc">Reduce PDF file size directly in your browser for faster sharing.</p>
               </div>
             </div>
             
             <div class="drop" id="dropZone">
               <div class="cloud" aria-hidden="true"><svg width="64" height="52" viewBox="0 0 64 54" fill="none"><defs><linearGradient id="cloudGrad" x1="12" y1="8" x2="52" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient><linearGradient id="plusGrad" x1="22" y1="26" x2="42" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M48.5 21.2A14.5 14.5 0 0 0 20.6 17 11 11 0 0 0 13 37.5h35a10 10 0 0 0 .5-16.3Z" fill="url(#cloudGrad)"/><circle cx="32" cy="37" r="10.5" fill="url(#plusGrad)" stroke="#ffffff" stroke-width="2.5"/><path d="M32 32.5v9M27.5 37h9" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
               <strong id="dropTitle">Choose a PDF to compress</strong>
-              <small id="dropSub">PDF files only · Image-based compression</small>
+              <small id="dropSub">PDF files only · Choose your compression level below</small>
               <div class="drop-actions">
                 <button class="primary" id="chooseBtn">Choose Files</button>
                 <button class="secondary" id="clearBtn">Clear Files</button>
@@ -301,32 +303,32 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>Reduce PDF File Size for Easier Sharing</h2>
-      <p>Large PDF files often bounce back from email servers or fail to upload to online portals with strict size limits. Our Compress PDF tool reduces file size by rendering each page as an optimized image and rebuilding a lighter PDF document directly in your browser, keeping your sensitive files off external servers.</p>
+      <h2>Reduce PDF File Size or Hit an Exact KB Limit</h2>
+      <p>Large PDF files often bounce back from email servers or fail to upload to job, visa, and government portals with strict size limits like 100 KB, 200 KB, or 500 KB. Our Compress PDF tool lets you pick Balanced, Maximum, High Quality, or <strong>Target File Size (Exact KB Limit)</strong> right inside your browser so your documents stay private and never leave your device.</p>
       <h3>Step-by-Step Guide</h3>
       <ol>
         <li>Click "Choose Files" or drag the PDF document you want to shrink into the upload box.</li>
-        <li>Confirm the file name and original size shown in the file list.</li>
-        <li>Click "Compress PDF" to process each page into an optimized, smaller format.</li>
-        <li>Wait for the progress bar to finish and inspect the preview of your compressed document.</li>
-        <li>Click "Download Result" to save the smaller PDF to your device.</li>
+        <li>Choose a compression level — or pick <strong>Target File Size (Exact KB Limit)</strong> and click a preset like 100 KB, 200 KB, or 500 KB (or type any custom KB).</li>
+        <li>Click "Compress PDF" to automatically tune compression in your browser.</li>
+        <li>Check the before-and-after file sizes shown in the result banner and preview your document.</li>
+        <li>Click "Download Result" to save the compressed PDF to your device.</li>
       </ol>
     </div>
     <div class="box">
-      <h2>Why Use This Compress PDF Tool</h2>
-      <p>When a scanned PDF or image-heavy presentation is too large to submit on a job portal, government form, or email attachment, shrinking it quickly is essential. Running compression locally means you do not have to trust a third-party server with private financial statements, contracts, or medical records.</p>
+      <h2>Why Use Target KB Compression</h2>
+      <p>Online scholarship portals, bank KYC forms, and immigration websites frequently enforce strict maximum PDF limits. Instead of guessing quality settings and retrying five times, Target KB mode automatically tests quality levels to bring your file right under your chosen KB threshold while preserving maximum clarity.</p>
       <h3>Tips for Best Results</h3>
       <ul>
-        <li>Always keep a copy of your original PDF if you still need to copy, search, or edit the text inside it.</li>
-        <li>This tool works best on image-heavy or scanned PDFs; text-only PDFs that are already tiny may not shrink much further.</li>
-        <li>Check the preview after compression to make sure small numbers and fine print remain clear enough for your needs.</li>
+        <li>Use <strong>Balanced</strong> for everyday emailing and sharing, or <strong>High Quality</strong> when preserving small numbers and signatures.</li>
+        <li>Use <strong>Target File Size</strong> with 200 KB or 500 KB presets for portal uploads, and read our <a href="/guides#compress-under-200kb">PDF compression guide</a> for extra tips.</li>
+        <li>Keep a copy of your original PDF if you still need to select, search, or edit text inside the file.</li>
       </ul>
     </div>
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Will my text still be selectable after compressing?</summary><p>No. Because pages are optimized as images to save space, text in the compressed PDF cannot be highlighted or searched.</p></details>
-      <details><summary>How much smaller will my PDF become?</summary><p>Size reduction depends on the original file. Scanned documents and high-resolution photo PDFs usually shrink significantly, while already-optimized files change less.</p></details>
-      <details><summary>Is my PDF uploaded to a server during compression?</summary><p>No. All page rendering and optimization happen locally inside your web browser.</p></details>
+      <details><summary>How does Target File Size (KB) compression work?</summary><p>Our browser engine tests multiple quality and resolution steps locally on your device and selects the clearest output that stays at or below your chosen KB limit.</p></details>
+      <details><summary>Will my text still be selectable after compressing?</summary><p>No. Because pages are optimized as images to achieve reliable size reduction, text in the compressed PDF cannot be highlighted or searched.</p></details>
+      <details><summary>Is my PDF uploaded to a server during compression?</summary><p>No. All page rendering, Target KB tuning, and optimization happen locally inside your web browser.</p></details>
     </div>
   </div>
 </section>

@@ -498,11 +498,25 @@ function buildSettings() {
     </label>
     <label id="compressLevelLabel">Compression level
       <select id="compressLevel">
-        <option value="balanced" selected>Balanced (Recommended — good quality & smaller size)</option>
+        <option value="balanced" selected>Balanced (Recommended — good quality &amp; smaller size)</option>
         <option value="maximum">Maximum Compression (Smallest file size)</option>
-        <option value="high">High Quality (Sharper text & graphics)</option>
+        <option value="high">High Quality (Sharper text &amp; graphics)</option>
+        <option value="target">Target File Size (Exact KB Limit)</option>
       </select>
     </label>
+    <div id="compressTargetPanel" class="settings-panel">
+      <label style="flex:1;min-width:190px;">Target maximum size (KB)
+        <input type="number" id="compressTargetKb" value="200" min="20" max="50000" placeholder="200">
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;align-items:center;">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Quick presets:</span>
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCompressTargetKb(100)">100 KB</button>
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCompressTargetKb(200)">200 KB</button>
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCompressTargetKb(300)">300 KB</button>
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCompressTargetKb(500)">500 KB</button>
+        <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="setCompressTargetKb(1024)">1 MB</button>
+      </div>
+    </div>
     <div id="protectPanel" class="settings-panel">
       <label style="flex:1;min-width:180px;">Set Password
         <input type="password" id="protectPass" placeholder="Enter password">
@@ -642,6 +656,20 @@ function buildSettings() {
     </div>
   `;
   wireSignPad();
+  const cl = $('compressLevel');
+  if (cl) {
+    cl.addEventListener('change', () => {
+      setDisplay('compressTargetPanel', cl.value === 'target', 'flex');
+    });
+  }
+}
+
+function setCompressTargetKb(kb) {
+  const input = $('compressTargetKb');
+  if (input) input.value = String(kb);
+  const cl = $('compressLevel');
+  if (cl) cl.value = 'target';
+  setDisplay('compressTargetPanel', true, 'flex');
 }
 
 function setCropPreset(val) {
@@ -782,6 +810,8 @@ function selectTool(key, updateUrl, shouldScroll) {
   setDisplay('watermarkLabel', opts.includes('watermark'), 'flex');
   setDisplay('rotateLabel', opts.includes('rotate'), 'flex');
   setDisplay('compressLevelLabel', opts.includes('compressLevel'), 'flex');
+  const cl = $('compressLevel');
+  setDisplay('compressTargetPanel', opts.includes('compressLevel') && cl && cl.value === 'target', 'flex');
   setDisplay('protectPanel', opts.includes('passwordProtect'), 'flex');
   setDisplay('unlockPanel', opts.includes('passwordUnlock'), 'flex');
   setDisplay('numbersPanel', opts.includes('numbers'), 'flex');
@@ -1083,8 +1113,15 @@ function showResult() {
   if (r) r.style.display = 'block';
   setText('resultTitle', '✓ Conversion complete');
   if (lastCompressionStats) {
-    const { origSize, newSize } = lastCompressionStats;
-    if (newSize < origSize) {
+    const { origSize, newSize, targetKb, targetMet } = lastCompressionStats;
+    if (targetKb) {
+      const savedPct = newSize < origSize ? Math.round(((origSize - newSize) / origSize) * 100) : 0;
+      if (targetMet) {
+        setText('resultSub', `Compressed from ${formatSize(origSize)} to ${formatSize(newSize)} (${savedPct}% smaller — fits under ${targetKb} KB target). Preview and download below.`);
+      } else {
+        setText('resultSub', `Smallest achievable size: ${formatSize(newSize)} (original: ${formatSize(origSize)} — ${targetKb} KB target is below minimum image limit).`);
+      }
+    } else if (newSize < origSize) {
       const savedPct = Math.round(((origSize - newSize) / origSize) * 100);
       setText('resultSub', `Reduced from ${formatSize(origSize)} to ${formatSize(newSize)} (${savedPct}% smaller). Preview and download below.`);
     } else {
@@ -1224,16 +1261,119 @@ async function mergePdfs() {
   await savePdf(merged, 'merged-document.pdf');
 }
 
+async function buildPdfFromCanvases(pagesData, quality, scaleFactor) {
+  const out = await PDFLib.PDFDocument.create();
+  for (let i = 0; i < pagesData.length; i++) {
+    const p = pagesData[i];
+    let srcCanvas = p.canvas;
+    let tempCanvas = null;
+    if (scaleFactor < 0.99) {
+      tempCanvas = document.createElement('canvas');
+      tempCanvas.width = Math.max(120, Math.round(p.canvas.width * scaleFactor));
+      tempCanvas.height = Math.max(120, Math.round(p.canvas.height * scaleFactor));
+      const tctx = tempCanvas.getContext('2d');
+      tctx.fillStyle = '#ffffff';
+      tctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+      tctx.drawImage(p.canvas, 0, 0, tempCanvas.width, tempCanvas.height);
+      srcCanvas = tempCanvas;
+    }
+    const blob = await new Promise((resolve) => srcCanvas.toBlob(resolve, 'image/jpeg', quality));
+    const img = await out.embedJpg(await blob.arrayBuffer());
+    const pdfPage = out.addPage([p.baseW, p.baseH]);
+    pdfPage.drawImage(img, { x: 0, y: 0, width: p.baseW, height: p.baseH });
+    if (tempCanvas) {
+      tempCanvas.width = 0;
+      tempCanvas.height = 0;
+    }
+  }
+  return await out.save();
+}
+
 async function compressPdf() {
   const level = $('compressLevel') ? $('compressLevel').value : 'balanced';
+  const origFile = selectedFiles[0];
+  const source = await openPdfJs(origFile);
+
+  if (level === 'target') {
+    const targetKb = Math.max(20, parseInt($('compressTargetKb')?.value, 10) || 200);
+    const targetBytes = targetKb * 1024;
+    const baseScale = source.numPages <= 6 ? 1.35 : source.numPages <= 15 ? 1.05 : 0.85;
+    const pagesData = [];
+
+    try {
+      for (let i = 1; i <= source.numPages; i++) {
+        const page = await source.getPage(i);
+        const baseVp = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({ scale: baseScale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        pagesData.push({ canvas, baseW: baseVp.width, baseH: baseVp.height });
+        setProgress(10 + Math.round((i / source.numPages) * 40));
+      }
+
+      let bestUnder = null;
+      let smallestBytes = null;
+      const track = (bytes) => {
+        if (!smallestBytes || bytes.byteLength < smallestBytes.byteLength) smallestBytes = bytes;
+        if (bytes.byteLength <= targetBytes && (!bestUnder || bytes.byteLength > bestUnder.byteLength)) {
+          bestUnder = bytes;
+        }
+      };
+
+      let lowQ = 0.18;
+      let highQ = 0.90;
+      for (let step = 0; step < 5; step++) {
+        const midQ = Number(((lowQ + highQ) / 2).toFixed(2));
+        const bytes = await buildPdfFromCanvases(pagesData, midQ, 1.0);
+        track(bytes);
+        if (bytes.byteLength <= targetBytes) {
+          lowQ = midQ;
+        } else {
+          highQ = midQ;
+        }
+        setProgress(52 + step * 6);
+      }
+
+      if (!bestUnder && smallestBytes && smallestBytes.byteLength > targetBytes) {
+        let scaleF = Math.max(0.28, Math.min(0.85, Math.sqrt((targetBytes * 0.88) / smallestBytes.byteLength)));
+        for (const q of [0.62, 0.40, 0.22]) {
+          const bytes = await buildPdfFromCanvases(pagesData, q, scaleF);
+          track(bytes);
+          if (bestUnder) break;
+        }
+        setProgress(88);
+        if (!bestUnder && smallestBytes && smallestBytes.byteLength > targetBytes) {
+          scaleF = Math.max(0.20, scaleF * Math.sqrt((targetBytes * 0.85) / smallestBytes.byteLength));
+          const bytes = await buildPdfFromCanvases(pagesData, 0.25, scaleF);
+          track(bytes);
+        }
+      }
+
+      const finalBytes = bestUnder || smallestBytes;
+      outputFiles = [{ name: 'compressed-target.pdf', blob: new Blob([finalBytes], { type: 'application/pdf' }), type: 'pdf' }];
+      lastCompressionStats = {
+        origSize: origFile.size,
+        newSize: finalBytes.byteLength,
+        targetKb,
+        targetMet: finalBytes.byteLength <= targetBytes
+      };
+    } finally {
+      pagesData.forEach((p) => { p.canvas.width = 0; p.canvas.height = 0; });
+    }
+    return;
+  }
+
   const presets = {
     maximum: { scale: 1.0, quality: 0.55 },
     balanced: { scale: 1.25, quality: 0.72 },
     high: { scale: 1.6, quality: 0.88 }
   };
   const cfg = presets[level] || presets.balanced;
-  const origFile = selectedFiles[0];
-  const source = await openPdfJs(origFile);
   const out = await PDFLib.PDFDocument.create();
   for (let i = 1; i <= source.numPages; i++) {
     const page = await source.getPage(i);
@@ -1250,6 +1390,8 @@ async function compressPdf() {
     const baseVp = page.getViewport({ scale: 1 });
     const pdfPage = out.addPage([baseVp.width, baseVp.height]);
     pdfPage.drawImage(img, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+    canvas.width = 0;
+    canvas.height = 0;
     setProgress(10 + Math.round((i / source.numPages) * 80));
   }
   await savePdf(out, 'compressed-optimized.pdf');
