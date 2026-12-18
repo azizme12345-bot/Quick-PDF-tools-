@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
 <meta name="theme-color" content="#2563eb">
-<title>Edit PDF Metadata — View & Update Title, Author & Keywords Free | Quick PDF Tools</title>
+<title>Edit PDF Metadata — Update Title & Author Free | Quick PDF Tools</title>
 <meta name="description" content="Inspect and update PDF document properties including Title, Author, Subject, and Keywords in your browser.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
@@ -15,12 +15,12 @@
 <link rel="canonical" href="https://quick-pdf-tools-2zxk.vercel.app/edit-pdf-metadata">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quick PDF Tools">
-<meta property="og:title" content="Edit PDF Metadata — View & Update Title, Author & Keywords Free | Quick PDF Tools">
+<meta property="og:title" content="Edit PDF Metadata — Update Title & Author Free | Quick PDF Tools">
 <meta property="og:description" content="Inspect and update PDF document properties including Title, Author, Subject, and Keywords in your browser.">
 <meta property="og:url" content="https://quick-pdf-tools-2zxk.vercel.app/edit-pdf-metadata">
 <meta property="og:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Edit PDF Metadata — View & Update Title, Author & Keywords Free | Quick PDF Tools">
+<meta name="twitter:title" content="Edit PDF Metadata — Update Title & Author Free | Quick PDF Tools">
 <meta name="twitter:description" content="Inspect and update PDF document properties including Title, Author, Subject, and Keywords in your browser.">
 <meta name="twitter:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Edit PDF Metadata - Quick PDF Tools","url":"https://quick-pdf-tools-2zxk.vercel.app/edit-pdf-metadata","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Inspect and update PDF document properties including Title, Author, Subject, and Keywords in your browser."}</script>
@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,83 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to View and Edit PDF Metadata</h2>
-      <p>Browser tabs, digital libraries, and search engines often display a PDF's internal Document Title instead of its filename—sometimes revealing old template names or personal authors you would rather clean up.</p>
-      <h3>Step-by-Step Guide</h3>
+      <h2>View, Edit, or Strip Hidden PDF Metadata Properties</h2>
+      <p>Every PDF file carries a hidden internal Info Dictionary listing its <strong>Document Title</strong>, <strong>Author</strong>, <strong>Subject</strong>, and <strong>Keywords</strong>. Even if you rename a file to <code>Final-Proposal-2026.pdf</code>, Chrome, Edge, Google Search, and document portals often display the stale internal Title—such as "Microsoft Word - Draft v1" or a former employee's personal username.</p>
+      <p>Our free <strong>Edit PDF Metadata</strong> tool reads your PDF's existing properties automatically as soon as you drop the file, lets you update or wipe any field clean, and saves your updated PDF privately inside your browser.</p>
+      <h3>How to Update PDF Metadata Step-by-Step</h3>
       <ol>
-        <li>Select or drop a PDF file—its existing Title, Author, Subject, and Keywords automatically load into the form.</li>
-        <li>Edit any field or clear personal author information by leaving fields blank.</li>
-        <li>Enter comma-separated Keywords for better document indexing.</li>
-        <li>Click "Save Metadata" and download the updated PDF.</li>
+        <li>Select or drop your PDF file into the workspace above—existing properties auto-load into the form inputs immediately.</li>
+        <li>Edit the <strong>Title</strong>, <strong>Author</strong>, <strong>Subject</strong>, or comma-separated <strong>Keywords</strong> fields.</li>
+        <li>Want to scrub personal author info completely? Simply clear the Author or Subject field and leave it blank.</li>
+        <li>Click <strong>Save Metadata</strong> to write the clean Info Dictionary directly inside browser memory.</li>
+        <li>Click <strong>Download Result</strong>—and feel free to drop the saved file back in to confirm your updates!</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Why Clean PDF Metadata Matters for SEO & Privacy</h2>
-      <p>Updating a document's Title helps PDFs appear cleanly in browser tabs and Google Search results, while clearing stale Author tags removes unintended employee names or software fingerprints before publishing externally.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>PDF Metadata Fields Explained: SEO, Branding &amp; Privacy</h2>
+      <p>Understanding what each PDF property affects helps you optimize public downloads while protecting internal privacy:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Metadata Field</th>
+              <th>Where Users &amp; Search Engines See It</th>
+              <th>Best Practice</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Title</strong></td>
+              <td>Browser tab titles, Google Search headlines, e-reader bookshelves</td>
+              <td>Use a clear, descriptive headline matching the document topic</td>
+            </tr>
+            <tr>
+              <td><strong>Author</strong></td>
+              <td>File Properties panels, CMS libraries, academic citations</td>
+              <td>Set to company/brand name—or clear blank to remove personal names</td>
+            </tr>
+            <tr>
+              <td><strong>Subject</strong></td>
+              <td>Meta description snippets in enterprise search &amp; PDF indexers</td>
+              <td>Write a concise 1-sentence summary of the document</td>
+            </tr>
+            <tr>
+              <td><strong>Keywords</strong></td>
+              <td>Internal SharePoint/Drive search filters and archival catalogs</td>
+              <td>Enter comma-separated terms like <code>invoice, 2026, finance</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Why Privacy-Conscious Publishers Scrub Metadata</h3>
       <ul>
-        <li>Separate multiple keywords with commas, such as "annual report, finance, 2026".</li>
-        <li>Leave Author or Subject blank if you want to strip old metadata values before public release.</li>
-        <li>Re-upload the downloaded PDF to confirm all four properties saved cleanly.</li>
+        <li><strong>Remove outdated template titles:</strong> Prevent "Untitled-1" or "Resume Template Copy" from appearing in an employer's browser tab.</li>
+        <li><strong>Clean merged documents:</strong> After combining PDFs in <a href="/merge-pdf">Merge PDF</a>, apply unified Title, Author, and Keywords across the finished packet.</li>
+        <li><strong>No server exposure:</strong> Metadata inspection and editing happen 100% locally in your browser tab.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Does this tool show me the current metadata before I change it?</summary><p>Yes. As soon as you select a PDF, existing Title, Author, Subject, and Keywords populate into the boxes automatically.</p></details>
-      <details><summary>Does changing metadata alter any page layout or text?</summary><p>No. Only the internal PDF Info dictionary and modification timestamp are updated; pages stay untouched.</p></details>
-      <details><summary>How should I format Keywords?</summary><p>Type words or short phrases separated by commas, and our tool stores them cleanly inside the PDF metadata structure.</p></details>
+      <details><summary>Can I see the current PDF metadata before editing it?</summary><p>Yes. As soon as you choose a PDF file, the tool inspects its embedded metadata and pre-fills Title, Author, Subject, and Keywords into the inputs automatically.</p></details>
+      <details><summary>Does editing metadata change text, fonts, or visual formatting?</summary><p>No. Only the PDF's internal Info dictionary and modification date are updated; visible page content stays 100% identical.</p></details>
+      <details><summary>How do I delete an existing Author name from a PDF?</summary><p>Simply delete the text inside the Author input box so it is blank, then click <strong>Save Metadata</strong>.</p></details>
+      <details><summary>How should I format multiple Keywords?</summary><p>Separate words or short phrases with commas (for example: <code>handbook, onboarding, HR</code>)—the tool stores them cleanly in PDF Info format.</p></details>
+      <details><summary>Can I edit metadata on a password-protected PDF?</summary><p>Encrypted PDFs cannot be modified until unlocked. Use <a href="/unlock-pdf">Unlock PDF</a> first with your password, then update metadata cleanly.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related Document Polishing &amp; Security Tools</h2>
+      <p>Prepare polished, publication-ready PDFs with these companion browser utilities:</p>
+      <div class="related-links">
+        <a href="/protect-pdf">🔒 Protect PDF</a>
+        <a href="/add-watermark">◈ Add Watermark</a>
+        <a href="/add-page-numbers">№ Add Page Numbers</a>
+        <a href="/merge-pdf">＋ Merge PDF</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/guides#sign-protect-pdfs">📖 Privacy &amp; Security Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +415,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

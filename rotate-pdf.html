@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,82 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to Rotate PDF Pages</h2>
-      <p>Scanners and mobile cameras often save documents sideways or upside down. Our Rotate PDF tool updates the embedded page orientation metadata across your document so every viewer opens your pages right-side up.</p>
-      <h3>Step-by-Step Guide</h3>
+      <h2>Permanently Rotate Sideways or Upside-Down PDF Pages</h2>
+      <p>Mobile document scanners, office multifunction copiers, and phone cameras frequently save scanned contracts, landscape spreadsheets, and ID cards sideways or completely upside down. Rotating a file inside Chrome, Edge, or Adobe Reader only rotates your temporary screen view—the next person opening that attachment still sees a crooked document. Our free <strong>Rotate PDF</strong> tool updates the internal PDF rotation property permanently in seconds.</p>
+      <p>Every transformation executes directly inside your browser using lossless page metadata updates. No pixels are blurred, no text is rasterized, and your confidential documents never leave your laptop or smartphone.</p>
+      <h3>How to Rotate a PDF Step-by-Step</h3>
       <ol>
-        <li>Click "Choose Files" or drag your PDF document into the upload area above.</li>
-        <li>Select your preferred clockwise rotation angle: 90°, 180°, or 270°.</li>
-        <li>Click "Rotate PDF" to apply the orientation update locally in your browser.</li>
-        <li>Check the updated page preview and click "Download Result" to save the corrected file.</li>
+        <li>Click <strong>Choose Files</strong> or drop your sideways or inverted PDF into the workspace above.</li>
+        <li>Pick your target rotation angle from the dropdown: <strong>90° Clockwise</strong>, <strong>180° Flip</strong>, or <strong>270° Clockwise</strong> (90° counter-clockwise).</li>
+        <li>Click <strong>Rotate PDF</strong> to update the page orientation permanently inside browser memory.</li>
+        <li>Check the thumbnail preview to confirm your headings sit upright, then click <strong>Download Result</strong>.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Why Rotate PDFs in Your Browser</h2>
-      <p>Unlike temporary view rotations inside a browser tab or PDF reader, saving a rotated PDF permanently fixes how the document displays for everyone you send it to. Processing runs offline-style in your browser memory without uploading contracts or receipts to an external server.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Which PDF Rotation Angle Do You Need?</h2>
+      <p>Picking the right clockwise angle saves guesswork. Match your current page orientation to the table below:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>How the Document Currently Looks</th>
+              <th>Angle to Select</th>
+              <th>Result After Downloading</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Text runs vertically upward along the left margin (tilted 90° left)</td>
+              <td><strong>90° Clockwise</strong></td>
+              <td>Turns quarter-turn right into crisp upright reading view</td>
+            </tr>
+            <tr>
+              <td>Document scanned completely upside down (footer at top)</td>
+              <td><strong>180° Flip</strong></td>
+              <td>Flips upright without flipping left-to-right text direction</td>
+            </tr>
+            <tr>
+              <td>Text runs vertically downward along the right margin (tilted 90° right)</td>
+              <td><strong>270° Clockwise</strong></td>
+              <td>Equivalent to 90° counter-clockwise—brings page straight upright</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Common Situations &amp; Combined Workflows</h3>
       <ul>
-        <li>Use 90° Clockwise to stand up landscape scans tilted to the left.</li>
-        <li>Use 180° Flip when a two-sided document was fed upside down into a scanner.</li>
-        <li>Use 270° Clockwise (90° counter-clockwise) for pages tilted to the right.</li>
+        <li><strong>Only a few pages are sideways?</strong> Split out the crooked pages using <a href="/split-pdf">Split PDF</a>, rotate just that section here, and rejoin everything with <a href="/merge-pdf">Merge PDF</a>.</li>
+        <li><strong>Crooked camera scans with extra table borders:</strong> After rotating upright, trim excess tabletop space using <a href="/crop-pdf">Crop PDF</a> before sending or printing.</li>
+        <li><strong>Preparing forms for portal upload:</strong> Fix orientation first, then reduce file size under 200 KB with <a href="/compress-pdf">Compress PDF</a>.</li>
       </ul>
     </div>
+
+    <div class="box">
+      <h2>Lossless Speed &amp; Complete Document Privacy</h2>
+      <p>Because Rotate PDF adjusts each page's PDF orientation flag mathematically instead of converting pages to images, even 50-page reports rotate almost instantaneously without inflating file size. And because zero data uploads to an external cloud, your legal agreements, tax returns, and personal IDs remain strictly private.</p>
+    </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Does rotating a PDF reduce text sharpness or image quality?</summary><p>No. Rotation updates the PDF page orientation property without re-compressing text, fonts, or embedded graphics.</p></details>
-      <details><summary>Will the new rotation stay saved when I email the file?</summary><p>Yes. Anyone opening the downloaded PDF in Adobe Reader, Chrome, Preview, or mobile viewers will see the corrected orientation.</p></details>
-      <details><summary>Can I rotate a PDF multiple times?</summary><p>Yes. You can adjust the angle dropdown or upload a previously rotated PDF at any time to apply another turn.</p></details>
+      <details><summary>Does rotating a PDF reduce text sharpness or blur scanned stamps?</summary><p>No. Rotation updates the PDF's native orientation flag losslessly, leaving fonts, signatures, barcodes, and embedded photos untouched.</p></details>
+      <details><summary>Will the fixed rotation stay permanent for anyone I email it to?</summary><p>Yes. The downloaded PDF embeds the corrected orientation flag inside the file itself, so Chrome, Safari, Adobe Reader, Apple Preview, and mobile viewers all display it upright automatically.</p></details>
+      <details><summary>Does rotating increase my PDF file size?</summary><p>No. File size remains practically identical because no images are re-encoded or duplicated.</p></details>
+      <details><summary>Can I fix mixed portrait and landscape pages in the same PDF?</summary><p>This tool applies the selected angle uniformly across all pages in the uploaded file. If only specific pages are sideways, extract or split those pages first, rotate them, and merge them back in order.</p></details>
+      <details><summary>Can I rotate a PDF again if I picked the wrong angle?</summary><p>Yes. Simply pick the correcting angle or click <strong>Reset</strong> and re-run on the file without losing any quality.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related PDF Fix &amp; Cleanup Tools</h2>
+      <p>Finish preparing your scanned or exported PDFs with these companion browser tools:</p>
+      <div class="related-links">
+        <a href="/crop-pdf">◰ Crop PDF Margins</a>
+        <a href="/split-pdf">＋ Split PDF</a>
+        <a href="/merge-pdf">＋ Merge PDF</a>
+        <a href="/organize-pdf">▦ Organize Pages</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/guides">📖 All PDF Guides</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +414,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

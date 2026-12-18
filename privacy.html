@@ -13,6 +13,17 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="canonical" href="https://quick-pdf-tools-2zxk.vercel.app/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quick PDF Tools">
+<meta property="og:title" content="Privacy Policy | Quick PDF Tools">
+<meta property="og:description" content="Privacy Policy for Quick PDF Tools. Learn how your files are processed locally in your browser and how cookies and Google AdSense work.">
+<meta property="og:url" content="https://quick-pdf-tools-2zxk.vercel.app/privacy">
+<meta property="og:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy | Quick PDF Tools">
+<meta name="twitter:description" content="Learn how Quick PDF Tools processes files locally in your browser with zero server uploads.">
+<meta name="twitter:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy - Quick PDF Tools","url":"https://quick-pdf-tools-2zxk.vercel.app/privacy","description":"Privacy Policy for Quick PDF Tools explaining client-side file processing, local storage, cookies, and Google AdSense."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
 <style>
 :root {
@@ -61,6 +72,11 @@ h1 em { font-style: normal; background: linear-gradient(135deg, var(--blue), var
 .doc-card p, .doc-card li { font-size: 15px; line-height: 1.75; color: #475569; }
 .doc-card ul { padding-left: 20px; margin: 10px 0 16px; }
 .doc-card a { color: var(--blue); font-weight: 600; }
+.info-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 14px; margin: 14px 0 20px; }
+.info-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.info-table th, .info-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.55; color: #475569; }
+.info-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.info-table tr:last-child td { border-bottom: 0; }
 footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 40px 0 24px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
 .footer-brand p { font-size: 12px; color: #94a3b8; line-height: 1.7; max-width: 280px; margin-top: 12px; }
@@ -76,10 +92,12 @@ body.dark header { background: rgba(17, 24, 39, 0.94); border-color: #1f2937; }
 body.dark nav { background: #111827; border-color: #1f2937; color: #cbd5e1; }
 body.dark .icon-btn { color: #cbd5e1; background: transparent; }
 body.dark .icon-btn:hover { background: #1e293b; border-color: #334155; color: #60a5fa; }
-body.dark .brand, body.dark h1, body.dark .doc-card h2 { color: #f8fafc; }
+body.dark .brand, body.dark h1, body.dark .doc-card h2, body.dark .info-table th { color: #f8fafc; }
 body.dark .brand .accent { color: #60a5fa; }
 body.dark .doc-card { background: #111827; border-color: #1f2937; }
-body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
+body.dark .doc-card p, body.dark .doc-card li, body.dark .info-table td { color: #cbd5e1; }
+body.dark .info-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .info-table-wrap, body.dark .info-table td { border-color: #1f2937; }
 @media (max-width: 980px) {
   nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--card); padding: 16px 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 12px; box-shadow: var(--shadow); z-index: 49; }
   nav.open { display: flex; }
@@ -154,7 +172,41 @@ body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
         <h2>4. External Links and Third-Party Scripts</h2>
         <p>To perform PDF processing locally in your browser without server uploads, Quick PDF Tools loads open-source PDF libraries from trusted public content delivery networks when you run a tool. Our site also contains links to external resources, such as Google Ads preference pages. We are not responsible for the privacy practices of external websites and encourage you to review their policies whenever you leave our domain.</p>
 
-        <h2>5. Policy Updates and Contact Information</h2>
+        <h2>5. Data Processing Summary (Local vs. Network)</h2>
+        <p>For complete transparency, the table below summarizes exactly where different types of data reside when you visit Quick PDF Tools:</p>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Data Type</th>
+                <th>Where It Is Processed / Stored</th>
+                <th>Shared With Third Parties?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Your PDF &amp; Image Files</strong></td>
+                <td>Strictly in temporary browser RAM on your device</td>
+                <td><strong>No — zero file bytes ever leave your device</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Theme &amp; Local History</strong></td>
+                <td>Your browser's own <code>localStorage</code></td>
+                <td><strong>No — removable anytime via browser clear or UI button</strong></td>
+              </tr>
+              <tr>
+                <td><strong>AdSense Cookies</strong></td>
+                <td>Browser cookies managed by Google AdSense</td>
+                <td>Governed by Google Advertising Policies &amp; your ad preferences</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>6. Your Privacy Rights &amp; Children's Privacy</h2>
+        <p>Depending on your region (such as under GDPR in the EEA/UK or CCPA/CPRA in California), you have the right to control advertising cookies, request clarification about data handling, and clear locally saved browser preferences at any time. Because Quick PDF Tools requires no user account and never collects uploaded document files on our servers, we hold no personal document archive to delete. Quick PDF Tools is intended for general audiences and does not knowingly collect personal information from children under 13.</p>
+
+        <h2>7. Policy Updates and Contact Information</h2>
         <p>We may update this Privacy Policy periodically to reflect improvements to our tools or changes in advertising and legal standards. Any updates will be posted directly on this page. If you have questions about data security, cookies, or privacy on Quick PDF Tools, please reach out through our <a href="/contact">Contact page</a>.</p>
       </div>
     </div>

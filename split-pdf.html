@@ -183,15 +183,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -204,6 +219,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -301,32 +317,88 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>Split a PDF into Separate Files by Page Range</h2>
-      <p>The Split PDF tool lets you break a large PDF into smaller, focused documents using simple page ranges. Whether you need to pull out a few chapters from an e-book, separate individual invoices from a monthly batch, or save a single important page, you can do it cleanly in your browser.</p>
-      <h3>Step-by-Step Guide</h3>
+      <h2>Split Large PDF Files into Separate Documents Instantly</h2>
+      <p>Multi-chapter reports, monthly billing packets, scanned classroom textbooks, and legal bundles are often far too large or unfocused to share as one giant PDF. Our free <strong>Split PDF</strong> tool lets you divide any PDF into clean, independent files using simple comma-separated page numbers and ranges—completely inside your browser with zero file uploads.</p>
+      <p>Instead of "printing to PDF" one section at a time or paying for desktop PDF suites, you can define multiple output ranges at once and generate every split PDF in a single click. Original text clarity, embedded fonts, vector tables, and hyperlinks are preserved losslessly in every exported part.</p>
+      <h3>Step-by-Step Guide to Splitting a PDF</h3>
       <ol>
-        <li>Click "Choose Files" or drag a single PDF document into the workspace drop zone.</li>
-        <li>In the Pages input box, type the page numbers or ranges you want, separated by commas (for example, 1-3,4-6).</li>
-        <li>Double-check your ranges to make sure they fall within the total page count of your PDF.</li>
-        <li>Click "Split PDF" to generate a separate PDF file for each range you entered.</li>
-        <li>Preview the resulting files and download them individually or all at once.</li>
+        <li>Click <strong>Choose Files</strong> or drag your source PDF into the workspace drop zone above.</li>
+        <li>Inspect the detected page count shown next to your uploaded file name.</li>
+        <li>In the <strong>Pages</strong> box, type the ranges you want split into separate PDFs (for example: <code>1-3,4-6,7</code>).</li>
+        <li>Press <strong>Split PDF</strong> to build each split file locally inside browser memory.</li>
+        <li>Preview every generated output card and download files individually or grab all of them together.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Why Use This Split PDF Tool</h2>
-      <p>Sharing a 50-page document when someone only needs pages 4 through 7 wastes time and exposes unnecessary information. Splitting lets you extract only the exact pages required while keeping the original document untouched. Because everything runs locally in your browser, private reports never leave your device.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Page Range Syntax &amp; Split vs. Extract Comparison</h2>
+      <p>Every comma-separated entry creates one standalone PDF file. Use the examples below to get the exact output structure you need:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Range Input Example</th>
+              <th>Output Files Created</th>
+              <th>Best Real-World Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>1-5,6-10</code></td>
+              <td>2 PDFs (Pages 1–5 and Pages 6–10)</td>
+              <td>Separating Part 1 and Part 2 of a long report or contract</td>
+            </tr>
+            <tr>
+              <td><code>1,2,3,4</code></td>
+              <td>4 single-page PDFs</td>
+              <td>Splitting batched employee payslips or invoices by person</td>
+            </tr>
+            <tr>
+              <td><code>1-2,8-12,15</code></td>
+              <td>3 PDFs skipping unwanted middle pages</td>
+              <td>Exporting chapters while dropping cover notes &amp; dividers</td>
+            </tr>
+            <tr>
+              <td>Need 1 combined file instead?</td>
+              <td>Use <a href="/extract-pages">Extract PDF Pages</a></td>
+              <td>Saves all chosen pages together inside a single lightweight PDF</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Practical Ways to Use Split PDF</h3>
       <ul>
-        <li>Use a hyphen for continuous ranges (like 1-5) and commas to create multiple separate output files (like 1-3,4-6,7).</li>
-        <li>To extract just one single page into its own PDF, simply type that page number, such as 5.</li>
-        <li>Make sure the starting page in a range is smaller than or equal to the ending page.</li>
+        <li><strong>Privacy Redaction by Splitting:</strong> Separate just the signature page or specific tax schedule before sending it to a third party, keeping private pages off the attachment.</li>
+        <li><strong>Meeting Portal Size Limits:</strong> When a 30-page scan fails to upload under 2 MB, split it into two parts or follow up with <a href="/compress-pdf">Compress PDF</a>.</li>
+        <li><strong>Client &amp; Student Handouts:</strong> Break a master textbook or workshop deck into weekly assignment chapters.</li>
       </ul>
     </div>
+
+    <div class="box">
+      <h2>100% Private Local Processing</h2>
+      <p>Financial records, medical lab reports, and signed contracts deserve strict confidentiality. Quick PDF Tools processes your page ranges strictly inside your browser's own memory—nothing is transmitted over the internet, nothing is logged, and your original source document remains untouched on your device.</p>
+    </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>What happens if I enter 1-3,4-6?</summary><p>The tool creates two separate PDF files: the first contains pages 1 to 3, and the second contains pages 4 to 6.</p></details>
-      <details><summary>Can I extract a single page as its own PDF?</summary><p>Yes. Just type a single number like 2 in the Pages field, and you will get a one-page PDF containing page 2.</p></details>
-      <details><summary>Does splitting affect the original PDF file?</summary><p>No. Your original file on your device remains completely unchanged; the tool only creates new split PDFs for you to download.</p></details>
+      <details><summary>What is the difference between Split PDF and Extract PDF Pages?</summary><p>Split PDF creates one separate PDF file for each comma-separated range you enter (e.g., <code>1-3,4-6</code> produces two files). <a href="/extract-pages">Extract PDF Pages</a> combines all selected pages into one single PDF.</p></details>
+      <details><summary>Can I split out a single page without other pages attached?</summary><p>Yes. Enter a single page number such as <code>5</code> or list individual pages separated by commas like <code>1,2,3</code> to save each page as its own file.</p></details>
+      <details><summary>Does splitting degrade fonts, barcodes, or signatures?</summary><p>No. Pages are copied structurally at the PDF object level, so selectable text, barcodes, and vector signatures stay identical to the source document.</p></details>
+      <details><summary>Why did I get an error about invalid page numbers?</summary><p>Make sure every page number falls between 1 and your document's total page count, and ensure the start page is not larger than the end page (e.g., write <code>4-8</code>, not <code>8-4</code>).</p></details>
+      <details><summary>Can I split a PDF that requires a password to open?</summary><p>No browser can split an encrypted file without decrypting it first. Run your file through <a href="/unlock-pdf">Unlock PDF</a> with your valid password, then split the unlocked copy.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related PDF Page Management Tools</h2>
+      <p>Need finer control over individual pages? Pair Split PDF with these free browser utilities:</p>
+      <div class="related-links">
+        <a href="/extract-pages">⇱ Extract PDF Pages</a>
+        <a href="/delete-pdf-pages">⌫ Delete PDF Pages</a>
+        <a href="/merge-pdf">＋ Merge PDF</a>
+        <a href="/organize-pdf">▦ Organize Pages</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/guides#merge-split-resumes">📖 Split &amp; Organize Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -343,7 +415,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

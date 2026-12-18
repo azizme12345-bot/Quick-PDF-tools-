@@ -183,15 +183,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -204,6 +219,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -301,32 +317,89 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>Combine Multiple PDF Documents into One File</h2>
-      <p>Our Merge PDF tool joins two or more PDF files into a single, continuous document. Whether you are assembling monthly invoices, combining chapters of a report, or putting together application forms and supporting certificates, you can merge your files in seconds without installing desktop software or uploading anything to the cloud.</p>
-      <h3>Step-by-Step Guide</h3>
+      <h2>Combine Multiple PDF Documents into One Clean File</h2>
+      <p>Sending five separate PDF attachments across multiple emails creates confusion for clients, hiring managers, accountants, and admission committees. Important pages get lost, appendices open out of order, and portal uploads that allow only one file reject multi-part submissions. Our free <strong>Merge PDF</strong> tool joins two, ten, or dozens of PDF files into one unified document directly inside your browser—with zero watermarks, zero sign-ups, and zero cloud uploads.</p>
+      <p>Unlike server-based mergers that queue your files behind paywalls or limit daily merges, Quick PDF Tools copies original PDF page dictionaries directly in browser memory. Selectable text, hyperlinks, embedded vector diagrams, and crisp print resolution stay 100% preserved from start to finish.</p>
+      <h3>How to Merge PDF Files Step-by-Step</h3>
       <ol>
-        <li>Click "Choose Files" or drag at least two PDF documents into the drop zone.</li>
-        <li>Check the file list to confirm that your documents appear in the order you want them joined.</li>
-        <li>If you need to add more PDFs, click "Choose Files" again to append them to the list.</li>
-        <li>Click "Merge PDFs" to combine all pages into one unified PDF document.</li>
-        <li>Preview the first page of the merged file and click "Download Result" to save it.</li>
+        <li>Click <strong>Choose Files</strong> or drag two or more PDF files from your device into the drop area above.</li>
+        <li>Inspect the queued file list to verify page counts and ensure your PDFs appear in the intended reading order.</li>
+        <li>Need to append more sheets? Click <strong>Choose Files</strong> again to add additional PDFs to the same queue.</li>
+        <li>Press <strong>Merge PDFs</strong> to assemble every document seamlessly into a single PDF file.</li>
+        <li>Review the first-page preview and total combined size, then click <strong>Download Result</strong>.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Why Use This Merge PDF Tool</h2>
-      <p>Sending five separate email attachments makes it easy for recipients to miss a page or read documents out of order. Merging them into one PDF keeps everything organized in a single file. Our browser-based merger copies the original pages directly without re-rendering them, so selectable text, vector graphics, and page layouts remain completely intact.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Common PDF Merging Use Cases &amp; Best Workflows</h2>
+      <p>Different document packets often benefit from combining two tools back-to-back. Check the table below for recommended workflows:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Document Scenario</th>
+              <th>Recommended Step 1</th>
+              <th>Recommended Step 2 (If Needed)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Job Application Packet</strong></td>
+              <td>Merge cover letter + resume + certificates</td>
+              <td>Run <a href="/compress-pdf">Compress PDF</a> if portal caps uploads at 2 MB</td>
+            </tr>
+            <tr>
+              <td><strong>Monthly Expense Reports</strong></td>
+              <td>Convert phone photos with <a href="/jpg-to-pdf">JPG to PDF</a></td>
+              <td>Combine statement + receipts with Merge PDF &amp; add <a href="/add-page-numbers">Page Numbers</a></td>
+            </tr>
+            <tr>
+              <td><strong>Client Contracts &amp; Exhibits</strong></td>
+              <td>Extract specific schedules via <a href="/extract-pages">Extract Pages</a></td>
+              <td>Join main agreement + signed exhibits, then lock forms via <a href="/flatten-pdf">Flatten PDF</a></td>
+            </tr>
+            <tr>
+              <td><strong>Mixed Scan Orientations</strong></td>
+              <td>Fix sideways pages with <a href="/rotate-pdf">Rotate PDF</a></td>
+              <td>Merge corrected files and reorder final sheets with <a href="/organize-pdf">Organize Pages</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Pro Tips for Error-Free Merging</h3>
       <ul>
-        <li>Select your PDFs in the exact sequence you want them to appear, or remove and re-add files to adjust the order.</li>
-        <li>Ensure none of the source PDFs are password-protected before merging.</li>
-        <li>Keep each file under 100 MB so your browser can combine them quickly without running out of memory.</li>
+        <li><strong>Check page order before merging:</strong> If you drop files out of order, remove and re-add them or adjust the final sequence afterwards in <a href="/organize-pdf">Organize PDF Pages</a>.</li>
+        <li><strong>Unlock encrypted statements first:</strong> Bank statements or tax PDFs protected by an open password cannot be read until unlocked with <a href="/unlock-pdf">Unlock PDF</a>.</li>
+        <li><strong>Keep page numbers consistent:</strong> After joining multiple reports, apply continuous numbering across every sheet using <a href="/add-page-numbers">Add Page Numbers</a>.</li>
+        <li><strong>Learn more workflows:</strong> Read our full tutorial in the <a href="/guides#merge-split-resumes">Merge &amp; Organize PDF Guide</a>.</li>
       </ul>
     </div>
+
+    <div class="box">
+      <h2>Privacy-First Local PDF Joining</h2>
+      <p>Legal agreements, passport scans, payslips, and tax filings contain sensitive personal information that should never sit on third-party servers. Because Quick PDF Tools merges documents strictly inside client-side JavaScript memory, zero document bytes ever leave your computer or smartphone. Once you close or refresh the browser tab, temporary file buffers vanish automatically.</p>
+    </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Does merging PDFs change the text or image quality?</summary><p>No. Pages are copied directly from your original PDFs, so text remains selectable and image quality is unchanged.</p></details>
-      <details><summary>What is the minimum number of files required?</summary><p>You need at least two PDF files to perform a merge.</p></details>
-      <details><summary>Can I merge PDFs on my phone?</summary><p>Yes. The tool works in modern mobile browsers, though very large files may take a little longer on older devices.</p></details>
+      <details><summary>Does merging PDFs reduce text crispness or image resolution?</summary><p>No. Our tool performs lossless page copying rather than re-rendering pages into images, so searchable text, fonts, and vector artwork keep their exact original quality.</p></details>
+      <details><summary>How many PDF files can I combine at once?</summary><p>There is no fixed file-count limit. On desktop browsers, merging 10 to 50 documents totaling up to around 100 MB runs quickly depending on your device RAM.</p></details>
+      <details><summary>Can I combine PDFs with different page sizes, like A4 and Letter?</summary><p>Yes. Each imported page keeps its own native width, height, and orientation inside the merged PDF unless you resize or crop pages later.</p></details>
+      <details><summary>Can I merge a password-protected PDF?</summary><p>Password-locked PDFs require decryption first. Use our <a href="/unlock-pdf">Unlock PDF</a> tool with your password, save the unlocked copy, and then merge it smoothly.</p></details>
+      <details><summary>What if I want to merge JPG photos directly with PDFs?</summary><p>First convert your JPG or PNG images into a PDF using <a href="/jpg-to-pdf">JPG to PDF</a> or <a href="/png-to-pdf">PNG to PDF</a>, then drop the resulting PDF together with your other PDFs here.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related PDF Assembly &amp; Editing Tools</h2>
+      <p>Clean up, paginate, or shrink your combined document right away:</p>
+      <div class="related-links">
+        <a href="/organize-pdf">▦ Organize PDF Pages</a>
+        <a href="/split-pdf">＋ Split PDF</a>
+        <a href="/add-page-numbers">№ Add Page Numbers</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/unlock-pdf">🔓 Unlock PDF</a>
+        <a href="/guides#merge-split-resumes">📖 Merging Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -343,7 +416,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

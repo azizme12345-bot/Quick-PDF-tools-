@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,70 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to Remove a Password from a PDF</h2>
-      <p>Bank statements and payslips often require typing a PIN or birth date every single time you open or print them. Once authorized with the current password, Unlock PDF saves an unrestricted copy for hassle-free archiving or merging.</p>
+      <h2>Remove Passwords From Your Authorized PDF Files Locally</h2>
+      <p>Monthly bank statements, utility bills, credit card e-statements, and salary slips routinely arrive locked with a PIN, national ID number, or birth date formula—forcing you to type a password every time you open, print, or upload them to an accounting portal. Even worse, online portals reject encrypted PDFs because their servers cannot preview or merge them.</p>
+      <p>With Unlock PDF, you enter the current password once inside your browser to create a clean, unrestricted PDF copy on your own device without uploading private financial files anywhere online.</p>
       <h3>Step-by-Step Guide</h3>
       <ol>
-        <li>Select or drop your password-protected PDF file into the drop zone.</li>
-        <li>Enter the current password that unlocks the document.</li>
-        <li>Click "Unlock PDF" to decrypt the file and strip the password protection.</li>
-        <li>Preview the unlocked first page and download your open PDF.</li>
+        <li>Click <strong>Choose Files</strong> or drag your password-protected PDF into the drop zone above.</li>
+        <li>Type the exact opening password (case-sensitive) in the password box.</li>
+        <li>Click <strong>Unlock PDF</strong> to decrypt and rebuild an unlocked PDF inside local browser memory.</li>
+        <li>Preview page 1 in the output panel and click <strong>Download Result</strong>.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>When to Unlock Your Own PDFs</h2>
-      <p>PDF tools such as Merge PDF, Split PDF, and Rotate PDF cannot combine encrypted files unless they are unlocked first. Unlocking locally in your browser lets you prep authorized documents safely before further editing.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Common Workflows After Unlocking a PDF</h2>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Goal</th>
+              <th>Next Step</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Combine 6 Months of Bank Statements</strong></td>
+              <td>Unlock each statement here, then join them cleanly with <a href="/merge-pdf">Merge PDF</a></td>
+            </tr>
+            <tr>
+              <td><strong>Submit to Visa or Loan Portals</strong></td>
+              <td>Unlock the e-statement and compress under limit with <a href="/compress-pdf">Compress PDF (Target KB)</a></td>
+            </tr>
+            <tr>
+              <td><strong>Share Only Summary Pages</strong></td>
+              <td>Unlock first, then isolate pages 1–2 using <a href="/extract-pages">Extract PDF Pages</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Tips for Smooth Decryption</h3>
       <ul>
-        <li>Ensure you type the exact case-sensitive password including spaces or special characters.</li>
-        <li>Keep unlocked copies of sensitive statements inside encrypted folders on your personal drive.</li>
-        <li>If merging multiple bank statements, unlock each one first and then combine them with Merge PDF.</li>
+        <li>Check Caps Lock and trailing spaces before clicking Unlock, as PDF passphrases are strictly case-sensitive.</li>
+        <li>Keep unlocked financial statements stored in private device folders rather than public shared links.</li>
+        <li>Need to add a new password before sending to a colleague? Use <a href="/protect-pdf">Protect PDF</a>.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Can Unlock PDF crack an unknown password?</summary><p>No. For legal and cryptographic reasons, you must supply the valid current password to decrypt the file.</p></details>
-      <details><summary>Will unlocking damage charts or selectable text?</summary><p>No. Pages are decrypted and copied into a clean standard PDF without re-rendering text as images.</p></details>
-      <details><summary>Is my password transmitted over the internet?</summary><p>No. Decryption happens strictly inside your local browser memory.</p></details>
+      <details><summary>Can Unlock PDF bypass or crack a forgotten password?</summary><p>No. For security and legal compliance, decryption requires the valid opening password supplied by the bank, employer, or document owner.</p></details>
+      <details><summary>Will unlocking reduce text sharpness or break links?</summary><p>No. Decrypted pages preserve original vector fonts, tables, selectable text, and hyperlinks without re-rendering pages as images.</p></details>
+      <details><summary>Are my bank statement and password transmitted to any server?</summary><p>Never. Decryption runs completely offline-capable inside your browser's local memory.</p></details>
+      <details><summary>Why does an online job or visa site reject my locked PDF?</summary><p>Automated portals need to generate thumbnails or verify file pages, which encrypted PDFs block. Unlocking removes that restriction so portals accept your document cleanly.</p></details>
+      <details><summary>Can I unlock and immediately compress a bank statement on my phone?</summary><p>Yes. Unlock the statement on mobile here, then drop the downloaded copy into <a href="/compress-pdf">Compress PDF</a>.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related Security &amp; Portal Tools</h2>
+      <div class="related-links">
+        <a href="/protect-pdf">🔒 Protect PDF</a>
+        <a href="/merge-pdf">＋ Merge PDF</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/extract-pages">⧉ Extract Pages</a>
+        <a href="/delete-pdf-pages">✕ Delete Pages</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +402,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

@@ -13,6 +13,17 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="canonical" href="https://quick-pdf-tools-2zxk.vercel.app/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quick PDF Tools">
+<meta property="og:title" content="About Quick PDF Tools | Free Browser-Based PDF &amp; Image Utilities">
+<meta property="og:description" content="Learn about Quick PDF Tools, who it is for, and how our browser-based image and PDF conversion tools work privately on your device.">
+<meta property="og:url" content="https://quick-pdf-tools-2zxk.vercel.app/about">
+<meta property="og:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Quick PDF Tools | Free Browser-Based PDF &amp; Image Utilities">
+<meta name="twitter:description" content="Learn about Quick PDF Tools and how our browser-based image and PDF tools work privately without server uploads.">
+<meta name="twitter:image" content="https://quick-pdf-tools-2zxk.vercel.app/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About Quick PDF Tools","url":"https://quick-pdf-tools-2zxk.vercel.app/about","description":"Learn about Quick PDF Tools, who it is for, and how our browser-based image and PDF conversion tools work privately on your device."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
 <style>
 :root {
@@ -61,6 +72,11 @@ h1 em { font-style: normal; background: linear-gradient(135deg, var(--blue), var
 .doc-card p, .doc-card li { font-size: 15px; line-height: 1.75; color: #475569; }
 .doc-card ul { padding-left: 20px; margin: 10px 0 16px; }
 .doc-card a { color: var(--blue); font-weight: 600; }
+.info-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 14px; margin: 14px 0 20px; }
+.info-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.info-table th, .info-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.55; color: #475569; }
+.info-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.info-table tr:last-child td { border-bottom: 0; }
 footer { margin-top: 40px; background: #0f172a; color: #f8fafc; padding: 40px 0 24px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
 .footer-brand p { font-size: 12px; color: #94a3b8; line-height: 1.7; max-width: 280px; margin-top: 12px; }
@@ -76,10 +92,12 @@ body.dark header { background: rgba(17, 24, 39, 0.94); border-color: #1f2937; }
 body.dark nav { background: #111827; border-color: #1f2937; color: #cbd5e1; }
 body.dark .icon-btn { color: #cbd5e1; background: transparent; }
 body.dark .icon-btn:hover { background: #1e293b; border-color: #334155; color: #60a5fa; }
-body.dark .brand, body.dark h1, body.dark .doc-card h2 { color: #f8fafc; }
+body.dark .brand, body.dark h1, body.dark .doc-card h2, body.dark .info-table th { color: #f8fafc; }
 body.dark .brand .accent { color: #60a5fa; }
 body.dark .doc-card { background: #111827; border-color: #1f2937; }
-body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
+body.dark .doc-card p, body.dark .doc-card li, body.dark .info-table td { color: #cbd5e1; }
+body.dark .info-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .info-table-wrap, body.dark .info-table td { border-color: #1f2937; }
 @media (max-width: 980px) {
   nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--card); padding: 16px 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 12px; box-shadow: var(--shadow); z-index: 49; }
   nav.open { display: flex; }
@@ -142,13 +160,52 @@ body.dark .doc-card p, body.dark .doc-card li { color: #cbd5e1; }
         <p>Security and confidentiality are at the heart of how our tools operate. Traditional online converters require you to upload your personal files—such as tax forms, academic transcripts, identification scans, or business contracts—to a remote server where you have little visibility into how long those documents remain stored.</p>
         <p>Quick PDF Tools takes a fundamentally safer approach. Every active utility on our website runs locally inside your browser using modern client-side JavaScript engines. When you use tools like <a href="/jpg-to-pdf">JPG to PDF</a>, <a href="/pdf-to-jpg">PDF to JPG</a>, <a href="/merge-pdf">Merge PDF</a>, <a href="/compress-pdf">Compress PDF</a>, or <a href="/split-pdf">Split PDF</a>, your documents stay strictly on your own device from the moment you select them until you download the finished result. Nothing is transmitted to or saved on our servers.</p>
 
+        <h2>What You Can Do With Our 20+ Browser PDF Tools</h2>
+        <p>Quick PDF Tools brings together a focused suite of everyday document and image utilities so you do not have to juggle half a dozen websites or install bloated desktop suites:</p>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Included Utilities</th>
+                <th>What They Solve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Convert Formats</strong></td>
+                <td><a href="/jpg-to-pdf">JPG to PDF</a>, <a href="/png-to-pdf">PNG to PDF</a>, <a href="/pdf-to-jpg">PDF to JPG</a>, <a href="/pdf-to-png">PDF to PNG</a></td>
+                <td>Turn phone camera scans into clean PDFs or export PDF pages as crisp HD images</td>
+              </tr>
+              <tr>
+                <td><strong>Organize Pages</strong></td>
+                <td><a href="/merge-pdf">Merge PDF</a>, <a href="/split-pdf">Split PDF</a>, <a href="/extract-pages">Extract Pages</a>, <a href="/delete-pdf-pages">Delete Pages</a>, <a href="/organize-pdf">Organize Pages</a>, <a href="/rotate-pdf">Rotate PDF</a>, <a href="/crop-pdf">Crop PDF</a></td>
+                <td>Combine packets, pull exact ranges, remove blank sheets, reorder, rotate, and trim margins</td>
+              </tr>
+              <tr>
+                <td><strong>Optimize &amp; Print</strong></td>
+                <td><a href="/compress-pdf">Compress PDF</a>, <a href="/grayscale-pdf">Grayscale PDF</a>, <a href="/flatten-pdf">Flatten PDF</a></td>
+                <td>Hit exact 100 KB / 200 KB portal caps, save printer ink, and lock interactive forms</td>
+              </tr>
+              <tr>
+                <td><strong>Sign, Brand &amp; Secure</strong></td>
+                <td><a href="/sign-pdf">Sign PDF</a>, <a href="/add-watermark">Add Watermark</a>, <a href="/add-page-numbers">Add Page Numbers</a>, <a href="/edit-pdf-metadata">Edit Metadata</a>, <a href="/protect-pdf">Protect PDF</a>, <a href="/unlock-pdf">Unlock PDF</a></td>
+                <td>Draw/place signatures, stamp diagonal labels, paginate exhibits, clean metadata, and manage passwords</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2>Built for Students, Professionals, and Everyday Users</h2>
         <p>We designed Quick PDF Tools for real-world scenarios across school, work, and home:</p>
         <ul>
           <li><strong>Students and Educators:</strong> Merge lecture notes, rotate scanned handouts, reorder assignment pages, or turn smartphone photos of handwritten work into crisp multi-page PDFs.</li>
-          <li><strong>Job Seekers and Freelancers:</strong> Combine resumes, cover letters, and certificates into one organized application package, or shrink large portfolios to fit strict email attachment limits.</li>
-          <li><strong>Small Businesses and Teams:</strong> Split monthly invoice batches, add subtle text watermarks, insert page numbers, and extract individual contract sections without licensing costly office suites.</li>
+          <li><strong>Job Seekers and Freelancers:</strong> Combine resumes, cover letters, and certificates into one organized application package, or shrink large portfolios to fit strict 200 KB email and job portal limits.</li>
+          <li><strong>Small Businesses and Teams:</strong> Split monthly invoice batches, add subtle text watermarks, insert page numbers, flatten filled contracts, and extract individual schedules without licensing costly office suites.</li>
         </ul>
+
+        <h2>Step-by-Step Guides &amp; Educational Resources</h2>
+        <p>Beyond fast one-click tools, we maintain a dedicated <a href="/guides">PDF Workflow Guides</a> library covering practical tutorials—like compressing scans below 200 KB without losing readability, converting phone photos into aligned A4 documents, locking passwords safely, and preparing crisp black-and-white printouts.</p>
 
         <h2>How We Keep Quick PDF Tools Free</h2>
         <p>We believe essential document tools should remain accessible to everyone without paywalls, forced subscriptions, or hidden watermarks on your downloads. To cover ongoing hosting, domain, maintenance, and development costs, Quick PDF Tools displays non-intrusive advertisements through Google AdSense. Advertising revenue allows us to keep every core utility completely free to use while continuing to improve speed, mobile responsiveness, and browser compatibility.</p>

@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,88 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to Reorder Pages in a PDF</h2>
-      <p>When chapters, scanned forms, or slide handouts end up out of order, you do not need heavy desktop publishing software to fix them. Type the sequence you want and rebuild a cleanly ordered document in seconds.</p>
-      <h3>Step-by-Step Guide</h3>
+      <h2>Reorder, Reverse, or Rearrange PDF Pages in Seconds</h2>
+      <p>Out-of-order scanner batches, misplaced presentation slides, and reversed two-sided printouts happen all the time. Instead of printing pages out and re-scanning them from scratch, our <strong>Organize PDF Pages</strong> tool lets you rebuild any PDF into the exact page sequence you want directly inside your web browser.</p>
+      <p>Because Quick PDF Tools copies original page objects rather than converting them into compressed photos, all embedded fonts, crisp charts, searchable text, and hyperlinks stay intact—with zero cloud uploads or sign-up delays.</p>
+      <h3>How to Reorder PDF Pages Step-by-Step</h3>
       <ol>
-        <li>Upload your PDF document using the "Choose Files" button or drag and drop.</li>
-        <li>In the "Pages" field, enter the new order using page numbers or ranges (for example: 3,1,2 or 5-8,1-4).</li>
-        <li>Click "Organize Pages" to assemble your document in the exact order specified.</li>
-        <li>Verify the opening page preview and download your newly ordered PDF.</li>
+        <li>Select your PDF using <strong>Choose Files</strong> or drag and drop it onto the workspace area.</li>
+        <li>Note the total number of pages shown in the uploaded file badge.</li>
+        <li>In the <strong>Pages</strong> sequence field, type your desired reading order using comma-separated page numbers or ranges (for example: <code>3,1,2</code> or <code>5-8,1-4</code>).</li>
+        <li>Click <strong>Organize Pages</strong> to compile a cleanly ordered PDF locally in memory.</li>
+        <li>Verify the first-page thumbnail preview and click <strong>Download Result</strong>.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Why Organize PDF Pages Locally</h2>
-      <p>Copying page objects directly within browser memory preserves bookmarks-free vector clarity, searchable text, and hyperlinks while keeping sensitive financial or academic documents strictly on your own computer.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Custom Page Sequence Patterns &amp; Shortcuts</h2>
+      <p>You can move single pages, swap entire chapters, reverse page order, or omit unwanted pages in one command. See common patterns below:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Goal</th>
+              <th>Example Input (6-Page PDF)</th>
+              <th>Resulting Page Order</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Move last page to front (e.g., cover sheet)</strong></td>
+              <td><code>6,1-5</code></td>
+              <td>Page 6 becomes Page 1, followed by 1 through 5</td>
+            </tr>
+            <tr>
+              <td><strong>Swap second half ahead of first half</strong></td>
+              <td><code>4-6,1-3</code></td>
+              <td>Pages 4, 5, 6 appear first, then 1, 2, 3</td>
+            </tr>
+            <tr>
+              <td><strong>Reverse an entire scanned stack</strong></td>
+              <td><code>6,5,4,3,2,1</code></td>
+              <td>Corrects stacks fed backwards into a sheet feeder</td>
+            </tr>
+            <tr>
+              <td><strong>Reorder &amp; drop an outdated sheet</strong></td>
+              <td><code>1,4,2,3,6</code></td>
+              <td>Reorders sheets while quietly leaving out Page 5</td>
+            </tr>
+            <tr>
+              <td><strong>Duplicate a divider or blank sheet</strong></td>
+              <td><code>1,2,2,3-6</code></td>
+              <td>Inserts Page 2 twice in the rebuilt document</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Best Practices for Clean Document Assembly</h3>
       <ul>
-        <li>Combine single page numbers and ranges like "1,4-6,2,3" for quick batch reordering.</li>
-        <li>You can also duplicate a page—such as a divider sheet—by listing its page number more than once.</li>
-        <li>Double-check total page count before typing page numbers so every index is valid.</li>
+        <li><strong>Combine documents first:</strong> Need to rearrange pages across two separate files? Join them in <a href="/merge-pdf">Merge PDF</a> first, then enter your unified page sequence here.</li>
+        <li><strong>Re-apply fresh page numbers:</strong> Reordering chapters will scramble old printed page numbers; use <a href="/add-page-numbers">Add Page Numbers</a> to place clean sequential numbers afterwards.</li>
+        <li><strong>Read our workflow walkthrough:</strong> Check out the <a href="/guides#merge-split-resumes">Merge &amp; Organize PDF Guide</a> for combined document prep tips.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Can I reorder pages using ranges instead of typing every number?</summary><p>Yes. Entering "4-6,1-3" swaps the second half of a six-page PDF ahead of the first half cleanly.</p></details>
-      <details><summary>Can I leave out pages while reorganizing?</summary><p>Yes. Any page number omitted from your custom order list will not be included in the newly saved PDF.</p></details>
-      <details><summary>Does reordering pages alter fonts or forms?</summary><p>Fonts, vector illustrations, and selectable text remain crisp because pages are copied directly rather than rasterized.</p></details>
+      <details><summary>Can I reorder using page ranges instead of typing every single page number?</summary><p>Yes. Hyphenated ranges like <code>4-8,1-3</code> move whole sections in one short line while maintaining internal range direction.</p></details>
+      <details><summary>Can I remove unwanted pages at the same time while reorganizing?</summary><p>Yes. Any page omitted from your sequence list is automatically excluded from the output PDF.</p></details>
+      <details><summary>Will reorganizing pages keep text selectable and crisp?</summary><p>Yes. Pages are copied structurally at the PDF object level rather than flattened into bitmaps, keeping text searchable and crisp.</p></details>
+      <details><summary>Can I duplicate a page inside the same document?</summary><p>Yes. Listing a page number more than once—such as <code>1,3,2,3</code>—copies that page cleanly at each requested position.</p></details>
+      <details><summary>Are my personal or company files sent over the internet?</summary><p>Never. All page rearrangement runs 100% inside your browser tab's memory, and zero document data leaves your device.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related Page Organization Tools</h2>
+      <p>Combine Organize Pages with these quick utilities to finalize reports, portfolios, and submissions:</p>
+      <div class="related-links">
+        <a href="/merge-pdf">＋ Merge PDF</a>
+        <a href="/delete-pdf-pages">⌫ Delete PDF Pages</a>
+        <a href="/extract-pages">⇱ Extract PDF Pages</a>
+        <a href="/rotate-pdf">⟳ Rotate PDF</a>
+        <a href="/add-page-numbers">№ Add Page Numbers</a>
+        <a href="/guides#merge-split-resumes">📖 Organize Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +420,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

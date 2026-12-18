@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,69 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to Flatten a PDF Document</h2>
-      <p>Fillable application forms, tax PDFs, and marked-up contracts can break or accidentally clear out when opened in different PDF viewers. Flattening bakes entered values and markings directly into static page content.</p>
+      <h2>Lock Fillable PDF Forms, Annotations, and Layers Permanently</h2>
+      <p>Interactive PDF forms—such as visa applications, tax schedules, onboarding agreements, and inspection checklists—contain editable AcroForm text inputs, checkboxes, radio buttons, and comment layers. When sent unflattened, recipients can accidentally clear or edit your answers, or mobile browsers and print shops may display blank boxes where your entries should appear. Flattening permanently merges every interactive layer into clean static page content.</p>
       <h3>Step-by-Step Guide</h3>
       <ol>
-        <li>Upload the interactive PDF form or annotated document into the workspace.</li>
-        <li>Select "Flatten Form Fields" to lock form inputs while keeping text selectable, or "Full Page Flatten" to lock every layer, stamp, and annotation.</li>
-        <li>Click "Flatten PDF" to process the document locally.</li>
-        <li>Preview the locked page and click "Download Result".</li>
+        <li>Click <strong>Choose Files</strong> or drop your filled PDF form or annotated document into the workspace.</li>
+        <li>Choose between <strong>Flatten Form Fields</strong> (locks form inputs while keeping text crisp and searchable) or <strong>Full Page Flatten</strong> (bakes every stamp, highlight, markup, and overlay onto static pages).</li>
+        <li>Click <strong>Flatten PDF</strong> to process your file directly inside browser memory.</li>
+        <li>Verify your locked entries in the preview panel and click <strong>Download Result</strong>.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Form-Field Flatten vs. Full Page Flatten</h2>
-      <p>Form-field flattening turns AcroForm text boxes, checkboxes, and dropdowns into static PDF text while keeping the document searchable. Full Page Flatten goes a step further by rasterizing every annotation, signature overlay, and layer into unified, uneditable pages.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Form-Field Flatten vs. Full Page Flatten: Which Mode Do You Need?</h2>
+      <p>Different PDF workflows benefit from different levels of flattening. Compare both options below before exporting your final document:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Flattening Mode</th>
+              <th>What Gets Locked</th>
+              <th>Best Recommended Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Flatten Form Fields</strong></td>
+              <td>Fillable text boxes, checkboxes, dropdowns, and digital form entries</td>
+              <td>Tax forms, HR applications, and contracts where text should stay selectable</td>
+            </tr>
+            <tr>
+              <td><strong>Full Page Flatten</strong></td>
+              <td>All layers, sticky notes, freehand markups, stamps, and vector overlays</td>
+              <td>Signed agreements, marked-up proofs, and documents containing sensitive hidden layers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Best Practices Before Sharing Flattened PDFs</h3>
       <ul>
-        <li>Always keep an unflattened original copy if you think you might need to edit form entries later.</li>
-        <li>Use "Full Page Flatten" before submitting contracts containing stamps, highlights, or handwritten markups.</li>
-        <li>Combine with Protect PDF if you also want to require a password to open the locked document.</li>
+        <li><strong>Save an editable master copy:</strong> Once a PDF form is flattened, interactive text fields cannot be reopened for typing. Keep the original draft safely stored on your device.</li>
+        <li><strong>Fix missing answers in mobile viewers:</strong> Many phone PDF readers skip dynamic appearance streams on form fields. Flattening ensures everyone sees identical values.</li>
+        <li><strong>Add encryption afterward:</strong> For confidential contracts or HR forms, protect the flattened file with <a href="/protect-pdf">Protect PDF</a>.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>What happens to text typed into fillable PDF boxes when flattened?</summary><p>Your entered form values remain visible in the exact same position, but the interactive input boxes can no longer be clicked or changed.</p></details>
-      <details><summary>Which mode locks highlights, comments, and drawings too?</summary><p>Select "Full Page Flatten" to bake every visual annotation and layer permanently onto the page.</p></details>
-      <details><summary>Is flattened data sent to an external API?</summary><p>No. All form flattening and page rendering run strictly inside your own browser.</p></details>
+      <details><summary>What happens to text typed into fillable PDF boxes when flattened?</summary><p>All entered text, checkmarks, and selected dropdown values stay visually identical in the exact same spot, but the editable form widgets are permanently converted into static page content.</p></details>
+      <details><summary>Which mode locks highlights, comments, stamps, and handwritten drawings?</summary><p>Select <strong>Full Page Flatten</strong> to merge all visual annotations, highlights, and overlays permanently into each page.</p></details>
+      <details><summary>Does Flatten PDF keep text selectable?</summary><p><strong>Flatten Form Fields</strong> preserves selectable vector text across the page. <strong>Full Page Flatten</strong> renders every layer into a unified static page image for total visual locking.</p></details>
+      <details><summary>Why do some portals reject interactive PDF forms?</summary><p>Many government and university portals require static PDFs to prevent scripts or dynamic form layers from failing automated archival checks. Flattening fixes this instantly.</p></details>
+      <details><summary>Are my signed agreements uploaded to a cloud server?</summary><p>No. Both form-field flattening and full-page rendering execute locally inside your own browser tab.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related Security &amp; Form Tools</h2>
+      <div class="related-links">
+        <a href="/sign-pdf">✍ Sign PDF</a>
+        <a href="/protect-pdf">🔒 Protect PDF</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/edit-pdf-metadata">ⓘ Edit PDF Metadata</a>
+        <a href="/guides#sign-protect-pdfs">📖 Sign &amp; Lock Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +401,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

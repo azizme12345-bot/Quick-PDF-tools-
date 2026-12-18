@@ -183,15 +183,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -204,6 +219,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -310,33 +326,78 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>Convert JPG, PNG, and WEBP Images to PDF</h2>
-      <p>Our JPG to PDF converter lets you turn photos, scanned receipts, homework pages, and screenshots into a clean, multi-page PDF document right inside your browser. Whether you need to send a single image or bundle twenty pages together for an application, everything is processed locally on your device without uploading your pictures to any external server.</p>
+      <h2>Convert JPG, PNG, and WEBP Photos Into a Clean Multi-Page PDF</h2>
+      <p>Smartphone camera photos of documents, driver's licenses, academic transcripts, bills, and handwritten assignments are awkward to review when shared as ten individual picture files. Our JPG to PDF converter bundles single or mixed image batches into one clean, portable PDF directly inside your web browser—with zero server uploads and zero added watermarks.</p>
+      <p>Because native JPG and PNG pixel streams are placed directly into the PDF container without extra lossy recompression, fine text, stamps, barcodes, and photographs retain full original sharpness.</p>
       <h3>Step-by-Step Guide</h3>
       <ol>
-        <li>Click the "Choose Files" button or drag and drop your JPG, PNG, or WEBP images into the upload area.</li>
-        <li>Review the file list and use the up and down arrow buttons beside each image to arrange the exact page order you want.</li>
-        <li>Select your preferred PDF page size from the dropdown menu: Fit to image, A4 page, or Letter page.</li>
-        <li>Click "Convert to PDF" and wait a moment while your browser builds the document.</li>
-        <li>Preview the first page in the result box and click "Download Result" to save your new PDF.</li>
+        <li>Click <strong>Choose Files</strong> or drag and drop your JPG, PNG, or WEBP pictures into the workspace box above.</li>
+        <li>Inspect your file list and arrange pages in exact sequence using the <strong>↑</strong> and <strong>↓</strong> order buttons.</li>
+        <li>Select a <strong>PDF page size</strong> preset: <strong>Fit to image</strong>, <strong>A4 page</strong>, or <strong>Letter page</strong>.</li>
+        <li>Click <strong>Convert to PDF</strong> and wait a moment while your browser compiles every page locally.</li>
+        <li>Check the preview thumbnail and click <strong>Download Result</strong> to save your new PDF document.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Why Use This JPG to PDF Tool</h2>
-      <p>Many online converters upload your personal photos or ID scans to remote servers and force you to wait in a queue or pay for batch conversions. This tool keeps your images completely private on your computer or phone. Because JPG and PNG files are embedded directly into the PDF container without lossy re-encoding, your text, diagrams, and photographs stay sharp and readable.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Choosing the Right Page Size: Fit to Image vs. A4 vs. Letter</h2>
+      <p>Different destinations expect different page dimensions. Here is how each setting works so your document prints cleanly or passes online portal checks:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Page Size Option</th>
+              <th>Dimensions</th>
+              <th>Recommended For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fit to image</strong></td>
+              <td>Matches exact width &amp; height of each photo</td>
+              <td>Digital portfolios, mixed screenshots, zero white margins</td>
+            </tr>
+            <tr>
+              <td><strong>A4 page</strong></td>
+              <td>210 × 297 mm (International standard)</td>
+              <td>Passport/visa scans, certificates, printing in Europe, Asia &amp; global offices</td>
+            </tr>
+            <tr>
+              <td><strong>Letter page</strong></td>
+              <td>8.5 × 11 in (North American standard)</td>
+              <td>US/Canada school assignments, tax packets, office printers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Tips for Turning Camera Shots Into Portal-Ready PDFs</h3>
       <ul>
-        <li>Use "Fit to image" when you want each PDF page to match the exact dimensions of your photo without white borders.</li>
-        <li>Choose "A4 page" or "Letter page" if you plan to print the document on standard office paper.</li>
-        <li>Rename or sort your images before uploading if you have a large batch, then fine-tune the sequence with the arrow buttons.</li>
-        <li>Keep individual image files under 100 MB for smooth performance on mobile devices.</li>
+        <li><strong>Fix sideways camera photos:</strong> If a phone camera EXIF rotation appears sideways after conversion, straighten any page cleanly with <a href="/rotate-pdf">Rotate PDF</a>.</li>
+        <li><strong>Shrink large phone camera PDFs:</strong> Modern smartphone cameras shoot 4 MB+ JPGs per page. If a job or visa form caps uploads at 200 KB or 500 KB, run your output through <a href="/compress-pdf">Compress PDF (Target KB)</a> right afterward.</li>
+        <li><strong>Mix formats effortlessly:</strong> You can drop JPG, PNG, and WEBP images into the exact same conversion queue.</li>
+        <li>Read our full mobile photo walkthrough in the <a href="/guides#mobile-photos-to-pdf">Photos &amp; IDs to PDF Guide</a>.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Can I combine different image formats into one PDF?</summary><p>Yes. You can mix JPG, PNG, and WEBP images in the same batch, and each image will become a separate page in the final PDF.</p></details>
-      <details><summary>Does converting JPG to PDF reduce image sharpness?</summary><p>No. Standard JPG and PNG images are placed directly into the PDF without extra compression, preserving their original clarity.</p></details>
-      <details><summary>How many images can I convert at once?</summary><p>You can select dozens of images at once. Since processing happens in your browser, very large batches depend on your device memory.</p></details>
+      <details><summary>Can I combine different image formats (JPG, PNG, WEBP) into one PDF?</summary><p>Yes. You can add any mix of JPG, JPEG, PNG, and WEBP files in the same batch, reorder them however you wish, and export one unified multi-page PDF.</p></details>
+      <details><summary>Does converting JPG to PDF reduce image clarity or resolution?</summary><p>No. JPG and PNG files are embedded directly inside the PDF container without extra lossy degradation, keeping signatures and tiny print crisp.</p></details>
+      <details><summary>How many photos can I turn into a PDF at once?</summary><p>You can select 10, 20, or more photos in one batch. Because processing stays on your device, overall capacity depends on available browser RAM.</p></details>
+      <details><summary>Which page size should I choose for ID cards and certificates?</summary><p>Select <strong>A4 page</strong> (or <strong>Letter page</strong> in the US) so all pages share uniform office dimensions instead of jumping wildly in zoom when opened.</p></details>
+      <details><summary>Will my personal ID photos or family pictures be uploaded anywhere?</summary><p>No. Images remain strictly inside your device's browser memory from selection to download.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related Image &amp; Portal PDF Tools</h2>
+      <div class="related-links">
+        <a href="/compress-pdf">⇩ Compress PDF (Target KB)</a>
+        <a href="/rotate-pdf">↻ Rotate PDF</a>
+        <a href="/png-to-pdf">▣ PNG to PDF</a>
+        <a href="/merge-pdf">＋ Merge PDF</a>
+        <a href="/protect-pdf">🔒 Protect PDF</a>
+        <a href="/guides#mobile-photos-to-pdf">📖 Photo Scan Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -353,7 +414,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

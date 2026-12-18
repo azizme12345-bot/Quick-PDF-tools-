@@ -35,8 +35,8 @@ const toolConfig = {
   compress: {
     title: 'Compress PDF', mini: '⇩', icon: '⇩', path: '/compress-pdf', category: 'optimize',
     desc: 'Reduce PDF file size directly in your browser for faster sharing.',
-    seoTitle: 'Compress PDF — Reduce PDF File Size Online Free | Quick PDF Tools',
-    seoDesc: 'Shrink large PDF files quickly in your browser without uploading documents to external servers.',
+    seoTitle: 'Compress PDF to Target KB Size Online Free | Quick PDF Tools',
+    seoDesc: 'Compress PDF files to a specific KB limit (100 KB, 200 KB, 500 KB) or choose balanced compression right in your browser. Fast, private, and free.',
     accept: 'application/pdf,.pdf', multiple: false,
     drop: 'Choose a PDF to compress',
     sub: 'PDF files only · Choose your compression level below',
@@ -45,7 +45,7 @@ const toolConfig = {
   pdfjpg: {
     title: 'PDF to JPG', mini: '▤', icon: '▤', path: '/pdf-to-jpg', category: 'convert',
     desc: 'Convert each PDF page into a crisp JPG image you can preview and download.',
-    seoTitle: 'PDF to JPG — Convert PDF Pages to JPG Images Free | Quick PDF Tools',
+    seoTitle: 'PDF to JPG — Convert PDF Pages to JPG Free | Quick PDF Tools',
     seoDesc: 'Turn PDF pages into high-quality JPG images locally in your browser. Download individual pages or all at once.',
     accept: 'application/pdf,.pdf', multiple: true,
     drop: 'Drag & drop your PDF files here',
@@ -135,7 +135,7 @@ const toolConfig = {
   numbers: {
     title: 'Add Page Numbers', mini: '№', icon: '№', path: '/add-page-numbers', category: 'edit',
     desc: 'Insert customizable page numbers with position, font size, and starting number.',
-    seoTitle: 'Add Page Numbers to PDF — Customize Position & Size Free | Quick PDF Tools',
+    seoTitle: 'Add Page Numbers to PDF Online Free | Quick PDF Tools',
     seoDesc: 'Add page numbers to any PDF with custom position, font size, and starting page number directly in your browser.',
     accept: 'application/pdf,.pdf', multiple: false,
     drop: 'Choose a PDF to number',
@@ -165,7 +165,7 @@ const toolConfig = {
   grayscale: {
     title: 'Grayscale PDF', mini: '◐', icon: '◐', path: '/grayscale-pdf', category: 'optimize',
     desc: 'Convert colored PDF pages into clean black-and-white grayscale to save printer ink.',
-    seoTitle: 'Grayscale PDF — Convert Color PDF to Black & White Free | Quick PDF Tools',
+    seoTitle: 'Grayscale PDF — Convert PDF to Black & White | Quick PDF Tools',
     seoDesc: 'Convert color PDF documents into crisp black-and-white grayscale PDFs in your browser to reduce ink usage.',
     accept: 'application/pdf,.pdf', multiple: false,
     drop: 'Choose a color PDF',
@@ -175,7 +175,7 @@ const toolConfig = {
   pdfpng: {
     title: 'PDF to PNG', mini: '🖼', icon: '🖼', path: '/pdf-to-png', category: 'convert',
     desc: 'Convert PDF pages into sharp high-resolution PNG images with ZIP download.',
-    seoTitle: 'PDF to PNG — High-Resolution PDF to PNG Converter Free | Quick PDF Tools',
+    seoTitle: 'PDF to PNG — Convert PDF to PNG Images Free | Quick PDF Tools',
     seoDesc: 'Export PDF pages as crisp high-resolution PNG images right in your browser. Download single pages or a full ZIP.',
     accept: 'application/pdf,.pdf', multiple: true,
     drop: 'Drag & drop your PDF files here',
@@ -205,7 +205,7 @@ const toolConfig = {
   metadata: {
     title: 'Edit PDF Metadata', mini: '🏷', icon: '🏷', path: '/edit-pdf-metadata', category: 'edit',
     desc: 'View and modify PDF Title, Author, Subject, and Keywords properties.',
-    seoTitle: 'Edit PDF Metadata — View & Update Title, Author & Keywords Free | Quick PDF Tools',
+    seoTitle: 'Edit PDF Metadata — Update Title & Author Free | Quick PDF Tools',
     seoDesc: 'Inspect and update PDF document properties including Title, Author, Subject, and Keywords in your browser.',
     accept: 'application/pdf,.pdf', multiple: false,
     drop: 'Choose a PDF to inspect metadata',
@@ -304,10 +304,21 @@ function injectSharedStyles() {
     .zip-btn { background: #059669 !important; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3) !important; }
     body.dark { --bg: #0b1120; --card: #111827; --soft: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --line: #1f2937; }
     body.dark header { background: rgba(17, 24, 39, 0.88); }
+    body.dark nav { background: #111827; border-color: #1f2937; color: #cbd5e1; }
     body.dark .tool-sidebar { background: #0f172a; }
     body.dark .tool-choice.active, body.dark .tool-choice:hover { background: #1e293b; border-color: #334155; }
     body.dark .drop { background: #0f172a; border-color: #3b82f6; }
     body.dark .file-row, body.dark .category, body.dark .searchbox, body.dark .icon-btn, body.dark .secondary, body.dark .preview-item { background: #111827; color: #f8fafc; border-color: #1f2937; }
+    body.dark .preview-item .preview-name { color: #e2e8f0; }
+    body.dark .result { background: #064e3b; border-color: #059669; }
+    body.dark .result-head strong { color: #ecfdf5; }
+    body.dark .result-head small { color: #a7f3d0 !important; }
+    body.dark #historyModal > div { background: #111827 !important; border-color: #1f2937 !important; color: #f8fafc; }
+    body.dark .sig-preview-stage { background: #111827; border-color: #334155; }
+    body.dark .work-card .settings select,
+    body.dark .work-card .settings input[type="text"],
+    body.dark .work-card .settings input[type="password"],
+    body.dark .work-card .settings input[type="number"] { background: #0f172a; color: #f8fafc; border-color: #334155; }
     body.dark .searchbox input { background: transparent; color: #f8fafc; }
     body.dark .seo-block { color: #e2e8f0; }
     body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
@@ -601,14 +612,7 @@ function buildSettings() {
       </div>
       <div id="sigDrawWrap" class="sig-pad-wrap">
         <canvas id="sigCanvas" class="sig-canvas" width="420" height="140"></canvas>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <label style="flex-direction:row;align-items:center;gap:6px;">Ink
-            <select id="sigColor">
-              <option value="#0f172a">Black</option>
-              <option value="#1d4ed8">Navy Blue</option>
-              <option value="#b91c1c">Dark Red</option>
-            </select>
-          </label>
+        <div>
           <button type="button" class="secondary" id="clearSigBtn" style="padding:6px 12px;font-size:12px;">Clear Pad</button>
         </div>
       </div>
@@ -620,7 +624,7 @@ function buildSettings() {
           <label>Style
             <select id="sigFontStyle">
               <option value="italic 48px Georgia, serif">Classic Serif Italic</option>
-              <option value="italic 48px 'Brush Script MT', cursive">Handwriting Script</option>
+              <option value="italic 48px 'Brush Script MT', 'Segoe Script', 'Apple Chancery', cursive">Handwriting Script</option>
               <option value="bold 40px Inter, sans-serif">Clean Sans</option>
             </select>
           </label>
@@ -633,6 +637,13 @@ function buildSettings() {
         <small id="sigUploadStatus" style="color:var(--muted);font-size:12px;">No signature image uploaded yet.</small>
       </div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;width:100%;align-items:center;">
+        <label id="sigInkWrap">Ink color
+          <select id="sigColor">
+            <option value="#0f172a">Black</option>
+            <option value="#1d4ed8">Navy Blue</option>
+            <option value="#b91c1c">Dark Red</option>
+          </select>
+        </label>
         <label>Apply to page
           <select id="sigPageMode">
             <option value="specific">Selected page</option>
@@ -727,6 +738,7 @@ function wireSignPad() {
       setDisplay('sigDrawWrap', sigMode === 'draw', 'flex');
       setDisplay('sigTypeWrap', sigMode === 'type', 'flex');
       setDisplay('sigUploadWrap', sigMode === 'upload', 'flex');
+      setDisplay('sigInkWrap', sigMode !== 'upload', 'flex');
     });
   });
   if ($('sigUploadInput')) {
@@ -844,8 +856,6 @@ function selectTool(key, updateUrl, shouldScroll) {
   if (updateUrl && c.path) {
     updateSeoMeta(key);
     try { history.pushState({ tool: key }, '', c.path); } catch (e) {}
-  } else if (IS_TOOL_PAGE) {
-    updateSeoMeta(key);
   }
   if (shouldScroll && $('workspace')) {
     $('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1180,6 +1190,8 @@ async function embedViaCanvas(pdf, file) {
   canvas.getContext('2d').drawImage(bitmap, 0, 0);
   bitmap.close();
   const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  canvas.width = 0;
+  canvas.height = 0;
   return pdf.embedPng(await png.arrayBuffer());
 }
 
@@ -1231,19 +1243,23 @@ async function pdfToImages(mime, ext, scale, quality) {
       const canvas = document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
-      const ctx = canvas.getContext('2d');
-      if (mime === 'image/jpeg') {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      try {
+        const ctx = canvas.getContext('2d');
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+        outputFiles.push({
+          name: `${f.name.replace(/\.pdf$/i, '')}-page-${p}.${ext}`,
+          blob,
+          type: 'image'
+        });
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
       }
-      await page.render({ canvasContext: ctx, viewport }).promise;
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
-      outputFiles.push({
-        name: `${f.name.replace(/\.pdf$/i, '')}-page-${p}.${ext}`,
-        blob,
-        type: 'image',
-        preview: canvas.toDataURL(mime, mime === 'image/jpeg' ? 0.8 : 1.0)
-      });
       setProgress(10 + Math.round(((fi + p / doc.numPages) / selectedFiles.length) * 80));
     }
   }
@@ -1516,7 +1532,7 @@ async function protectPdf() {
   const pw = $('protectPass') ? $('protectPass').value : '';
   const pwConfirm = $('protectPassConfirm') ? $('protectPassConfirm').value : '';
   if (!pw) throw new Error('Please enter a password to encrypt this PDF.');
-  if (pwConfirm && pw !== pwConfirm) throw new Error('Passwords do not match. Please re-enter them.');
+  if ($('protectPassConfirm') && pw !== pwConfirm) throw new Error('Passwords do not match. Please re-enter them.');
   const doc = await loadPdf(selectedFiles[0]);
   if (typeof doc.encrypt !== 'function') {
     throw new Error('Encryption module did not initialize. Please reload and try again.');
@@ -1565,21 +1581,26 @@ async function buildSignaturePngBytes() {
     c.getContext('2d').drawImage(bmp, 0, 0);
     bmp.close();
     const pngBlob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    c.width = 0;
+    c.height = 0;
     return { bytes: await pngBlob.arrayBuffer(), kind: 'png' };
   }
   if (sigMode === 'type') {
     const txt = ($('sigTypedText') ? $('sigTypedText').value : '').trim();
     if (!txt) throw new Error('Please type your signature text first.');
     const fontStr = $('sigFontStyle') ? $('sigFontStyle').value : 'italic 48px Georgia, serif';
+    const inkColor = $('sigColor') ? $('sigColor').value : '#0f172a';
     const c = document.createElement('canvas');
     c.width = 560;
     c.height = 160;
     const ctx = c.getContext('2d');
     ctx.font = fontStr;
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = inkColor;
     ctx.textBaseline = 'middle';
     ctx.fillText(txt, 20, 80);
     const pngBlob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    c.width = 0;
+    c.height = 0;
     return { bytes: await pngBlob.arrayBuffer(), kind: 'png' };
   }
   // Draw mode
@@ -1643,26 +1664,31 @@ async function grayscalePdf() {
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext: ctx, viewport }).promise;
+    try {
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport }).promise;
 
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const d = imgData.data;
-    for (let k = 0; k < d.length; k += 4) {
-      const lum = Math.round(0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]);
-      d[k] = lum;
-      d[k + 1] = lum;
-      d[k + 2] = lum;
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+      for (let k = 0; k < d.length; k += 4) {
+        const lum = Math.round(0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]);
+        d[k] = lum;
+        d[k + 1] = lum;
+        d[k + 2] = lum;
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+      const embedded = await out.embedJpg(await blob.arrayBuffer());
+      const baseVp = page.getViewport({ scale: 1 });
+      const pdfPage = out.addPage([baseVp.width, baseVp.height]);
+      pdfPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+    } finally {
+      canvas.width = 0;
+      canvas.height = 0;
     }
-    ctx.putImageData(imgData, 0, 0);
-
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
-    const embedded = await out.embedJpg(await blob.arrayBuffer());
-    const baseVp = page.getViewport({ scale: 1 });
-    const pdfPage = out.addPage([baseVp.width, baseVp.height]);
-    pdfPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
     setProgress(10 + Math.round((i / source.numPages) * 80));
   }
   await savePdf(out, 'grayscale.pdf');
@@ -1679,15 +1705,20 @@ async function flattenPdf() {
       const canvas = document.createElement('canvas');
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      await page.render({ canvasContext: ctx, viewport }).promise;
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
-      const embedded = await out.embedJpg(await blob.arrayBuffer());
-      const baseVp = page.getViewport({ scale: 1 });
-      const pdfPage = out.addPage([baseVp.width, baseVp.height]);
-      pdfPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+      try {
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+        const embedded = await out.embedJpg(await blob.arrayBuffer());
+        const baseVp = page.getViewport({ scale: 1 });
+        const pdfPage = out.addPage([baseVp.width, baseVp.height]);
+        pdfPage.drawImage(embedded, { x: 0, y: 0, width: baseVp.width, height: baseVp.height });
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
       setProgress(10 + Math.round((i / source.numPages) * 80));
     }
     await savePdf(out, 'flattened-locked.pdf');
@@ -1842,12 +1873,27 @@ function deleteHistoryItem(i) {
   renderHistoryList();
   toast('History item deleted.');
 }
-function clearAllHistory() {
-  if (confirm('Are you sure you want to clear all history?')) {
-    try { localStorage.removeItem('qpt_history'); } catch (e) {}
-    renderHistoryList();
-    toast('All history cleared.');
+let clearHistoryArmTimer = null;
+let clearHistoryArmed = false;
+function clearAllHistory(btn) {
+  const target = btn || document.querySelector('#historyModal button[onclick*="clearAllHistory"]');
+  if (!clearHistoryArmed) {
+    clearHistoryArmed = true;
+    if (target) target.textContent = 'Click again to confirm';
+    toast('Click "Click again to confirm" to clear all history.');
+    clearTimeout(clearHistoryArmTimer);
+    clearHistoryArmTimer = setTimeout(() => {
+      clearHistoryArmed = false;
+      if (target) target.textContent = 'Clear All History';
+    }, 3500);
+    return;
   }
+  clearHistoryArmed = false;
+  clearTimeout(clearHistoryArmTimer);
+  if (target) target.textContent = 'Clear All History';
+  try { localStorage.removeItem('qpt_history'); } catch (e) {}
+  renderHistoryList();
+  toast('All history cleared.');
 }
 
 /* ---------- Modals ---------- */

@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,74 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to Sign a PDF in Your Browser</h2>
-      <p>Printing, signing with ink, and scanning back to PDF wastes paper and blurs document text. Create a clean handwritten or typed signature directly in your browser and stamp it onto any page at your chosen size.</p>
+      <h2>Sign Any PDF Contract, Offer Letter, or Form Without Printing</h2>
+      <p>Printing an offer letter, signing it with a pen, scanning it back on a phone, and emailing a blurry image wastes time and degrades document quality. Sign PDF lets you draw a signature with your finger or mouse, generate a crisp typed signature, or place an existing transparent PNG stamp directly onto any page preview inside your browser.</p>
+      <p>No sign-up accounts, monthly document caps, or cloud storage servers—your signature artwork and sensitive contracts remain strictly on your device.</p>
       <h3>Step-by-Step Guide</h3>
       <ol>
-        <li>Choose or drop the PDF document that needs your signature.</li>
-        <li>Create your signature using Draw Signature (mouse or touchscreen), Type Signature, or Upload Image.</li>
-        <li>Click anywhere on the live page preview to set where your signature should appear and adjust the size slider.</li>
-        <li>Choose whether to sign a specific page or all pages, then click "Sign PDF" and download.</li>
+        <li>Click <strong>Choose Files</strong> or drop the PDF document you need to sign into the workspace.</li>
+        <li>Pick your preferred signature method: <strong>Draw</strong> (finger, stylus, or mouse), <strong>Type</strong> (cursive ink font), or <strong>Upload Image</strong> (transparent PNG stamp).</li>
+        <li>Select the target page using the <strong>Page #</strong> selector and click directly on the signature line in the live preview.</li>
+        <li>Adjust the <strong>Signature width (%)</strong> slider until the signature fits cleanly above the printed line, then click <strong>Sign PDF</strong> and download.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Private Electronic Signing Without Accounts</h2>
-      <p>No sign-up walls, signature quotas, or third-party cloud storage. Your signature image and contract remain completely private on your device from start to finish.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Three Signature Styles Compared</h2>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Best For</th>
+              <th>Result Appearance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Draw Signature</strong></td>
+              <td>Natural handwritten look with touchscreen or mouse</td>
+              <td>Crisp ink strokes rendered onto a transparent overlay</td>
+            </tr>
+            <tr>
+              <td><strong>Type Signature</strong></td>
+              <td>Fast, neat initials or full name on desktop keyboards</td>
+              <td>Clean script-style typography aligned to the line</td>
+            </tr>
+            <tr>
+              <td><strong>Upload PNG Stamp</strong></td>
+              <td>Company seals, official stamps, or scanned signatures</td>
+              <td>Places your existing logo or transparent PNG signature cleanly</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Tips for Formal &amp; Secure Signing Workflows</h3>
       <ul>
-        <li>Upload a transparent-background PNG signature scan for crisp, ink-like overlays over dotted lines.</li>
-        <li>Use the Page # selector to inspect and sign page 2, page 5, or the final signature block.</li>
-        <li>For formal locks after signing, run the signed file through Flatten PDF.</li>
+        <li>If your document also contains filled checkboxes or text fields, lock them afterward with <a href="/flatten-pdf">Flatten PDF</a>.</li>
+        <li>Sending a signed NDA or lease by email? Add an opening password via <a href="/protect-pdf">Protect PDF</a>.</li>
+        <li>Need to date or watermark "SIGNED COPY" across every sheet? Pair with <a href="/add-watermark">Add Watermark</a>.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Can I sign using my finger or stylus on a phone or tablet?</summary><p>Yes. The drawing pad uses pointer events that respond smoothly to mouse, trackpad, finger touch, and stylus input.</p></details>
-      <details><summary>How do I move the signature to the exact line on page 3?</summary><p>Set "Page #" to 3 so page 3 loads in the interactive preview, then click directly on the signature line.</p></details>
-      <details><summary>Can I resize my signature?</summary><p>Yes. Drag the "Signature width (%)" slider between 10% and 45% to match narrow forms or wide certificates.</p></details>
+      <details><summary>Can I sign PDFs using my finger or stylus on Android or iPhone?</summary><p>Yes. The interactive signature canvas responds smoothly to finger touch, Apple Pencil, stylus pens, trackpads, and desktop mice.</p></details>
+      <details><summary>How do I move my signature to the signature line on page 4?</summary><p>Update the <strong>Page #</strong> field to 4 so page 4 appears in the interactive preview window, then tap or click directly on the signature line to reposition it.</p></details>
+      <details><summary>Can I resize my signature if it looks too large or too small?</summary><p>Yes. Drag the <strong>Signature width (%)</strong> slider between 10% and 45% to match compact forms or wide certificate boxes.</p></details>
+      <details><summary>Can I apply my signature across all pages at once?</summary><p>Yes. Toggle the option to apply to every page when stamping initials or company seals across multi-page contracts.</p></details>
+      <details><summary>Is my drawn signature or contract saved on your servers?</summary><p>No. Everything executes privately in browser memory and disappears as soon as you leave or reset the page.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related Form &amp; Contract Tools</h2>
+      <div class="related-links">
+        <a href="/flatten-pdf">⊟ Flatten PDF</a>
+        <a href="/protect-pdf">🔒 Protect PDF</a>
+        <a href="/add-watermark">◈ Add Watermark</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/guides#sign-protect-pdfs">📖 Sign &amp; Protect Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +406,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

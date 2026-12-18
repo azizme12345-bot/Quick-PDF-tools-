@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
 <meta name="theme-color" content="#2563eb">
-<title>PDF Guides &amp; Tutorials — Tips for Compressing, Merging &amp; Converting PDFs | Quick PDF Tools</title>
+<title>PDF Guides — Compress, Merge &amp; Convert | Quick PDF Tools</title>
 <meta name="description" content="Practical step-by-step PDF guides: compress PDF under 100 KB or 200 KB, turn mobile photos into A4 PDFs, merge resumes, and sign documents privately.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
@@ -98,8 +98,15 @@ body.dark .icon-btn:hover { background: #1e293b; border-color: #334155; color: #
 body.dark .brand, body.dark h1, body.dark .guide-card h2, body.dark .guide-card h3, body.dark .toc-card strong { color: #f8fafc; }
 body.dark .brand .accent { color: #60a5fa; }
 body.dark .guide-card, body.dark .toc-card { background: #111827; border-color: #1f2937; }
-body.dark .guide-card p, body.dark .guide-card li { color: #cbd5e1; }
+body.dark .guide-card p, body.dark .guide-card li, body.dark .ref-table td { color: #cbd5e1; }
 body.dark .guide-tag { background: #1e293b; border-color: #334155; color: #60a5fa; }
+.ref-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 14px; margin: 14px 0 18px; }
+.ref-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.ref-table th, .ref-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; }
+.ref-table th { background: #f8fafc; font-weight: 800; color: var(--ink); }
+.ref-table tr:last-child td { border-bottom: 0; }
+body.dark .ref-wrap, body.dark .ref-table th, body.dark .ref-table td { border-color: #1f2937; }
+body.dark .ref-table th { background: #0f172a; color: #f8fafc; }
 @media (max-width: 980px) {
   nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--card); padding: 16px 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 12px; box-shadow: var(--shadow); z-index: 49; }
   nav.open { display: flex; }
@@ -169,6 +176,14 @@ body.dark .guide-tag { background: #1e293b; border-color: #334155; color: #60a5f
         <a class="toc-card" href="#sign-protect-pdfs">
           <span>Security &amp; Forms</span>
           <strong>Sign, Password-Protect &amp; Lock PDFs</strong>
+        </a>
+        <a class="toc-card" href="#print-ready-ink-saving">
+          <span>Print &amp; Clarity</span>
+          <strong>Prepare Ink-Saving &amp; Trimmed PDFs</strong>
+        </a>
+        <a class="toc-card" href="#troubleshooting-pdf-errors">
+          <span>Reference &amp; Fixes</span>
+          <strong>Size Limits, DPI &amp; Error Fixes</strong>
         </a>
       </div>
 
@@ -242,6 +257,65 @@ body.dark .guide-tag { background: #1e293b; border-color: #334155; color: #60a5f
           <li><strong>5. Keep an unlocked backup:</strong> Always save an unencrypted copy locally before adding a password.</li>
         </ul>
         <a class="guide-cta" href="/#tools">Explore All 20 PDF Tools →</a>
+      </article>
+
+      <article class="guide-card" id="print-ready-ink-saving">
+        <span class="guide-tag">Guide 6 · Printing &amp; Formatting</span>
+        <h2>How to Trim Borders, Convert to Grayscale &amp; Save Ink Before Printing</h2>
+        <p>Printing web exports, e-books, or multi-page invoices straight from a download often wastes toner on dark backgrounds, thick scanner borders, and unnecessary color graphics. A two-minute cleanup makes printed handouts sharper and much cheaper to produce.</p>
+        <h3>Three-Step Print Preparation</h3>
+        <ol>
+          <li><strong>Trim wide page margins:</strong> Open <a class="inline-link" href="/crop-pdf">Crop PDF</a> and enter 36 pt (0.5 inch) or 72 pt (1 inch) margins to remove excess white borders and enlarge readable text on every page.</li>
+          <li><strong>Convert color pages to monochrome:</strong> Run the trimmed file through <a class="inline-link" href="/grayscale-pdf">Grayscale PDF</a> so tinted backgrounds and colored charts print cleanly in black-and-white toner.</li>
+          <li><strong>Number every sheet:</strong> Use <a class="inline-link" href="/add-page-numbers">Add Page Numbers</a> in the bottom-right corner before binding reports, legal packets, or study notes.</li>
+        </ol>
+        <a class="guide-cta" href="/grayscale-pdf">Open Grayscale PDF →</a>
+      </article>
+
+      <article class="guide-card" id="troubleshooting-pdf-errors">
+        <span class="guide-tag">Guide 7 · Quick Reference</span>
+        <h2>PDF Size Limits, Resolution Settings &amp; Troubleshooting Tips</h2>
+        <p>Different destinations require completely different file sizes and image clarity. Use this quick reference table to choose the right tool settings on your first attempt:</p>
+        <div class="ref-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Destination</th>
+                <th>Typical Limit</th>
+                <th>Best Tool &amp; Setting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Job / Government / Visa Portals</td>
+                <td>100 KB – 500 KB</td>
+                <td><a class="inline-link" href="/compress-pdf">Compress PDF</a> → Target File Size (Exact KB Limit)</td>
+              </tr>
+              <tr>
+                <td>Email Attachments &amp; Messaging</td>
+                <td>2 MB – 10 MB</td>
+                <td><a class="inline-link" href="/compress-pdf">Compress PDF</a> → Balanced Compression</td>
+              </tr>
+              <tr>
+                <td>Social Sharing &amp; Slide Thumbnails</td>
+                <td>Crisp 150–200 DPI</td>
+                <td><a class="inline-link" href="/pdf-to-jpg">PDF to JPG</a> or <a class="inline-link" href="/pdf-to-png">PDF to PNG</a></td>
+              </tr>
+              <tr>
+                <td>ID Cards &amp; Camera Scans</td>
+                <td>Standard A4 / Letter</td>
+                <td><a class="inline-link" href="/jpg-to-pdf">JPG to PDF</a> → A4 page + <a class="inline-link" href="/rotate-pdf">Rotate PDF</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Common Issues &amp; Fast Fixes</h3>
+        <ul>
+          <li><strong>"This PDF is password-protected":</strong> Run the document through <a class="inline-link" href="/unlock-pdf">Unlock PDF</a> with its current password before merging, splitting, or compressing.</li>
+          <li><strong>Very large 50+ page PDF slows down a phone browser:</strong> Break the document into smaller batches using <a class="inline-link" href="/split-pdf">Split PDF</a> first so your device memory processes fewer pages at once.</li>
+          <li><strong>Filled form boxes look blank in some viewers:</strong> Process the file with <a class="inline-link" href="/flatten-pdf">Flatten PDF</a> to bake form entries directly onto each page.</li>
+        </ul>
+        <a class="guide-cta" href="/contact">Need Help? Contact Support →</a>
       </article>
     </div>
   </section>

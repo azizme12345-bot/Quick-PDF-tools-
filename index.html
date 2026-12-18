@@ -571,6 +571,27 @@ body.dark .workspace .tool-sidebar .tool-choice.active,
 body.dark .tab-strip .tool-sidebar .tool-choice.active { background: linear-gradient(135deg, #2563eb 0%, #6366f1 55%, #7c3aed 100%); border-color: transparent; color: #ffffff; }
 body.dark .drop { background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%); border-color: #3b82f6; }
 body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; }
+body.dark .section-head h2, body.dark .tool-card h3, body.dark .category strong, body.dark .security h3, body.dark .faq summary, body.dark .editorial-card h3, body.dark .editorial-table th { color: #f8fafc; }
+body.dark .tool-card, body.dark .category, body.dark .faq details, body.dark .editorial-card { background: #111827; border-color: #1f2937; }
+body.dark .security { background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #1e293b; }
+body.dark .editorial-card p, body.dark .editorial-card li, body.dark .editorial-table td, body.dark .faq details p { color: #cbd5e1; }
+body.dark .editorial-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .editorial-table td { border-color: #1f2937; }
+
+.editorial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.editorial-card { background: var(--card); border: 1px solid #e6eaf2; border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow-sm); }
+.editorial-card h3 { font-size: 16px; font-weight: 800; margin: 0 0 8px; color: var(--ink); }
+.editorial-card p, .editorial-card li { font-size: 13.5px; line-height: 1.7; color: #475569; margin: 0; }
+.editorial-card ul { padding-left: 18px; margin: 8px 0 0; }
+.editorial-card a { color: var(--blue); font-weight: 700; }
+.table-wrap { overflow-x: auto; margin-top: 14px; border-radius: 14px; border: 1px solid #e2e8f0; background: var(--card); }
+.editorial-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.editorial-table th, .editorial-table td { padding: 12px 16px; border-bottom: 1px solid #e2e8f0; line-height: 1.55; }
+.editorial-table th { background: #f8fafc; font-weight: 800; color: var(--ink); }
+.editorial-table td { color: #475569; }
+.editorial-table tr:last-child td { border-bottom: 0; }
+.editorial-table a { color: var(--blue); font-weight: 700; }
+body.dark .table-wrap { background: #111827; border-color: #1f2937; }
 
 @media (max-width: 980px) {
   nav {
@@ -811,11 +832,92 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
     <div class="security">
       <span class="shield">🛡️</span>
       <div>
-        <h3>Your Files Are Safe With You</h3>
-        <p>Supported conversions run directly in your browser. This web application does not store or upload your sensitive files to a server.</p>
+        <h3>100% Client-Side Privacy — Your Files Never Leave Your Device</h3>
+        <p>Traditional online PDF editors upload sensitive resumes, bank statements, and government IDs to external servers. Quick PDF Tools processes every conversion, merge, split, watermark, signature, and Target KB compression directly in your browser's local memory—zero uploads, zero queues, and zero watermarks.</p>
       </div>
     </div>
   </div>
+
+  <section id="why-quick-pdf" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Why Choose Quick PDF Tools</h2>
+          <p>Built for speed, accuracy, and everyday reliability across phones, tablets, and desktop browsers.</p>
+        </div>
+      </div>
+      <div class="editorial-grid">
+        <article class="editorial-card">
+          <h3>Exact Target KB Compression</h3>
+          <p>Job, visa, and university portals enforce strict size caps like 100 KB, 200 KB, or 500 KB. Use our <a href="/compress-pdf">Compress PDF</a> tool in Target File Size mode to hit your exact KB budget automatically without endless trial and error.</p>
+        </article>
+        <article class="editorial-card">
+          <h3>Instant Results Without Accounts</h3>
+          <p>Every tool opens directly into a ready-to-use workspace. You never have to sign up, verify an email address, install desktop software, or pay to unlock basic downloads.</p>
+        </article>
+        <article class="editorial-card">
+          <h3>Full Document Workflow Coverage</h3>
+          <p>Start with phone camera photos in <a href="/jpg-to-pdf">JPG to PDF</a>, reorder or fix sideways scans with <a href="/rotate-pdf">Rotate PDF</a>, insert pagination via <a href="/add-page-numbers">Add Page Numbers</a>, and lock forms with <a href="/protect-pdf">Protect PDF</a>.</p>
+        </article>
+        <article class="editorial-card">
+          <h3>Clean Output With Zero Watermarks</h3>
+          <p>Downloaded PDFs and high-resolution JPG or PNG images remain clean and presentation-ready, with no forced branding banners stamped onto your personal documents.</p>
+        </article>
+        <article class="editorial-card">
+          <h3>Designed for Mobile &amp; Low Bandwidth</h3>
+          <p>Because processing happens locally on your own processor instead of uploading 20 MB scans over mobile data, conversions complete faster and conserve cellular bandwidth.</p>
+        </article>
+        <article class="editorial-card">
+          <h3>Local Conversion History Control</h3>
+          <p>A lightweight activity log is saved strictly inside your browser's local storage so you can track recent tasks—and delete entries anytime with a single click.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflows" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Recommended PDF Workflows by Task</h2>
+          <p>Combine multiple browser utilities in sequence to get portal-ready, print-ready, or client-ready documents.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>Use Case</th>
+              <th>Common Challenge</th>
+              <th>Recommended Tool Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Job &amp; Visa Portals</strong></td>
+              <td>Scanned certificates exceed 200 KB or arrive as separate JPGs</td>
+              <td><a href="/jpg-to-pdf">JPG to PDF</a> → <a href="/merge-pdf">Merge PDF</a> → <a href="/compress-pdf">Compress PDF (Target KB)</a></td>
+            </tr>
+            <tr>
+              <td><strong>Student Assignments</strong></td>
+              <td>Sideways smartphone scans, blank pages, or oversized textbooks</td>
+              <td><a href="/rotate-pdf">Rotate PDF</a> → <a href="/delete-pdf-pages">Delete Pages</a> → <a href="/add-page-numbers">Add Page Numbers</a></td>
+            </tr>
+            <tr>
+              <td><strong>Contracts &amp; Tax Forms</strong></td>
+              <td>Adding signatures, locking form fields, and protecting sensitive data</td>
+              <td><a href="/sign-pdf">Sign PDF</a> → <a href="/flatten-pdf">Flatten PDF</a> → <a href="/protect-pdf">Protect PDF</a></td>
+            </tr>
+            <tr>
+              <td><strong>Office Printing &amp; Archiving</strong></td>
+              <td>Saving color printer ink, trimming wide borders, and cleaning metadata</td>
+              <td><a href="/crop-pdf">Crop PDF</a> → <a href="/grayscale-pdf">Grayscale PDF</a> → <a href="/edit-pdf-metadata">Edit PDF Metadata</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <section id="guides" class="section">
     <div class="wrap">
@@ -840,14 +942,18 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <div class="section-head">
         <div>
           <h2>Frequently Asked Questions</h2>
-          <p>Quick answers to common questions.</p>
+          <p>Answers about privacy, Target KB compression, supported formats, and browser limits.</p>
         </div>
       </div>
       <div class="faq">
-        <details><summary>Can I preview the converted result before downloading?</summary><p>Yes. The workspace shows a live preview for supported conversions and provides a download button for the generated file.</p></details>
-        <details><summary>Can I select multiple images at once?</summary><p>Yes. JPG to PDF accepts 10, 20 or more image files and combines them into a single multi-page PDF in your chosen order with reordering support.</p></details>
-        <details><summary>How does History work?</summary><p>Your completed actions are stored securely in your browser's local storage so you can easily review past conversions.</p></details>
-        <details><summary>Are my files uploaded to a server?</summary><p>The supported browser-side conversions are performed locally on your device for maximum privacy and speed.</p></details>
+        <details><summary>Are my PDF files uploaded to any external server?</summary><p>No. Every active conversion, merge, split, rotation, signature, and compression tool runs locally inside your browser using JavaScript, keeping sensitive documents strictly on your device.</p></details>
+        <details><summary>How can I compress a PDF below an exact 100 KB or 200 KB limit?</summary><p>Open <a href="/compress-pdf">Compress PDF</a>, select <strong>Target File Size (Exact KB Limit)</strong>, choose a preset such as 100 KB or 200 KB (or type any number), and click Compress PDF. The tool automatically tunes quality to stay under your target.</p></details>
+        <details><summary>Can I preview and reorder files before downloading?</summary><p>Yes. Multi-file tools like JPG to PDF, PNG to PDF, and Merge PDF provide ↑ and ↓ buttons so you can set the exact page order, plus live output previews before downloading.</p></details>
+        <details><summary>Is there a daily file limit or watermark on exports?</summary><p>No. You can process as many documents as your device memory supports, completely free, with zero promotional watermarks added to your files.</p></details>
+        <details><summary>Do these PDF tools work on Android and iPhone browsers?</summary><p>Yes. All 20 utilities are responsive and touch-friendly, working directly in Chrome, Safari, Edge, and Firefox on both smartphones and desktop computers without installing an app.</p></details>
+        <details><summary>What is the difference between Split PDF and Extract Pages?</summary><p>Split PDF divides one document into multiple output PDFs (for example by ranges like <code>1-3,4-6</code>), while Extract Pages saves only your selected pages into a single new PDF.</p></details>
+        <details><summary>Can I unlock a PDF if I forgot its password?</summary><p>No. Unlock PDF removes password security only when you enter the valid opening password so you can share or merge an authorized file freely.</p></details>
+        <details><summary>How does Conversion History work and how do I clear it?</summary><p>History stores only tool names, filenames, and timestamps inside your own browser's <code>localStorage</code>. You can delete individual items or wipe the entire log anytime from the History modal.</p></details>
       </div>
     </div>
   </section>

@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,88 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to Crop Margins from a PDF</h2>
-      <p>Wide margins on academic papers, shipping labels, and exported web pages make reading difficult on tablets and e-readers. Trimming margins cleanly enlarges readable content without re-rendering text.</p>
-      <h3>Step-by-Step Guide</h3>
+      <h2>Trim Wide White Margins, Printer Bleed, or Dark Scan Borders</h2>
+      <p>Academic journal PDFs, shipping labels, receipts, and exported spreadsheet pages frequently carry huge blank margins or dark tabletop borders captured by mobile camera apps. On Kindle readers, tablets, and smartphone screens, wide borders shrink readable text down to tiny fonts. Our free <strong>Crop PDF</strong> tool trims Top, Right, Bottom, and Left margins losslessly across your entire PDF directly in your browser.</p>
+      <p>Instead of converting pages into heavy images, Crop PDF updates the embedded PDF CropBox and MediaBox coordinates mathematically—keeping selectable text razor-sharp at 500% zoom with zero server uploads.</p>
+      <h3>How to Crop PDF Pages Step-by-Step</h3>
       <ol>
-        <li>Select the PDF document you want to crop.</li>
-        <li>Enter trim margins in points for Top, Right, Bottom, and Left edges—or click a quick preset (0.5 in or 1 in).</li>
-        <li>Click "Crop PDF" to update both the CropBox and MediaBox across every page.</li>
-        <li>Inspect the cropped page thumbnail and download the result.</li>
+        <li>Click <strong>Choose Files</strong> or drop your PDF document into the workspace upload zone.</li>
+        <li>Enter margin trim values in typographic points for <strong>Top</strong>, <strong>Right</strong>, <strong>Bottom</strong>, and <strong>Left</strong>, or use quick presets (e.g., 0.5 in or 1 in).</li>
+        <li>Leave any side at <code>0</code> if you only want to trim headers, footers, or one specific edge.</li>
+        <li>Click <strong>Crop PDF</strong> to update the page boundaries locally in browser memory.</li>
+        <li>Check the cropped preview thumbnail to verify no text was clipped, then click <strong>Download Result</strong>.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Lossless PDF Cropping Explained</h2>
-      <p>Because Crop PDF adjusts the page boundary coordinates instead of converting pages to bitmaps, fonts remain razor-sharp at any zoom level and file sizes do not inflate.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>PDF Points to Inches &amp; Millimeters Quick Conversion Table</h2>
+      <p>PDF dimensions are measured in typographic points (where <strong>72 points = 1 inch</strong>). Use this chart to set precise trim margins right away:</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Points (pt)</th>
+              <th>Inches (in)</th>
+              <th>Millimeters (mm)</th>
+              <th>Typical Trim Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>18 pt</code></td>
+              <td>0.25 in</td>
+              <td>6.35 mm</td>
+              <td>Light trim for printer bleed marks or thin dark scanner edges</td>
+            </tr>
+            <tr>
+              <td><code>36 pt</code></td>
+              <td>0.50 in</td>
+              <td>12.7 mm</td>
+              <td>Trimming standard Word headers/footers or tablet reading prep</td>
+            </tr>
+            <tr>
+              <td><code>54 pt</code></td>
+              <td>0.75 in</td>
+              <td>19.05 mm</td>
+              <td>Removing wide double-spaced academic journal side margins</td>
+            </tr>
+            <tr>
+              <td><code>72 pt</code></td>
+              <td>1.00 in</td>
+              <td>25.4 mm</td>
+              <td>Full 1-inch margin removal for standard US Letter / A4 templates</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Combined Workflows for Cleaner Scans &amp; Smaller Files</h3>
       <ul>
-        <li>Remember that 72 points equals 1 inch (about 25.4 mm) and 36 points equals half an inch.</li>
-        <li>Set Top or Bottom to higher values while leaving Left and Right at 0 to trim running headers or footers.</li>
-        <li>Avoid entering margins whose sum exceeds the page width or height.</li>
+        <li><strong>Sideways scan with uneven borders?</strong> Straighten orientation first with <a href="/rotate-pdf">Rotate PDF</a>, then crop uniform borders here.</li>
+        <li><strong>Preparing scans for a strict 200 KB upload cap:</strong> Crop out dark camera shadows first, then run <a href="/compress-pdf">Compress PDF</a> or <a href="/grayscale-pdf">Grayscale PDF</a> so every kilobyte goes to clean text.</li>
+        <li><strong>Extracting shipping labels cleanly:</strong> Crop excess half-sheet blank space from e-commerce labels before printing.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>How big is 36 points in inches?</summary><p>In PDF measurements, 72 points equals 1 inch, so 36 points trims exactly 0.5 inches from that edge.</p></details>
-      <details><summary>Can I crop only the top and bottom without touching the sides?</summary><p>Yes. Set Top and Bottom to your desired values and enter 0 for Left and Right.</p></details>
-      <details><summary>Does cropping reduce text quality?</summary><p>No. Page boundaries are adjusted losslessly, preserving all vector lines and selectable text.</p></details>
+      <details><summary>How many points equal one inch in PDF coordinates?</summary><p>PDFs define 72 points per inch (about 25.4 mm). Entering <code>36</code> trims 0.5 inches, while <code>72</code> trims 1 full inch.</p></details>
+      <details><summary>Can I crop only the top header and bottom footer without touching the sides?</summary><p>Yes. Enter your desired point trim into Top and Bottom while leaving Left and Right set to <code>0</code>.</p></details>
+      <details><summary>Does cropping blur fonts or inflate file size?</summary><p>No. Updating page boundary coordinates leaves original fonts, vectors, and images completely intact without rasterization.</p></details>
+      <details><summary>Does cropping permanently hide cropped-out text?</summary><p>Standard CropBox/MediaBox cropping hides edges visually in viewers and printers, though metadata layers inside the PDF stream can still exist. If you are removing confidential text outside the visible area, <a href="/flatten-pdf">Flatten PDF</a> afterwards converts pages into flat images with cropped edges discarded.</p></details>
+      <details><summary>Why did I get a margin error?</summary><p>Make sure Left + Right is smaller than total page width, and Top + Bottom is smaller than total page height (standard US Letter is 612 × 792 pt).</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related PDF Layout &amp; Optimization Tools</h2>
+      <p>Clean up scanned pages, orientation, and size right inside your browser:</p>
+      <div class="related-links">
+        <a href="/rotate-pdf">⟳ Rotate PDF</a>
+        <a href="/compress-pdf">⇩ Compress PDF</a>
+        <a href="/grayscale-pdf">◐ Grayscale PDF</a>
+        <a href="/flatten-pdf">▣ Flatten PDF</a>
+        <a href="/delete-pdf-pages">⌫ Delete PDF Pages</a>
+        <a href="/guides#print-ready-ink-saving">📖 Print-Ready PDF Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +420,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">

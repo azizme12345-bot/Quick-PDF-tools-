@@ -186,15 +186,30 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 </style>
 <style>
 .seo-block { padding: 40px 0; color: #1e293b; }
-.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; }
-.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-.seo-block p, .seo-block li { font-size: 14px; line-height: 1.7; color: #475569; }
+.seo-block .box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.seo-block h2 { font-size: 22px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.4px; color: var(--ink); }
+.seo-block h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.seo-block p, .seo-block li { font-size: 14px; line-height: 1.75; color: #475569; }
 .seo-block ol, .seo-block ul { padding-left: 20px; margin: 0 0 12px; }
 .seo-block details { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
 .seo-block summary { cursor: pointer; font-weight: 700; color: #0f172a; font-size: 14px; }
-.seo-block details p { margin: 8px 0 0; font-size: 13px; }
+.seo-block details p { margin: 8px 0 0; font-size: 13.5px; }
 .seo-block a { color: #2563eb; font-weight: 600; }
+.seo-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin: 12px 0 14px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.seo-table th, .seo-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.seo-table th { background: #f8fafc; font-weight: 800; color: #0f172a; }
+.seo-table tr:last-child td { border-bottom: 0; }
+.related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.related-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.related-links a:hover { background: #dbeafe; }
+body.dark .seo-block { color: #e2e8f0; }
+body.dark .seo-block .box { background: #111827; border-color: #1f2937; }
+body.dark .seo-block h2, body.dark .seo-block h3, body.dark .seo-block summary, body.dark .seo-table th { color: #f8fafc; }
+body.dark .seo-block p, body.dark .seo-block li, body.dark .seo-table td { color: #cbd5e1; }
+body.dark .seo-block details, body.dark .seo-table th { background: #0f172a; border-color: #1f2937; }
+body.dark .seo-table-wrap, body.dark .seo-table td { border-color: #1f2937; }
+body.dark .related-links a { background: #1e293b; border-color: #334155; color: #93c5fd; }
 </style>
 </head>
 <body>
@@ -207,6 +222,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
       <a href="/pdf-to-jpg">PDF to JPG</a>
       <a href="/merge-pdf">Merge PDF</a>
       <a href="/compress-pdf">Compress PDF</a>
+      <a href="/guides">Guides</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -306,31 +322,74 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
 <section class="seo-block">
   <div class="wrap">
     <div class="box">
-      <h2>How to Password-Protect a PDF</h2>
-      <p>Sharing tax returns, payroll statements, or legal agreements requires reliable protection. Our Protect PDF tool encrypts your PDF locally using Web Crypto inside your browser so nobody can open the file without the password.</p>
+      <h2>Encrypt Confidential PDFs With a Password Locally in Your Browser</h2>
+      <p>Sending tax filings, payroll slips, passport copies, bank statements, or signed business contracts over email or chat exposes sensitive personal information if an attachment is forwarded or intercepted. Adding an opening password ensures only intended recipients who know the passphrase can unlock and read the document.</p>
+      <p>Most cloud tools force you to upload both your unencrypted file and your password to an unknown remote server. Quick PDF Tools encrypts your PDF strictly inside your own browser using Web Crypto—meaning neither your file nor your password ever leaves your device.</p>
       <h3>Step-by-Step Guide</h3>
       <ol>
-        <li>Click "Choose Files" or drag an unencrypted PDF into the upload box.</li>
-        <li>Enter your chosen password and confirm it in the second password field.</li>
-        <li>Click "Protect PDF" to encrypt the document inside your browser.</li>
-        <li>Download the encrypted PDF and store your password safely.</li>
+        <li>Click <strong>Choose Files</strong> or drag an unencrypted PDF into the upload drop zone.</li>
+        <li>Enter a strong opening password and type the same password again in the confirmation box.</li>
+        <li>Click <strong>Protect PDF</strong> to apply local encryption directly inside browser memory.</li>
+        <li>Download the locked PDF and verify it prompts for a password in Chrome, Adobe Acrobat, or Preview.</li>
       </ol>
     </div>
+
     <div class="box">
-      <h2>Why Browser-Based PDF Encryption Matters</h2>
-      <p>Uploading private IDs or banking PDFs to remote servers just to add a password defeats the purpose of security. Here, both your document and your password stay completely inside your own device memory.</p>
-      <h3>Tips for Best Results</h3>
+      <h2>Password Security &amp; Sharing Best Practices</h2>
+      <div class="seo-table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Document Sensitivity</th>
+              <th>Recommended Password Standard</th>
+              <th>Smart Sharing Tip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Contracts &amp; Invoices</strong></td>
+              <td>8–12 mixed letters + digits</td>
+              <td>Send the PDF by email and share the password via SMS or WhatsApp</td>
+            </tr>
+            <tr>
+              <td><strong>Tax, Payroll &amp; KYC IDs</strong></td>
+              <td>12+ characters with symbols</td>
+              <td>Avoid using easily guessed birth dates or phone numbers</td>
+            </tr>
+            <tr>
+              <td><strong>Signed Agreements</strong></td>
+              <td>Sign &amp; flatten first, then encrypt</td>
+              <td>Keep an unencrypted master copy in an offline backup folder</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Prepare Before Locking</h3>
       <ul>
-        <li>Use at least 10 characters mixing uppercase letters, numbers, and symbols for strong protection.</li>
-        <li>Double-check for typos before closing the page—lost PDF passwords cannot be recovered without the key.</li>
-        <li>Test opening the downloaded PDF in your browser or PDF reader to verify the password prompt.</li>
+        <li>Edit, rotate, merge, or compress your PDF <em>before</em> encrypting it, because password-protected PDFs block automated tools until unlocked.</li>
+        <li>Want to clean hidden author tags first? Use <a href="/edit-pdf-metadata">Edit PDF Metadata</a> before locking.</li>
+        <li>Need to remove a password later? Use <a href="/unlock-pdf">Unlock PDF</a> anytime you have the current password.</li>
       </ul>
     </div>
+
     <div class="box">
       <h2>Frequently Asked Questions</h2>
-      <details><summary>Can someone open the protected PDF without my password?</summary><p>No. Standard PDF viewers require entering the exact password before decrypting and rendering any page.</p></details>
-      <details><summary>Do you store or log the password I enter?</summary><p>Never. Encryption executes locally using JavaScript and Web Crypto inside your browser session.</p></details>
-      <details><summary>Can I later remove the password from the PDF?</summary><p>Yes. Use our Unlock PDF tool whenever you have the current password and want an unencrypted copy.</p></details>
+      <details><summary>Can someone view the protected PDF without my password?</summary><p>No. Modern PDF readers like Chrome, Edge, Safari, Preview, and Adobe Acrobat block rendering every page until the exact valid password is entered.</p></details>
+      <details><summary>Do you save or transmit the password I type?</summary><p>Never. Password key derivation and document encryption happen strictly inside your local browser session and are wiped when you close or reset the tab.</p></details>
+      <details><summary>What if I forget the password I set on my PDF?</summary><p>Strong encryption cannot be bypassed without the original passphrase, so always double-check for typos and store your password in a trusted password manager.</p></details>
+      <details><summary>Can I encrypt a PDF that I already signed or merged?</summary><p>Yes. Combining <a href="/sign-pdf">Sign PDF</a>, <a href="/flatten-pdf">Flatten PDF</a>, and Protect PDF is ideal for confidential contracts.</p></details>
+      <details><summary>Can I unlock the PDF again later?</summary><p>Yes. As long as you know the password, open <a href="/unlock-pdf">Unlock PDF</a> to create an unrestricted copy.</p></details>
+    </div>
+
+    <div class="box">
+      <h2>Related Security &amp; Preparation Tools</h2>
+      <div class="related-links">
+        <a href="/unlock-pdf">🔓 Unlock PDF</a>
+        <a href="/sign-pdf">✍ Sign PDF</a>
+        <a href="/flatten-pdf">⊟ Flatten PDF</a>
+        <a href="/edit-pdf-metadata">ⓘ Edit Metadata</a>
+        <a href="/guides#sign-protect-pdfs">📖 Security Guide</a>
+      </div>
     </div>
   </div>
 </section>
@@ -347,7 +406,7 @@ body.dark .notice { background: #0f172a; border-color: #1f2937; color: #94a3b8; 
         <strong>Quick Links</strong>
         <a href="/">Home</a>
         <a href="/#tools">All Tools</a>
-        <a href="/#categories">Categories</a>
+        <a href="/guides">PDF Guides</a>
         <a href="/about">About</a>
       </div>
       <div class="footer-col">
