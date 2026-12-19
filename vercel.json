@@ -1,4 +1,7 @@
 {
+  "installCommand": "npm install --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": false,
   "redirects": [
     { "source": "/image-to-pdf", "destination": "/jpg-to-pdf", "permanent": true },
