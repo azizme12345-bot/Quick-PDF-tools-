@@ -3,7 +3,7 @@
 
 const $ = (id) => document.getElementById(id);
 const IS_TOOL_PAGE = Boolean(window.INITIAL_TOOL);
-const BASE_URL = 'https://quick-pdf-tools-2zxk.vercel.app';
+const BASE_URL = 'https://pdfzeno.vercel.app';
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
 const PDFLIB_URL = 'https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js';
 const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
